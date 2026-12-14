@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>金秋集结 · 活动模板1</title>
+<link rel="stylesheet" href="assets/activity-layout.css"><link rel="stylesheet" href="assets/activity-team.css"><link rel="stylesheet" href="assets/activity-fidelity.css"><link rel="stylesheet" href="assets/activity-prediction.css"><link rel="stylesheet" href="assets/activity-vote.css?v=20261214b"><link rel="stylesheet" href="assets/activity-mobile.css">
+</head>
+<body>
+<div id="viewport"><main id="activity" aria-label="金秋集结 好运开战活动">
+  <div class="page-background" aria-hidden="true"></div>
+  <img class="brand" src="assets/figma-original/083-logo.png" alt="NN.COM × PUBG BATTLEGROUNDS">
+  <button class="rules-tab" data-action="rules">▾<span>活动说明</span></button>
+  <div class="content">
+    <div class="reward-group">
+      <nav class="tabs" aria-label="活动导航">
+        <a class="tab active" href="#rewards"><strong>奖励兑换</strong><small>REWARD REDEMPTION</small></a>
+        <a class="tab" href="#checkin"><strong>每日签到</strong><small>ATTENDANCE</small></a>
+        <a class="tab" href="#tasks"><strong>积分任务</strong><small>ASSIGNMENT</small></a>
+        <a class="tab" href="#lottery"><strong>福利抽奖</strong><small>LOTTERY</small></a>
+        <a class="tab" href="#team"><strong>小队任务</strong><small>TEAM MISSION</small></a>
+        <a class="tab" href="#competition"><strong>PNCL赛事</strong><small>COMPETITION</small></a>
+        <a class="tab" href="#prediction"><strong>赛事竞猜</strong><small>PREDICTION</small></a>
+        <a class="tab" href="#vote"><strong>选手评比</strong><small>MVP VOTE</small></a>
+      </nav>
+      <section class="reward" id="rewards" aria-labelledby="heading-rewards">
+        <header class="section-heading"><div class="heading-art" aria-hidden="true">PATR 01</div><h2 id="heading-rewards">PUBG稀有道具上线 耀金宝箱领不停</h2><div class="heading-rule" aria-hidden="true"></div><p>奖励库存每日10:00、20:00更新，限时折扣每周三更新</p></header>
+        <div class="reward-body">
+          <div class="account-bar"><span>我的积分：<b>5000</b></span><button data-action="prizes">我的奖品</button><button data-action="points">积分记录</button><a href="#tasks">赚积分 &gt;&gt;</a></div>
+          <div class="reward-list"><div class="reward-grid" id="rewardGrid"></div><button class="more-button" data-action="store">更多商品前往NN商店兑换</button></div>
+        </div>
+      </section>
+    </div>
+    <section class="checkin" id="checkin" aria-labelledby="heading-checkin">
+      <header class="section-heading"><div class="heading-art" aria-hidden="true">PATR 02</div><h2 id="heading-checkin">金秋签到：领至臻抽奖次数</h2><div class="heading-rule" aria-hidden="true"></div><p>完成任一每日游戏任务即可参与签到，中秋(9月25日-27日)国庆(10月1日-7日)期间可额外获得至臻抽奖次数</p></header>
+      <div class="checkin-wrap"><button class="checkin-arrow previous" aria-label="上一组签到日期">‹</button><div class="checkin-grid" id="checkinGrid"></div><button class="checkin-arrow next" aria-label="下一组签到日期">›</button></div>
+    </section>
+    <section class="tasks" id="tasks" aria-labelledby="heading-tasks">
+      <header class="section-heading"><div class="heading-art" aria-hidden="true">PATR 03</div><h2 id="heading-tasks">任务中心：领每日任务积分</h2><div class="heading-rule" aria-hidden="true"></div><p>绑定游戏账号后参与每日任务，游戏任务数据将在整场对局之后统计，请对局结束后10分钟尝试领取奖励</p></header>
+      <div class="tasks-body"><p class="bind-tip">绑定游戏账号后参与每日任务，<button data-action="bind">立即绑定 &gt;&gt;</button>（可获得50积分和1次抽奖机会，自动发放）</p><div class="task-grid" id="taskGrid"></div><div class="supply"><h3>金秋补给</h3><p>中秋期间：2026.9.25-2026.09.27(3天)为任务有效期，每天可完成1次<br>指定时间内完成任务才可领取奖励</p><div class="supply-grid" id="supplyGrid"></div></div></div>
+    </section>
+    <section class="lottery" id="lottery" aria-labelledby="heading-lottery">
+      <header class="section-heading"><div class="heading-art" aria-hidden="true">PATR 04</div><h2 id="heading-lottery">双节抽奖：至臻奖池概率UP</h2><div class="heading-rule" aria-hidden="true"></div><p>完成任务获得抽奖机会，100%中奖</p></header>
+      <div class="lottery-actions"><button data-action="prizes">我的奖品</button><button data-action="draw-records">抽奖次数记录</button><button data-action="odds">概率公示</button></div>
+      <div class="pool-tabs" role="tablist" aria-label="抽奖奖池"><button role="tab" aria-selected="true" data-pool="normal">普通奖池<small>（活动全周期开放）</small></button><button role="tab" aria-selected="false" data-pool="premium">至臻奖池 <em>限时</em><small>（9月25日-27日、10月9日-11日开放）</small></button></div>
+      <div class="lottery-body"><div class="lottery-grid" id="lotteryGrid"></div><aside class="winner-panel"><h3>中奖名单</h3><ol id="winnerList"></ol></aside></div>
+    </section>
+    <section class="team" id="team" aria-labelledby="heading-team">
+      <header class="section-heading"><div class="heading-art" aria-hidden="true">PATR 05</div><h2 id="heading-team">呼朋唤友：邀请组队获每周奖励</h2><div class="heading-rule" aria-hidden="true"></div><p>每个小队可邀请3位好友加入，每个用户仅可加入一个队伍</p></header>
+      <div class="team-body"><div class="team-top"><div class="my-team"><h3>我的队伍</h3><p>小队只剩下自己的时候可以选择加入TA人的队伍</p><div class="team-slots" id="teamSlots"></div></div><aside class="invite-panel"><h3>邀请有礼</h3><p>创建或加入活动小队，四人组队<br>成功并完成一场对局即可获得100积分奖励；</p><span>积分+100</span><button class="texture-button" data-action="claim">立即领取</button></aside></div><div class="week-heading"><h3>小队任务</h3><p>完成每周活动任务后，小队所有成员均可获得奖励</p></div><div class="week-grid" id="weekGrid"></div></div>
+    </section>
+    <section class="competition" id="competition" aria-labelledby="heading-competition">
+      <header class="section-heading compact"><div class="heading-art" aria-hidden="true">PATR 06</div><h2 id="heading-competition">更多积分：PNCL赛事</h2><div class="heading-rule" aria-hidden="true"></div></header>
+      <div class="competition-card"><img id="competitionPoster" src="assets/figma-original/163-Rectangle 346243279.png" alt="NN×PUBG 挑战者联赛"><div class="competition-copy"><h3>参与PNCL挑战赛</h3><p>成功参与当期赛事并组建4人战队，完成至少三局海选赛获得100积分</p><div class="competition-reward"><span>积分+100</span><button class="texture-button" data-action="claim">立即领取</button></div></div></div>
+    </section>
+    <section class="prediction" id="prediction" aria-labelledby="heading-prediction">
+      <header class="section-heading">
+        <div class="heading-art" aria-hidden="true">PATR 07</div>
+        <h2 id="heading-prediction">最强预言家：赛事竞猜赢海量积分</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
+        <p>使用积分参与竞猜，竞猜成功赚取倍率积分</p>
+      </header>
+      <div class="prediction-body">
+        <div class="prediction-actions">
+          <button type="button" data-pred-records>竞猜记录</button>
+          <button type="button" data-pred-rules>竞猜规则</button>
+        </div>
+        <div class="prediction-tabs" id="predictionTabs" role="tablist" aria-label="竞猜场次"></div>
+        <article class="prediction-card" id="predictionCard" role="tabpanel" aria-live="polite"></article>
+      </div>
+    </section>
+    <section class="vote" id="vote" aria-labelledby="heading-vote">
+      <header class="section-heading">
+        <div class="heading-art" aria-hidden="true">PATR 08</div>
+        <h2 id="heading-vote">选手评比：谁是年度最佳选手</h2>
+        <div class="heading-rule" aria-hidden="true"></div>
+        <p>通过任务获得赛事票，为你心中MVP选手投出关键一票</p>
+      </header>
+      <div class="vote-body">
+        <div class="vote-bar">
+          <div class="vote-actions">
+            <button type="button" data-vote-records>投票记录</button>
+            <button type="button" data-vote-gains>获票记录</button>
+            <button type="button" data-vote-rules>规则说明</button>
+          </div>
+        </div>
+        <div class="vote-search-row">
+          <span class="vote-balance">剩余票数：<b id="voteTickets" aria-live="polite">8</b><small>票</small>
+            <svg class="vote-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9.5a2.5 2.5 0 0 0 0 5V19a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4.5a2.5 2.5 0 0 1 0-5V5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1Z"/><path d="M9 10v4" stroke-linecap="round" stroke-dasharray="1 3"/></svg>
+          </span>
+          <button type="button" class="vote-exchange" data-vote-exchange>积分兑换</button>
+          <div class="vote-search">
+            <span class="vote-search-icon" aria-hidden="true"></span>
+            <input id="voteSearch" type="search" autocomplete="off" placeholder="搜索选手名称" aria-label="搜索选手名称">
+            <button type="button" class="vote-search-clear" id="voteSearchClear" aria-label="清空搜索" hidden>×</button>
+          </div>
+          <span class="vote-count-hint" id="voteCountHint" aria-live="polite"></span>
+        </div>
+        <div class="vote-list">
+          <div class="vote-grid" id="voteGrid"></div>
+          <div class="vote-scrollbar" id="voteScrollbar" aria-hidden="true"><i id="voteScrollThumb"></i></div>
+        </div>
+        <p class="vote-empty" id="voteEmpty" hidden>没有找到匹配的选手，试试其他的选手名称或称号</p>
+      </div>
+    </section>
+  </div>
+  <footer class="page-footer"><img src="assets/figma-original/083-logo.png" alt="NN.COM × PUBG BATTLEGROUNDS"></footer>
+</main></div>
+<dialog class="records-dialog" id="activityDialog" aria-labelledby="dialogTitle">
+  <form method="dialog">
+    <div class="records-head">
+      <h2 id="dialogTitle">温馨提示</h2>
+      <button type="button" class="records-close" aria-label="关闭">×</button>
+    </div>
+    <p class="dialog-message" id="dialogMessage"></p>
+    <div class="dialog-actions">
+      <button type="button" class="dialog-btn is-primary" data-dialog-ok>确定</button>
+      <button type="button" class="dialog-btn is-ghost" data-dialog-close>取消</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="records-dialog pay-dialog" id="predictionPayDialog" aria-labelledby="payTitle">
+  <form method="dialog" id="payForm">
+    <div class="records-head">
+      <h2 id="payTitle">确认参与本次竞猜</h2>
+      <button type="button" class="records-close" data-pay-cancel aria-label="关闭">×</button>
+    </div>
+    <p class="dialog-question" id="payQuestion"></p>
+    <div class="pay-choice">
+      <span id="payCrest" aria-hidden="true"></span>
+      <strong id="payTeam"></strong>
+      <span id="payRound"></span>
+    </div>
+    <dl class="pay-figures">
+      <div><dt>消耗积分</dt><dd id="payCost">100</dd></div>
+      <div><dt>可得奖励</dt><dd id="payGain">150<small>积分</small></dd></div>
+    </dl>
+    <p class="pay-note">确认使用 <b><span id="payCostInline">100</span> 积分</b>参与本次竞猜，猜对后可获得 <b><span id="payMultiplierInline">1.5</span> 倍</b>积分奖励；<span id="payBalance">参与后余额 4,900 积分</span>。参与后结果不可修改。</p>
+    <div class="pay-actions">
+      <button type="button" class="pay-confirm" data-pay-confirm>确认参与</button>
+      <button type="button" class="pay-cancel" data-pay-cancel>取消</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="records-dialog" id="predictionRecordsDialog" aria-labelledby="recordsTitle">
+  <form method="dialog">
+    <div class="records-head">
+      <h2 id="recordsTitle">竞猜记录</h2>
+      <button type="button" class="records-close" data-records-close aria-label="关闭竞猜记录">×</button>
+    </div>
+    <div class="records-table">
+      <div class="records-row is-head" aria-hidden="true"><span>竞猜时间</span><span>竞猜内容</span><span>花费积分</span><span>奖励积分</span></div>
+      <ol class="records-list" id="recordsList"></ol>
+    </div>
+    <p class="records-more" id="recordsMore">没有更多了</p>
+  </form>
+</dialog>
+<dialog class="records-dialog rules-dialog" id="predictionRulesDialog" aria-labelledby="rulesTitle">
+  <form method="dialog">
+    <div class="records-head">
+      <h2 id="rulesTitle">竞猜规则</h2>
+      <button type="button" class="records-close" data-rules-close aria-label="关闭竞猜规则">×</button>
+    </div>
+    <div class="rules-body" id="rulesBody"></div>
+    <p class="records-more">活动最终解释权归NN所有</p>
+  </form>
+</dialog>
+<div class="prediction-toast" id="predictionToast" role="status" aria-live="polite"></div>
+<dialog class="vote-dialog exchange-dialog" id="voteExchangeDialog" aria-labelledby="exchangeTitle">
+  <form method="dialog">
+    <div class="vote-dialog-head">
+      <h2 id="exchangeTitle">积分兑换</h2>
+      <button type="button" class="vote-dialog-close" data-exchange-cancel aria-label="关闭积分兑换">×</button>
+    </div>
+    <dl class="exchange-figures">
+      <div>
+        <dt>每票消耗</dt>
+        <dd><b>1</b> 积分</dd>
+      </div>
+    </dl>
+    <p class="exchange-balance">可用积分：<b id="exchangePoints">28,255</b></p>
+    <div class="exchange-row">
+      <span class="exchange-label">兑换 <b id="exchangeCountInline">1</b> 票，消耗 <b id="exchangeCostInline">1</b> 积分</span>
+      <div class="vote-stepper exchange-stepper">
+        <button type="button" data-exchange-step="-1" aria-label="减少兑换票数">−</button>
+        <input class="vote-step-input" id="exchangeCount" type="text" inputmode="numeric" value="1" aria-label="兑换票数" readonly>
+        <button type="button" data-exchange-step="1" aria-label="增加兑换票数">+</button>
+      </div>
+    </div>
+    <div class="vote-dialog-actions">
+      <button type="button" class="vote-confirm" id="exchangeConfirm" data-exchange-confirm>确认兑换</button>
+      <button type="button" class="vote-cancel" data-exchange-cancel>取消</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="vote-dialog" id="voteDialog" aria-labelledby="voteDialogTitle">
+  <form method="dialog" id="voteForm">
+    <div class="vote-dialog-head">
+      <h2 id="voteDialogTitle">投票</h2>
+      <button type="button" class="vote-dialog-close" data-vote-cancel aria-label="关闭投票弹窗">×</button>
+    </div>
+    <div class="vote-dialog-player">
+      <span class="vote-dialog-avatar" id="voteDialogAvatar" role="img" aria-label=""></span>
+      <strong class="vote-dialog-name" id="voteDialogName"></strong>
+      <span class="vote-dialog-mine">已投此选手：<b id="voteDialogMine">0</b> 票</span>
+    </div>
+    <div class="vote-dialog-count">
+      <span class="vote-dialog-left">剩余：<b id="voteDialogLeft">8</b> 票</span>
+      <div class="vote-stepper">
+        <button type="button" class="vote-step-minus" data-vote-step="-1" aria-label="减少票数">−</button>
+        <input class="vote-step-input" id="voteStepperInput" type="text" inputmode="numeric" value="1" aria-label="投票数量" readonly>
+        <button type="button" class="vote-step-plus" data-vote-step="1" aria-label="增加票数">+</button>
+      </div>
+    </div>
+    <div class="vote-dialog-actions">
+      <button type="button" class="vote-confirm" id="voteConfirm" data-vote-confirm>确定投1票</button>
+      <button type="button" class="vote-cancel" data-vote-cancel>取消</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="records-dialog" id="voteRecordsDialog" aria-labelledby="voteRecordsTitle">
+  <form method="dialog">
+    <div class="records-head">
+      <h2 id="voteRecordsTitle">投票记录</h2>
+      <button type="button" class="records-close" data-vote-close aria-label="关闭投票记录">×</button>
+    </div>
+    <div class="records-table">
+      <div class="records-row is-head" aria-hidden="true"><span>投票时间</span><span>投票对象</span><span>消耗票数</span><span>状态</span></div>
+      <ol class="records-list" id="voteRecordsList"></ol>
+    </div>
+    <p class="records-more" id="voteRecordsMore">没有更多了</p>
+  </form>
+</dialog>
+<dialog class="records-dialog" id="voteGainsDialog" aria-labelledby="voteGainsTitle">
+  <form method="dialog">
+    <div class="records-head">
+      <h2 id="voteGainsTitle">获票记录</h2>
+      <button type="button" class="records-close" data-vote-close aria-label="关闭获票记录">×</button>
+    </div>
+    <div class="records-table">
+      <div class="records-row is-head" aria-hidden="true"><span>获得时间</span><span>获得途径</span><span>获得票数</span><span>状态</span></div>
+      <ol class="records-list" id="voteGainsList"></ol>
+    </div>
+    <p class="vote-gain-summary" id="voteGainsSummary"></p>
+    <p class="records-more" id="voteGainsMore">没有更多了</p>
+  </form>
+</dialog>
+<dialog class="records-dialog rules-dialog" id="voteRulesDialog" aria-labelledby="voteRulesTitle">
+  <form method="dialog">
+    <div class="records-head">
+      <h2 id="voteRulesTitle">规则说明</h2>
+      <button type="button" class="records-close" data-vote-close aria-label="关闭规则说明">×</button>
+    </div>
+    <div class="rules-body" id="voteRulesBody"></div>
+    <p class="records-more">活动最终解释权归NN所有</p>
+  </form>
+</dialog>
+<div class="vote-toast" id="voteToast" role="status" aria-live="polite"></div>
+<script src="assets/activity-data.js"></script><script src="assets/activity.js"></script><script src="assets/activity-prediction.js"></script><script src="assets/activity-vote.js"></script>
+</body></html>

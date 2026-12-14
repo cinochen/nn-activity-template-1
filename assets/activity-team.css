@@ -1,0 +1,445 @@
+/* ============================================================================
+   activity-team.css — 「呼朋唤友：邀请组队获每周奖励」
+   ----------------------------------------------------------------------------
+   ✅ 选择器严格对齐 assets/activity.js 实际生成的 DOM：
+        .team-slot            button[data-action=invite] > span(+), small
+        .week-card > header   > h4(第N周), time(日期)
+        .week-task            > h5(任务一 <span class=incomplete>), p
+        .awards               > .award > [data-icon] + .award-label.coin-label/.gift-label
+        .texture-button
+
+   ✅ 覆盖 activity-layout.css 的旧规则（本文件在其后加载，同优先级即胜出；
+      必要时用 section.team 前缀提高特异性）
+
+   真实 Figma group 垂直节奏（合计 1396）：
+      header 182 + gap60 + team-top 402 + gap60
+      + week-heading 77 + gap60 + week-grid 555 = 1396
+   ========================================================================== */
+
+/* ===== 区块根 ===== */
+section.team {
+  position: relative;
+  width: 1200px;
+  height: 1396px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;                 /* 透出页面背景 */
+}
+
+/* header 182：让出高度，由下一段 gap 控制 */
+section.team > .section-heading {
+  height: 182px;
+  margin: 0 0 60px;                 /* 182 + 60 = 242 */
+  flex: none;
+}
+
+/* ===== team-body ===== */
+section.team .team-body {
+  width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+}
+
+/* ===== team-top 402 + gap60 ===== */
+section.team .team-top {
+  width: 1200px;
+  height: 402px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  margin: 0 0 60px;                 /* 覆盖旧的高度/间距 */
+  flex: none;
+}
+
+/* ---------- 我的队伍 ---------- */
+section.team .my-team {
+  width: 740px;                     /* 714 容不下 4×170+3×16=728，放宽避免溢出 */
+  height: 402px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;                 /* 旧 CSS 无背景，保持透明 */
+}
+
+section.team .my-team > h3 {
+  margin: 0;
+  font-family: var(--font, "MiSans VF", "MiSans", sans-serif);
+  font-size: 50px;                  /* 原稿 50（旧 CSS 是 40） */
+  font-weight: 700;
+  /* 设计稿：标题文字 6372..6415（高 43），副标题 6447..6465。
+     原 line-height:1.2(60px) 会在 50px 字上多撑 17px 并挤压下方，改为 1.0 */
+  line-height: 1;                   
+  letter-spacing: 2px;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+section.team .my-team > p {
+  /* 设计稿：标题底 6415 → 副标题顶 6447，间隔 32px */
+  margin: 32px 0 0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #FBFBFB;
+  text-align: center;
+}
+
+/* 槽位容器：相对 team-top 顶 152（旧 CSS 用 margin-top 24 + 内容高度，不准） */
+/* 4×170 + 3×16 = 728 > my-team 的 714 → 容器需放宽并允许溢出居中 */
+/* Figma 实测：槽位左边缘相对 my-team = 66px，间距 16
+   → 4×170 + 3×16 = 728，故 66..794（my-team 宽 740 可容纳） */
+section.team .team-slots {
+  position: absolute;
+  left: 66px;
+  right: auto;
+  top: 152px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16px;
+  width: 728px;
+  max-width: none;
+  height: 250px;
+  margin: 0;                        /* 覆盖旧 margin-top:24px */
+}
+
+/* ---------- 槽位：原生 021 已含圆形「+」与挂旗外形 ---------- */
+section.team .team-slot {
+  position: relative;
+  width: 170px;
+  height: 250px;
+  flex: none;
+  padding: 0;
+  border: none;                     /* 覆盖旧 border */
+  clip-path: none;                  /* 覆盖旧 clip-path，改由原生图承担外形 */
+  background: url("figma-original/021-Group 1940698453.png") center / 170px 250px no-repeat;
+  color: #D8C4AA;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+section.team .team-slot:hover {
+  filter: brightness(1.12);
+}
+
+/* 原生图自带「+」→ 隐藏旧 CSS 绘制的圆形 span，避免重复 */
+section.team .team-slot > span {
+  display: none;
+}
+
+/* 文案放 bottom 44 */
+section.team .team-slot > small {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 44px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #D8C4AA;
+  text-align: center;
+}
+
+/* ---------- 邀请有礼：原生 019 ---------- */
+section.team .invite-panel {
+  position: relative;
+  width: 420px;
+  height: 402px;
+  flex: none;
+  background: url("figma-original/019-Frame 2131333068.png") center / 420px 403px no-repeat;
+  border: none;                     /* 覆盖旧 border */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 116px 34px 96px;         /* 避开原生图标题(y~60-90)与底部箭头 */
+  box-sizing: border-box;
+  color: #E8D9C5;
+}
+
+/* 原生图已含「邀请有礼」标题 → DOM h3 视觉隐藏，保留无障碍 */
+section.team .invite-panel > h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+section.team .invite-panel > p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: #E8D9C5;
+  text-align: center;
+}
+
+section.team .invite-panel > span {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #FFD98A;
+}
+
+section.team .invite-panel .texture-button {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 24px;
+  width: 268px;
+  height: 56px;
+  margin: 0;                        /* 覆盖旧 margin-top:auto */
+}
+
+/* ===== week-heading 77 + gap60 ===== */
+section.team .week-heading {
+  width: 1200px;
+  height: 77px;
+  margin: 0 0 60px;                 /* ★ margin-top:0 消除与 team-top 的 double gap */
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  flex: none;
+}
+
+section.team .week-heading h3 {
+  margin: 0;
+  font-family: var(--font, "MiSans VF", sans-serif);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+}
+
+section.team .week-heading p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #C9A882;
+}
+
+/* ===== week-grid 555 ===== */
+/* 4×284 + 3×21 = 1199 */
+section.team .week-grid {
+  width: 1199px;
+  height: 555px;
+  display: grid;
+  grid-template-columns: repeat(4, 284px);
+  gap: 21px;                        /* 覆盖旧 21.33，统一为 21 */
+  justify-content: center;
+  align-content: start;
+  flex: none;
+}
+
+/* ---------- 周任务卡 284×555 ---------- */
+section.team .week-grid .week-card {
+  position: relative;
+  width: 284px;
+  height: 555px;                    /* 覆盖旧 640 */
+  box-sizing: border-box;
+  /* 设计稿：卡片顶 6955，卡头文字 6963..6984，任务一标题顶约 7035。
+     卡头 38 高 + 42 间隔 = 80；卡头背景需填满这 80px，否则中间露出空带。 */
+  padding: 38px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(0deg, rgba(151, 94, 41, 0.40), #19110d);
+  border: 1px solid rgba(151, 94, 41, 0.60);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* 卡头：直接 absolute top0 h38（HTML 里是 > header，非 .week-header） */
+section.team .week-grid .week-card > header {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: none;                     /* 覆盖旧 border-bottom */
+  background: linear-gradient(
+    180deg,
+    rgba(159, 103, 41, 1.00) 0%,
+    rgba(57, 37, 15, 0.00) 100%
+  );
+  border-radius: 4px 4px 0 0;
+}
+
+section.team .week-grid .week-card > header h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FFF2DC;
+  letter-spacing: 0.5px;
+}
+
+section.team .week-grid .week-card > header time {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: #E4D2BC;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- 两条任务：各 116，间隔 16 + 1px divider ---------- */
+section.team .week-grid .week-card .week-task {
+  position: relative;               /* 覆盖旧的 margin-top:22px */
+  margin: 0;
+  padding: 0;
+  height: 116px;
+  flex: none;
+  display: block;
+}
+
+section.team .week-grid .week-card .week-task + .week-task {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(151, 94, 41, 0.45);
+}
+
+section.team .week-grid .week-card .week-task h5 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #FFFFFF;
+  overflow: hidden;                 /* 给右浮动状态徽标留位 */
+}
+
+/* 状态徽标：HTML 用 span.incomplete / span.complete */
+section.team .week-grid .week-card .week-task h5 > span {
+  float: right;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+section.team .week-grid .week-card .week-task h5 > span.incomplete {
+  color: #FFD9D0;
+  background: rgba(138, 58, 42, 0.85);
+}
+
+section.team .week-grid .week-card .week-task h5 > span.complete {
+  color: #D6FFE5;
+  background: rgba(46, 125, 82, 0.85);
+}
+
+section.team .week-grid .week-card .week-task p {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 330;
+  line-height: 1.45;
+  color: #ffffffcc;
+}
+
+/* ---------- 奖励区：在 task 之下，流内，82 高 ---------- */
+/* ★ 覆盖旧 .week-card>.awards{position:absolute;bottom:115px}，改为流内 */
+section.team .week-grid .week-card > .awards {
+  position: static;
+  margin: 16px 0 0;
+  padding: 0;
+  height: 82px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 40px;
+  flex: none;
+}
+
+section.team .week-grid .week-card > .awards .award {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  flex: none;
+  width: 52px;
+}
+
+/* 图标：JS 输出的是 <div data-icon>，不是 <img> */
+section.team .week-grid .week-card > .awards .award > [data-icon] {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  background-position: center;
+  background-size: 52px 52px;
+  background-repeat: no-repeat;
+  /* 兜底：若图标资源未就位，用渐变圆点占位，避免空白 */
+  background-image: url("figma-original/sign-icon-0.png");
+  background-color: #f4dda7;
+  border-radius: 7px;
+}
+
+section.team .week-grid .week-card > .awards .award > .award-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+section.team .week-grid .week-card > .awards .award > .coin-label {
+  color: #6B4B10;
+  background: rgba(243, 226, 176, 0.92);
+}
+
+section.team .week-grid .week-card > .awards .award > .gift-label {
+  color: #4A3B8A;
+  background: rgba(215, 207, 245, 0.92);
+}
+
+
+/* Asset-specific overrides: preserve independent original icon images. */
+section.team .week-grid .week-card > .awards .award > [data-icon="gift"]{background-image:url("figma-original/sign-icon-1.png");background-color:#d2c7fa;}
+section.team .week-grid .week-card > .awards .award > [data-icon]{width:46px;height:46px;background-size:46px 46px;border-radius:7px;}
+section.team .week-grid .week-card > .awards{padding-top:10px;}
+section.team .week-grid .week-card header time{font-size:18px;}
+section.team .week-grid .week-card .week-task p{margin-top:26px;}
+section.team .team-slot>small{bottom:52px;font-size:20px;}
+section.team .my-team>p{font-size:20px;color:#fbfbfb;}
+section.team .week-heading>p{font-size:22px;color:#fbfbfb;}
+section.team .invite-panel>p{font-size:22px;line-height:38px;}
+section.team .invite-panel>.texture-button{bottom:46px;}
+
+/* ---------- 领取按钮 268×56 left8 bottom24 ---------- */
+section.team .week-grid .week-card > .texture-button {
+  position: absolute;
+  left: 8px;                        /* 覆盖旧 left:20px */
+  bottom: 24px;
+  width: 268px;                     /* 覆盖旧 244px */
+  height: 56px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font, "MiSans VF", sans-serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #080808;
+}

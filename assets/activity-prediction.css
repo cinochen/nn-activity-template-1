@@ -1,0 +1,1286 @@
+/* ============================================================================
+   activity-prediction.css — 「最强预言家：赛事竞猜赢海量积分」
+   ----------------------------------------------------------------------------
+   设计规范沿用活动模板1：
+     · 内容区宽 1200（与奖励区、小队任务一致），队伍卡 252，模块间距 120，标题 50px/700 渐变
+     · 面板：linear-gradient(#2B1E18 → #19110D)，描边 rgba(151,94,41,.6)
+     · 强调色：琥珀 #FFB665 / 金 #FBC42B / 米金文字 #E8C79A
+   本文件在 activity-fidelity.css 之后加载，仅作用于 #prediction 与竞猜弹窗。
+   ========================================================================== */
+
+/* ---------- 舞台：新增模块后底图下方补一段同色底 ----------
+   原生 page-background.png 只画到 y=8371，底部像素约 #130a06，
+   新模块延续到其下方，这里用同色填充接住，不改变原有画面。 */
+.page-background { background-color: #130a06; }
+
+/* ============================================================================
+   1. 区块根
+   ========================================================================== */
+section.prediction {
+  position: relative;
+  width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+}
+
+section.prediction > .section-heading {
+  height: 182px;
+  margin: 0 0 40px;
+  flex: none;
+}
+
+/* ---------- DOM 艺术标题（新模块无原生标题资源，改用样式还原） ---------- */
+#prediction .section-heading::before {
+  content: none;
+  background: none;
+}
+
+#prediction .section-heading::after {
+  display: none;
+}
+
+#prediction .heading-art {
+  display: block;
+  inset: 0 0 auto;
+  font-size: 96px;
+  line-height: 105px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #fff;
+  opacity: .075;
+  text-align: center;
+}
+
+#prediction .section-heading h2 {
+  color: transparent;
+  background: linear-gradient(#ffca8e 20%, #fff 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 50px;
+  line-height: 68px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+#prediction .heading-rule {
+  display: block;
+  position: relative;
+  top: 104px;
+  left: 0;
+  width: 1098px;
+  height: 43px;
+  background: url("figma-original/title-rule.png") center / contain no-repeat;
+}
+
+#prediction .heading-rule::before,
+#prediction .heading-rule::after {
+  position: absolute;
+  top: -46px;
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: rgba(255, 236, 214, .34);
+}
+
+#prediction .heading-rule::before {
+  content: "▷▷▷";
+  left: 62px;
+}
+
+#prediction .heading-rule::after {
+  content: "◁◁◁";
+  right: 62px;
+}
+
+/* 副标题：沿用其它模块 p 的位置（top 157） */
+#prediction .section-heading p {
+  top: 157px;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 330;
+  color: #fbfbfb;
+}
+
+/* ============================================================================
+   2. 操作条：竞猜记录 / 竞猜规则
+   ========================================================================== */
+/* 宽度与奖励区、小队任务保持一致（1200），不再收窄成 1144 */
+.prediction-body {
+  width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+}
+
+/* 与「福利抽奖」的操作条完全一致：44 高、171 宽、#5D3817、居中、gap16 */
+.prediction-actions {
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 40px;
+  flex: none;
+}
+
+.prediction-actions button {
+  width: 171px;
+  background: #5d3817;
+  color: #fff;
+  font-size: 18px;
+  transition: background .18s ease, color .18s ease;
+}
+
+.prediction-actions button:hover {
+  background: #6f4520;
+}
+
+/* ============================================================================
+   3. 竞猜类型切换
+   ========================================================================== */
+.prediction-tabs {
+  position: relative;
+  width: 1200px;
+  height: 66px;
+  display: flex;
+  gap: 3px;
+  margin-bottom: 44px;
+  flex: none;
+}
+
+.prediction-tabs button {
+  position: relative;
+  flex: 1;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #d9b58c;
+  background: linear-gradient(180deg, #33200f, #221407);
+  border: 1px solid #6b4526;
+  transition: color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.prediction-tabs button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 214, 160, .10), transparent 55%);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+
+.prediction-tabs button:hover {
+  color: #ffe3bd;
+}
+
+.prediction-tabs button:hover::before {
+  opacity: 1;
+}
+
+.prediction-tabs button[aria-selected="true"] {
+  color: #3b230b;
+  font-weight: 700;
+  background: linear-gradient(180deg, #ffd3a2, #f09246);
+  border-color: #ffd8ad;
+  box-shadow: 0 10px 26px rgba(240, 146, 70, .26);
+}
+
+.prediction-tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  margin-left: -9px;
+  border: 9px solid transparent;
+  border-top-color: #f09246;
+}
+
+.prediction-tabs button span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================================
+   4. 竞猜卡：外框 + 底色；只有选项网格内部滚动，卡头固定
+   ========================================================================== */
+.prediction-card {
+  position: relative;
+  width: 1200px;
+  padding: 32px;
+  background:
+    radial-gradient(rgba(255, 214, 160, .045) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #2b1e18, #1a110b 62%, #150e09);
+  border: 1px solid rgba(151, 94, 41, .62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 160, .10),
+    0 24px 60px rgba(0, 0, 0, .34);
+  flex: none;
+}
+
+.prediction-card.pred-in .prediction-grid .team-option {
+  animation: pred-rise .42s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+.prediction-card.pred-in .prediction-grid .team-option:nth-child(2) { animation-delay: .04s; }
+.prediction-card.pred-in .prediction-grid .team-option:nth-child(3) { animation-delay: .08s; }
+.prediction-card.pred-in .prediction-grid .team-option:nth-child(4) { animation-delay: .12s; }
+.prediction-card.pred-in .prediction-grid .team-option:nth-child(5) { animation-delay: .10s; }
+.prediction-card.pred-in .prediction-grid .team-option:nth-child(6) { animation-delay: .14s; }
+.prediction-card.pred-in .prediction-grid .team-option:nth-child(7) { animation-delay: .18s; }
+.prediction-card.pred-in .prediction-grid .team-option:nth-child(8) { animation-delay: .22s; }
+
+@keyframes pred-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prediction-card.pred-in .prediction-grid .team-option { animation: none; }
+  .team-option { transition: none; }
+}
+
+/* 卡头：标题行在上，副信息行（时间 + 结论）紧随其下 */
+.prediction-card-head {
+  position: relative;
+}
+
+.prediction-card-head h3 {
+  padding-right: 0;
+}
+
+/* 副信息行：左侧时间、右侧结论，与标题之间 12px */
+.prediction-sub {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 330;
+  color: #fff;
+}
+
+.prediction-sub .prediction-when {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 时间前的白色圆点，沿用原截止时间标记 */
+.prediction-sub .prediction-when::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, .75);
+}
+
+/* 问题行：标题 + 紧贴在其右侧的状态徽标，翻页控件靠右 */
+/* 标题行：卡片顶部即为标题，不再为已移除的标签行留白 */
+.prediction-question {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 0;
+}
+
+/* 标题不再 flex:1 撑满，让状态徽标紧贴标题右缘；
+   翻页控件用 margin-left:auto 单独推到最右 */
+.prediction-card h3 {
+  margin: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 48px;
+  color: #ffffff;
+  letter-spacing: 0;
+}
+
+.prediction-slide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: auto;
+}
+
+.prediction-count {
+  margin-right: 4px;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, .55);
+  font-variant-numeric: tabular-nums;
+}
+
+.prediction-count b {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.slide-arrow {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .4);
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.slide-arrow:hover:not(:disabled) {
+  background: rgba(255, 255, 255, .18);
+  border-color: #fff;
+  color: #fff;
+}
+
+.slide-arrow:disabled {
+  color: rgba(255, 255, 255, .3);
+  border-color: rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .03);
+  cursor: default;
+}
+
+/* 状态徽标：位于问题行右侧，与翻页控件并排，不再绝对定位 */
+.prediction-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  flex: none;
+  padding: 0 18px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .45);
+  background: rgba(255, 255, 255, .08);
+}
+
+.prediction-state::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* 各状态统一白色，仅用边框/填充强弱区分 */
+.prediction-state.is-upcoming {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .3);
+  background: rgba(255, 255, 255, .05);
+}
+
+.prediction-state.is-sealed {
+  color: rgba(255, 255, 255, .6);
+  border-color: rgba(255, 255, 255, .26);
+  background: rgba(255, 255, 255, .04);
+}
+
+.prediction-state.is-open {
+  color: #fff;
+}
+
+.prediction-state.is-pending {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .62);
+  background: rgba(255, 255, 255, .12);
+}
+
+.prediction-state.is-pending::before {
+  animation: pred-pulse 1.8s ease-in-out infinite;
+}
+
+.prediction-state.is-won {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .7);
+  background: rgba(255, 255, 255, .14);
+}
+
+.prediction-state.is-lost {
+  color: rgba(255, 255, 255, .6);
+  border-color: rgba(255, 255, 255, .26);
+  background: rgba(255, 255, 255, .04);
+}
+
+@keyframes pred-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 255, 255, .45); }
+  50% { opacity: .55; box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
+}
+
+/* ============================================================================
+   5. 战队选项
+   ========================================================================== */
+.prediction-grid {
+  display: grid;
+  /* 四列在卡内等分铺满，左右与卡头对齐 */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 252px;
+  gap: 24px;
+  margin-top: 28px;
+  /* 最多显示两行（8 个）；更多时在网格内滚动，卡头保持固定。
+     滚动条默认隐藏，鼠标移入网格时才淡入（见下方规则） */
+  max-height: 544px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  /* overflow 会裁剪悬停时上移的卡片与描边光晕，四周留出余量；
+     上下各 8px，正好容纳 translateY(-4px) 与 6px 投影 */
+  padding: 8px;
+  margin: 20px -8px -8px;
+}
+
+/* 细滚动条，避免打断卡片视觉；默认透明，鼠标移入网格才出现 */
+.prediction-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.prediction-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.prediction-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 183, 101, 0);
+  border-radius: 3px;
+  transition: background .22s ease;
+}
+
+.prediction-grid:hover::-webkit-scrollbar-thumb,
+.prediction-grid:focus-within::-webkit-scrollbar-thumb {
+  background: rgba(255, 183, 101, .45);
+}
+
+.prediction-grid:hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 183, 101, .7);
+}
+
+.prediction-grid:hover {
+  scrollbar-color: rgba(255, 183, 101, .45) transparent;
+}
+
+.team-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  height: 252px;
+  padding: 24px 12px 34px;
+  color: #f4e2cc;
+  background: none;
+  border: 0;
+  transition: transform .2s ease;
+}
+
+/* 旗面：只负责底色，形状由 clip-path 裁出 */
+.team-flag {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #3b2617, #221509);
+  clip-path: polygon(0 0, 100% 0, 100% 91%, 50% 100%, 0 91%);
+  transition: background .2s ease;
+  pointer-events: none;
+}
+
+/* 封边：SVG 沿锦旗折角轮廓走一圈，底摆的 V 形缺口也一起描上 */
+.team-flag-edge {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.team-flag-edge path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke .2s ease, opacity .2s ease, stroke-width .2s ease;
+}
+
+.team-flag-edge .flag-line {
+  stroke: rgba(151, 94, 41, .62);
+  stroke-width: 2;
+}
+
+.team-option::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  z-index: 1;
+  width: 150px;
+  height: 96px;
+  margin-left: -75px;
+  background: radial-gradient(50% 100% at 50% 50%, rgba(255, 183, 101, .16), transparent 70%);
+  opacity: 0;
+  transition: opacity .2s ease;
+  pointer-events: none;
+}
+
+.team-option:hover {
+  transform: translateY(-4px);
+}
+
+.team-option:hover .team-flag {
+  background: linear-gradient(180deg, #462d1a, #291a0d);
+}
+
+/* 悬停态就是选中态：同一套单层封边 */
+.team-option:hover .team-flag-edge .flag-line {
+  stroke: #ffcf8a;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 6px rgba(255, 183, 101, .45));
+}
+
+.team-option:hover::before {
+  opacity: 1;
+}
+
+.team-option:hover .team-crest svg {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .5));
+}
+
+/* 焦点环同样贴着旗形走，避免出现矩形边框 */
+.team-option:focus-visible {
+  outline: 0;
+}
+
+.team-option:focus-visible .team-flag-edge .flag-line {
+  stroke: #ffdc69;
+  stroke-width: 3;
+}
+
+.prediction-tabs button:focus-visible,
+.prediction-actions button:focus-visible {
+  outline: 3px solid #ffdc69;
+  outline-offset: 3px;
+}
+
+.team-crest {
+  position: relative;
+  z-index: 1;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+}
+
+.team-crest svg {
+  width: 96px;
+  height: 96px;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .45));
+}
+
+.team-name {
+  position: relative;
+  z-index: 1;
+  margin-top: 2px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 28px;
+  color: #fbfbfb;
+}
+
+/* 队伍卡副标题：参与人数 + 占比 */
+.team-full {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  padding: 0 2px;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: .3px;
+  line-height: 20px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-check {
+  display: none;
+}
+
+/* ---------- 参与成功：直接沿用鼠标移入的封边，外框即代表已选 ---------- */
+.team-option.is-bet {
+  color: #fff;
+  transform: none;
+}
+
+.team-option.is-bet .team-flag,
+.team-option.is-bet:hover .team-flag {
+  background: linear-gradient(180deg, #462d1a, #291a0d);
+}
+
+.team-option.is-bet .team-flag-edge .flag-line,
+.team-option.is-bet:hover .team-flag-edge .flag-line {
+  stroke: #ffcf8a;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 6px rgba(255, 183, 101, .45));
+}
+
+.team-option.is-bet::before {
+  opacity: 1;
+}
+
+/* 仅 2 支战队的场次：列宽与四列场次一致（264），居中排列 */
+.prediction-grid.is-duo {
+  grid-template-columns: repeat(2, 264px);
+  justify-content: center;
+}
+
+/* ---------- 已结算：正确战队卡 ---------- */
+/* 正确答案用金色实心封边 + 顶部「正确答案」角标，与「已参与」的金色描边区分开；
+   同时带上 is-bet 时（用户猜中）以正确答案样式为准 */
+.team-option.is-answer .team-flag,
+.team-option.is-answer.is-bet .team-flag {
+  background: linear-gradient(180deg, #4f3218, #2a1a0c);
+}
+
+.team-option.is-answer .team-flag-edge .flag-line,
+.team-option.is-answer:hover .team-flag-edge .flag-line,
+.team-option.is-answer.is-bet .team-flag-edge .flag-line,
+.team-option.is-answer.is-bet:hover .team-flag-edge .flag-line {
+  stroke: #fbc42b;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 9px rgba(251, 196, 43, .6));
+}
+
+.team-option.is-answer::before {
+  opacity: 1;
+}
+
+/* 正确答案角标：压在卡顶正中，不遮挡队徽 */
+.team-answer {
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  z-index: 3;
+  transform: translateX(-50%);
+  padding: 3px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 18px;
+  color: #2a1806;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffe09a, #f6c14a);
+  box-shadow: 0 4px 12px rgba(251, 196, 43, .35);
+}
+
+/* 正确答案卡上，队徽与队名也给到金色高亮 */
+.team-option.is-answer .team-name {
+  color: #ffe9a8;
+}
+
+.team-option.is-answer .team-crest svg {
+  filter: drop-shadow(0 0 12px rgba(251, 196, 43, .45));
+}
+
+/* 正确答案卡即便带了 is-locked，也要保持全亮和金色描边 */
+.team-option.is-answer .team-name,
+.team-option.is-answer.is-locked .team-name,
+.team-option.is-answer .team-full,
+.team-option.is-answer.is-locked .team-full {
+  opacity: 1;
+  filter: none;
+  color: #ffe9a8;
+}
+
+.team-option.is-answer .team-crest svg,
+.team-option.is-answer.is-locked .team-crest svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 12px rgba(251, 196, 43, .45));
+}
+
+.team-option.is-bet:hover {
+  transform: none;
+}
+
+/* ---------- 其它选项锁定 ---------- */
+.team-option.is-locked {
+  cursor: default;
+  transform: none;
+}
+
+.team-option.is-locked .team-flag {
+  background: linear-gradient(180deg, #2a1c10, #190f07);
+}
+
+.team-option.is-locked .team-flag-edge .flag-line {
+  stroke: rgba(151, 94, 41, .26);
+}
+
+.team-option.is-locked .team-crest svg,
+.team-option.is-locked .team-name,
+.team-option.is-locked .team-full {
+  opacity: .38;
+  filter: grayscale(.7);
+}
+
+.team-option.is-locked:hover {
+  transform: none;
+}
+
+.team-option.is-locked:hover .team-flag {
+  background: linear-gradient(180deg, #2a1c10, #190f07);
+}
+
+.team-option.is-locked:hover .team-flag-edge .flag-line {
+  stroke: rgba(151, 94, 41, .26);
+  stroke-width: 2;
+  filter: none;
+}
+
+.team-option.is-locked:hover .team-crest svg {
+  filter: grayscale(.7);
+}
+
+.team-option.is-locked::before {
+  opacity: 0;
+}
+
+/* ============================================================================
+   7. 竞猜弹窗（支付确认）— 与记录 / 规则弹窗同一套白底样式
+   尺寸与内边距见下方 dialog.records-dialog.pay-dialog
+   ========================================================================== */
+
+/* 弹窗内的问题描述见下方 dialog.records-dialog.pay-dialog .dialog-question */
+
+/* 所选战队一行 */
+.pay-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #f7f8fa;
+  border: 1px solid #e5e6eb;
+  border-radius: 4px;
+}
+
+.pay-choice svg {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.pay-choice strong {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #1f2329;
+}
+
+.pay-choice > span:last-child {
+  margin-left: auto;
+  font-size: 13px;
+  color: #86909c;
+}
+
+/* 消耗 / 倍率 / 奖励 三栏 */
+.pay-figures {
+  display: flex;
+  margin: 16px 0 0;
+  border: 1px solid #e5e6eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.pay-figures div {
+  flex: 1;
+  padding: 12px;
+  background: #fff;
+}
+
+.pay-figures div + div {
+  border-left: 1px solid #e5e6eb;
+}
+
+.pay-figures dt {
+  font-size: 12px;
+  color: #86909c;
+}
+
+.pay-figures dd {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: #1f2329;
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-figures dd small {
+  margin-left: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #86909c;
+}
+
+/* 说明文字 */
+.pay-note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 21px;
+  color: #4e5969;
+}
+
+.pay-note b {
+  color: #1f2329;
+  font-weight: 600;
+}
+
+.pay-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ============================================================================
+   活动页弹窗统一按钮规范（后续所有确认/取消弹窗复用）
+   · 确认：黑底白字、无边框，排在左侧
+   · 取消：浅灰底深色字、无边框，排在右侧
+   ========================================================================== */
+.dialog-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.dialog-btn {
+  flex: 1;
+  height: 44px;
+  border: 0;
+  border-radius: 4px;
+  font-family: "MiSans VF", sans-serif;
+  font-size: 16px;
+  /* 弹窗按钮文案不加粗：与模板正文同一字重 */
+  font-weight: 400;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+
+/* 确认：黑底白字 */
+.dialog-btn.is-primary {
+  color: #fff;
+  background: #1f2329;
+}
+
+.dialog-btn.is-primary:hover {
+  background: #000;
+}
+
+.dialog-btn.is-primary:disabled {
+  color: #fff;
+  background: #c9cdd4;
+  cursor: default;
+}
+
+/* 取消：浅灰底深色字 */
+.dialog-btn.is-ghost {
+  color: #1f2329;
+  background: #f2f3f5;
+}
+
+.dialog-btn.is-ghost:hover {
+  background: #e5e6eb;
+}
+
+/* 兼容支付弹窗原有的类名，指向同一套规范 */
+.pay-confirm {
+  flex: 1;
+  height: 44px;
+  font-family: "MiSans VF", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #fff;
+  background: #1f2329;
+  border: 0;
+  border-radius: 4px;
+  transition: background .18s ease;
+}
+
+.pay-confirm:hover {
+  background: #000;
+}
+
+.pay-confirm:disabled {
+  color: #fff;
+  background: #c9cdd4;
+  cursor: default;
+}
+
+.pay-cancel {
+  flex: 1;
+  height: 44px;
+  font-family: "MiSans VF", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #1f2329;
+  background: #f2f3f5;
+  border: 0;
+  border-radius: 4px;
+  transition: background .18s ease;
+}
+
+.pay-cancel:hover {
+  background: #e5e6eb;
+}
+
+/* 通用提示弹窗（activityDialog）正文 */
+dialog.records-dialog .dialog-message {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: #4e5969;
+  text-align: left;
+}
+
+/* ---------- 竞猜记录 / 竞猜规则弹窗：共用白底基底 ---------- */
+/* 用 .records-dialog 前缀提高特异性，压过 activity-layout.css 里的
+   dialog{...} 与 dialog p{...} 基础规则（深底、420 宽、居中行高等） */
+.records-dialog,
+dialog.records-dialog {
+  width: 900px;
+  max-width: calc(100vw - 32px);
+  padding: 0;
+  text-align: left;
+  color: #1f2329;
+  background: #fff;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .35);
+}
+
+.records-dialog form {
+  display: flex;
+  flex-direction: column;
+  max-height: min(78vh, 680px);
+  padding: 32px 36px 28px;
+  text-align: left;
+}
+
+/* 压过 dialog p 的默认行高与外边距 */
+dialog.records-dialog p {
+  margin: 0;
+  line-height: inherit;
+  text-align: left;
+}
+
+/* ---------- 支付确认弹窗尺寸：必须写在 .records-dialog 之后，
+   否则会被上面的 width:900px 与 form padding 覆盖 ---------- */
+dialog.records-dialog.pay-dialog {
+  width: 420px;
+}
+
+/* 内边距与各区块间距统一按 8 的倍数：24 / 16 / 16 / 24 */
+dialog.records-dialog.pay-dialog form {
+  padding: 24px;
+  max-height: none;
+}
+
+/* 说明文字与问题描述：特异性要高于上面 dialog.records-dialog p 的 margin:0 */
+dialog.records-dialog.pay-dialog .dialog-question {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: #4e5969;
+  text-align: left;
+}
+
+dialog.records-dialog.pay-dialog .pay-note {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 21px;
+  color: #4e5969;
+  text-align: left;
+}
+
+.records-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* 弹窗标题：与活动模板内其它小标题同级，避免过大过粗 */
+.records-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #1f2329;
+}
+
+.records-close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  color: #4e5969;
+  background: transparent;
+  border: 0;
+}
+
+.records-close:hover {
+  color: #1f2329;
+}
+
+.records-table {
+  margin-top: 28px;
+  overflow: hidden;
+}
+
+.records-row {
+  display: grid;
+  /* 时间 / 内容 / 花费 / 奖励，给「竞猜内容」留出最大余量 */
+  grid-template-columns: 200px minmax(0, 1fr) 132px 168px;
+  align-items: center;
+}
+
+/* 表头：浅灰底 */
+.records-row.is-head {
+  min-height: 50px;
+  background: #f5f6f7;
+  font-size: 15px;
+  color: #1f2329;
+}
+
+.records-row:not(.is-head) {
+  border-bottom: 1px solid #eceef0;
+  font-size: 15px;
+  color: #1f2329;
+}
+
+.records-row > * {
+  padding: 16px 24px;
+  min-width: 0;
+}
+
+/* 数据行不做竖向分隔线，只有表头有浅灰底 */
+.records-row.is-head > * + * {
+  border-left: 0;
+}
+
+.records-row .rec-time {
+  font-size: 15px;
+  color: #1f2329;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.records-row .rec-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 场次标签改成浅色描边小标 */
+.rec-type {
+  flex: none;
+  padding: 2px 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #4e5969;
+  background: #f5f6f7;
+  border: 1px solid #e5e6eb;
+}
+
+.rec-question {
+  line-height: 26px;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+.rec-cost {
+  color: #1f2329;
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-reward {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-reward b {
+  font-weight: 700;
+  color: #1f2329;
+}
+
+.rec-reward b.is-zero {
+  color: #1f2329;
+}
+
+/* 状态：浅灰底小标签 */
+.rec-state {
+  padding: 2px 10px;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  color: #4e5969;
+  background: #f2f3f5;
+  border: 1px solid #e5e6eb;
+}
+
+.rec-state.is-pending,
+.rec-state.is-won,
+.rec-state.is-lost {
+  color: #4e5969;
+  background: #f2f3f5;
+  border-color: #e5e6eb;
+}
+
+.records-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.records-empty {
+  margin: 0;
+  padding: 48px 0 40px;
+  text-align: center;
+  font-size: 16px;
+  color: #86909c;
+}
+
+/* 底部「没有更多了」 */
+.records-more {
+  margin: 0;
+  padding: 24px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: #86909c;
+}
+
+/* ---------- 竞猜规则弹窗：与记录弹窗同一套白底样式 ---------- */
+.rules-dialog {
+  width: 660px;
+}
+
+.rules-body {
+  margin-top: 24px;
+  padding-right: 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  text-align: left;
+}
+
+/* 规则正文按弹窗宽度换行，不产生横向滚动 */
+.rule-item p,
+.rule-item h3 {
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.rule-item + .rule-item {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eceef0;
+}
+
+.rule-item h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #1f2329;
+}
+
+.rule-item h3 span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: #4e5969;
+  background: #f2f3f5;
+  border-radius: 2px;
+}
+
+.rule-item p {
+  margin: 8px 0 0 28px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #4e5969;
+}
+
+/* ============================================================================
+   8. 轻提示
+   ========================================================================== */
+.prediction-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 56px;
+  z-index: 60;
+  transform: translate(-50%, 16px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  font-size: 15px;
+  color: #ffe6c6;
+  background: rgba(38, 23, 13, .96);
+  border: 1px solid rgba(255, 183, 101, .6);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.prediction-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.prediction-toast::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffb665;
+}

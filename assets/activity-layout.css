@@ -1,0 +1,202 @@
+
+@font-face{font-family:"MiSans VF";src:url("fonts/MiSansVF.subset.woff2") format("woff2");font-weight:150 700;font-display:swap}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:#160b05;color:#fbfbfb;font-family:"MiSans VF",sans-serif}
+h1,h2,h3,h4,h5,p,ol{margin:0}
+button,a{font:inherit}
+button{border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #ffdc69;outline-offset:3px}
+button:disabled{cursor:default}
+
+#viewport{width:100%;overflow:hidden;position:relative}
+main#activity{width:2560px;height:8371px;position:relative;transform-origin:0 0;overflow:hidden;isolation:isolate;font-synthesis:none}
+
+.page-background{position:absolute;inset:0;z-index:-1;background:url("figma-original/page-background.png") 0 0/2560px 8371px no-repeat;pointer-events:none}
+
+.brand{position:absolute;top:20px;left:40.58px;width:225px;height:40px}
+.rules-tab{position:absolute;top:346px;right:0;width:57px;height:157px;border-radius:12px 0 0 12px;background:#fbd407;color:#121000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 0 12px 0;font-size:24px;font-weight:700;box-sizing:border-box;overflow:visible}
+.rules-tab span{writing-mode:vertical-rl;letter-spacing:2px;line-height:1;white-space:nowrap}
+
+.content{position:relative;width:1200px;margin:auto;padding-top:665.17px;display:flex;flex-direction:column;gap:120px}
+.content>*{flex:none}
+.reward-group{display:flex;flex-direction:column;gap:40px;height:1653px}
+.tabs{display:flex;width:1200px;height:66px;flex:none;overflow:hidden}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#5d3817;border-right:2px solid #160b05;transform:skew(-12deg)}
+.tab>*{transform:skew(12deg)}
+.tab strong{font-size:24px;line-height:30px;font-weight:700;color:#e8c79a}
+.tab small{font-size:12px;line-height:16px;color:#b89a79}
+.tab.active{background:#ffb665}
+.tab.active strong{color:#3b230b}
+.tab.active small{color:#90663e}
+
+section{position:relative;width:1200px;display:flex;flex-direction:column;align-items:center;flex:none}
+section.reward{height:1547px}
+section.checkin{height:611px}
+section.tasks{height:1544px}
+section.lottery{height:1161px}
+section.team{height:1396px}
+section.competition{height:464px}
+
+.section-heading{position:relative;width:1098px;height:182px;flex:none;text-align:center}
+.section-heading h2{position:absolute;left:0;right:0;top:44px;font-size:50px;line-height:68px;letter-spacing:0;font-weight:700;color:transparent;background:linear-gradient(#ffca8e 20%,#fff 80%);background-clip:text;-webkit-background-clip:text;white-space:nowrap}
+.heading-art{position:absolute;inset:0 0 auto;font-size:96px;line-height:105px;font-weight:700;color:#fff;opacity:.07;pointer-events:none}
+.heading-rule{position:absolute;top:104px;left:0;width:1098px;height:43px;background:url("figma-original/title-rule.png") center/contain no-repeat}
+.section-heading::before,.section-heading::after{content:"";position:absolute;top:22px;width:54px;height:76px;background:url("figma-original/title-left.png") center/contain no-repeat}
+.section-heading::before{left:48px}
+.section-heading::after{right:48px;background-image:url("figma-original/title-right.png")}
+.section-heading p{position:absolute;top:157px;left:50%;width:1200px;transform:translateX(-50%);font-size:22px;line-height:29px;font-weight:330;color:#fbfbfb}
+.section-heading.compact{height:147px}
+
+.reward>.section-heading{margin-bottom:40px}
+.reward-body{width:1200px;display:flex;flex-direction:column;gap:40px}
+.account-bar{height:39px;display:flex;align-items:center;justify-content:center;gap:24px;font-size:20px}
+.account-bar b{font-weight:400}
+.account-bar button{background:none;color:#fbfbfb}
+.account-bar>*+*{border-left:1px solid #795c42;padding-left:24px}
+.account-bar a{color:#ffb665;text-decoration:underline;text-underline-offset:6px}
+.reward-list{display:flex;flex-direction:column;align-items:center;gap:60px}
+.reward-grid{width:1144px;height:1106px;display:grid;grid-template-columns:repeat(4,256px);grid-auto-rows:338px;gap:46px 40px}
+.reward-card{position:relative;width:256px;height:338px}
+.reward-card::before{content:"";position:absolute;left:-7px;top:-7px;width:269px;height:345.5px;background:url("figma-original/056-Frame 2131333395.png") center/269px 345.5px no-repeat;pointer-events:none}
+.reward-card.rare::before{background-image:url("figma-original/059-Frame 2131333394.png")}
+.reward-item{position:absolute;left:44px;top:20px;width:168px;height:168px;object-fit:contain}
+.reward-card h3{position:absolute;top:194px;left:12px;width:232px;font-size:20px;font-weight:500;line-height:27px;text-align:center;white-space:nowrap}
+.reward-card p{position:absolute;top:229px;left:12px;width:232px;font-size:18px;font-weight:400;line-height:24px;white-space:nowrap;text-align:center;color:#d1c8c2}
+.reward-card mark{background:none;color:#ffdf20}
+.texture-button{height:56px;background:url("figma-original/007-默认.png") center/100% 100% no-repeat;color:#080808;font-size:24px;font-weight:700;padding:0 12px;line-height:56px;white-space:nowrap}
+.reward-card>.texture-button{position:absolute;top:282px;left:-6px;width:268px}
+.more-button{width:552px;height:80px;background:#5d3817;color:white;font-size:24px;font-weight:700}
+
+.checkin>.section-heading{margin-bottom:60px}
+.checkin-wrap{position:relative;width:1200px;height:369px}
+.checkin-grid{width:1134px;display:grid;grid-template-columns:repeat(5,214px);gap:16px;margin:auto}
+.checkin-card{position:relative;width:214px;height:369px;background:none}
+.checkin-card::before{content:"";position:absolute;inset:0 0 26px;background:linear-gradient(#160b05aa,#160b0540),url("figma-original/130-底纹.png") top left/214px 343px no-repeat,url("figma-original/131-Rectangle 346242388.png") top left/214px 343px no-repeat;background-blend-mode:normal,screen,normal;clip-path:polygon(0 0,90% 0,100% 6%,100% 100%,0 100%);border:2px solid #dc934d66}
+.checkin-card.claimed{background:none}
+.checkin-card.today{background:none}
+.checkin-card.today::before{background:url("figma-original/051-签到卡片.png") center top/214px 343px no-repeat}
+.checkin-card h3{position:absolute;top:18.5px;left:0;right:0;font-size:32px;font-weight:600;line-height:40px;text-align:center}
+.checkin-icon{position:absolute;top:78.5px;left:37px;width:140px;height:140px;background:center/contain no-repeat}
+.checkin-card p{position:absolute;top:238.5px;left:0;right:0;text-align:center;font-size:24px;line-height:32px}
+.checkin-card>.texture-button{position:absolute;top:313px;left:21px;width:172px;background-image:url("figma-original/007-默认.png")}
+.checkin-card.claimed>.texture-button{background-image:url("figma-original/007-默认.png");filter:grayscale(1)}
+.checkin-card.claimed h3,.checkin-card.claimed p,.checkin-card.today p{color:#fff9}
+.checkin-arrow{position:absolute;top:154px;width:40px;height:40px;font-size:0;background:url("figma-original/041-签到箭头.png") center/40px 40px no-repeat}
+.checkin-arrow.previous{left:-28px;transform:rotate(180deg)}
+.checkin-arrow.next{right:-28px}
+
+[data-icon="coin"]{background-image:url("figma-original/sign-icon-0.png")}
+[data-icon="gift"]{background-image:url("figma-original/sign-icon-1.png")}
+[data-icon="bundle"]{background-image:url("figma-original/sign-icon-2.png")}
+
+.tasks>.section-heading{margin-bottom:40px}
+.tasks-body{width:1200px;display:flex;flex-direction:column;align-items:center;gap:0}
+.bind-tip{height:44px;margin-bottom:55px;line-height:44px;font-size:22px;text-align:center;white-space:nowrap}
+.bind-tip button{color:#ffb665;background:none;padding:0}
+.task-grid{width:1120px;height:708px;display:grid;grid-template-columns:repeat(4,256px);grid-template-rows:repeat(2,338px);gap:32px}
+.task-card{position:relative;width:256px;height:338px;background:url("figma-original/037-任务卡片.png") center/256px 338px no-repeat}
+.task-card.daily{background-image:url("figma-original/036-任务卡片.png")}
+.task-card.precondition{background-image:url("figma-original/038-任务卡片.png")}
+.task-tag{position:absolute;left:0;right:0;top:0;height:30px;line-height:30px;font-size:20px;color:#29170c;text-align:center}
+.task-card h3{position:absolute;top:51px;left:24px;right:24px;font-size:24px;font-weight:500;line-height:32px;text-align:center}
+.task-card h3::before,.task-card h3::after{content:"";display:inline-block;vertical-align:middle;width:20px;height:2px;background:linear-gradient(90deg,transparent,#d5b18e80);margin:0 10px}
+.task-card h3::after{transform:rotate(180deg)}
+.task-description{position:absolute;top:93px;left:24px;right:24px;height:60px;overflow:hidden;font-size:15px;line-height:22px;color:#d8c3b0;text-align:center}
+.awards{display:flex;justify-content:center;gap:20px}
+.task-card>.awards{position:absolute;top:169px;left:0;right:0}
+.award{display:flex;flex-direction:column;align-items:center;gap:6px}
+.award>[data-icon]{width:46px;height:46px;border-radius:7px;background-color:#f4dda7;background-size:contain;background-position:center;background-repeat:no-repeat}
+.award-label{font-size:13px;line-height:20px;padding:0 5px;border-radius:3px;white-space:nowrap}
+.coin-label{background:#f6df82;color:#694e05}
+.gift-label{background:#d8caff;color:#4a3772}
+.task-status{display:none}
+.task-card>.texture-button{position:absolute;bottom:-7px;left:-6px;width:268px}
+.supply{width:1118px;height:465px;margin-top:50px;padding:0 24px 24px;position:relative;background:url("figma-original/032-Frame 11.png") center/1118px 465px no-repeat;border:0}
+.supply>h3{text-align:center;font-size:24px;font-style:italic;line-height:55px;font-weight:600}
+.supply>p{text-align:center;font-size:14px;line-height:28px;color:#d6bea3;margin-top:14px}
+.supply-grid{display:flex;gap:24px;margin-top:24px}
+.supply-grid>article{position:relative;width:calc(50% - 12px);height:290px;background:linear-gradient(#19110d,#975e29);border:1px solid #76502d;padding:24px}
+.supply-grid h4{font-size:22px;color:#e8c390}
+.supply-grid p{position:absolute;top:20px;left:110px;right:20px;font-size:16px;line-height:24px;color:#ddc6af}
+.supply-grid .awards{position:absolute;top:108px;left:0;right:0}
+.supply-grid .award-label{background:none;color:#fff;font-size:16px}
+.supply-grid .gift-label{font-size:0}
+.supply-grid .gift-label::after{content:"至臻抽奖券+1";font-size:16px}
+.supply-grid h4{display:flex;align-items:center;width:112px;height:68px;padding-left:16px;margin:0;background:linear-gradient(90deg,#975e29,#39250f00);font-size:28px;color:#fff}
+.supply-grid p{top:24px;left:152px;font-size:18px;line-height:28px}
+.supply-grid>article::before{content:"0";position:absolute;right:12px;top:0;font-size:120px;line-height:120px;color:#ffffff0c;pointer-events:none}
+.supply-grid .texture-button{position:absolute;width:268px;left:50%;transform:translateX(-50%);bottom:20px}
+
+.lottery>.section-heading{margin-bottom:40px}
+.lottery-actions{height:44px;display:flex;justify-content:center;gap:16px}
+.lottery-actions button{width:171px;background:#5d3817;color:#fff;font-size:18px}
+.pool-tabs{display:flex;justify-content:center;gap:24px;height:101px;margin-top:40px}
+.pool-tabs button{width:372px;height:101px;background:url("figma-original/012-Group 1940698457.png") center/372px 101px no-repeat;font-size:0;color:transparent}
+.pool-tabs button[data-pool="premium"]{background-image:url("figma-original/010-Group 1940698456.png")}
+.pool-tabs small,.pool-tabs em{display:none}
+.lottery-body{display:flex;gap:32px;width:1144px;margin-top:40px}
+.lottery-grid{display:grid;grid-template-columns:repeat(3,226px);grid-template-rows:repeat(3,226px);gap:18px;width:714px;height:714px;flex:none}
+.lottery-card{position:relative;background:url("figma-original/028-抽奖.png") center/226px 226px no-repeat;overflow:hidden}
+.lottery-grid.premium .lottery-card{background-image:url("figma-original/027-抽奖.png")}
+.lottery-card img{position:absolute;left:29px;top:8px;width:168px;height:168px;object-fit:contain}
+.lottery-card h3{position:absolute;left:0;right:0;bottom:11px;font-size:24px;font-weight:600;line-height:32px;text-align:center;color:#f3c781}
+.lottery-draw{position:relative;background:url("figma-original/023-抽奖.png") center/226px 226px no-repeat;color:#171b21}
+.lottery-draw strong{opacity:0}
+.lottery-draw span{position:absolute;top:144px;left:0;right:0;font-size:20px;font-weight:600}
+.winner-panel{width:400px;height:714px;flex:none;padding:20px 24px;border:1px solid #50352d;background:linear-gradient(#35201e,#21150e)}
+.winner-panel h3{text-align:center;font-size:28px;font-weight:700;line-height:38px}
+.winner-panel ol{list-style:none;padding:0;margin-top:20px}
+.winner-panel li{text-align:center;line-height:26px;margin-bottom:26px;white-space:nowrap;overflow:hidden}
+.winner-panel li span{display:block;font-size:18px;color:#aaa099}
+.winner-panel li strong{display:block;font-size:20px;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+
+.team>.section-heading{margin-bottom:60px}
+.team-body{width:1200px}
+.team-top{display:flex;gap:40px;justify-content:space-between;height:402px}
+.my-team{width:714px;text-align:center}
+.my-team h3{font-size:40px;font-weight:700;line-height:52px}
+.my-team>p{font-size:18px;line-height:25px;margin-top:14px}
+.team-slots{display:flex;gap:16px;justify-content:center;margin-top:24px}
+.team-slot{width:170px;height:250px;background:linear-gradient(#43291a,#25170d);border:1px solid #e3a97266;color:#e7c393;clip-path:polygon(0 0,100% 0,100% 90%,50% 100%,0 90%)}
+.team-slot>span{display:block;width:74px;height:74px;border:2px solid #ebc987;border-radius:50%;line-height:66px;font-size:56px;margin:12px auto 20px}
+.team-slot small{font-size:18px}
+.invite-panel{width:420px;height:402px;padding:32px 24px;background:linear-gradient(#3f2915,#965e26);border:2px solid #d4a05d;display:flex;flex-direction:column;align-items:center;color:#e8d2aa}
+.invite-panel h3{font-size:28px;line-height:40px;font-weight:700}
+.invite-panel p{font-size:16px;line-height:26px;margin-top:20px;text-align:center}
+.invite-panel>span{font-size:20px;margin-top:24px;color:#ffdd75}
+.invite-panel .texture-button{margin-top:auto;width:268px}
+.week-heading{height:112px;margin-top:60px;text-align:center}
+.week-heading h3{font-size:32px;font-weight:700;line-height:44px}
+.week-heading p{font-size:18px;line-height:25px;margin-top:16px}
+.week-grid{display:grid;grid-template-columns:repeat(4,284px);gap:21.33px;width:1200px;height:640px}
+.week-card{position:relative;height:640px;padding:18px 20px;border:1px solid #6e4b2d;background:linear-gradient(#4c2e1b,#2c1c10)}
+.week-card header{display:flex;align-items:center;justify-content:space-between;height:40px;border-bottom:1px solid #836444}
+.week-card h4{font-size:22px;font-weight:700}
+.week-card time{font-size:12px;color:#b2a08a}
+.week-task{margin-top:22px}
+.week-task h5{font-size:22px;line-height:30px;font-weight:500}
+.week-task h5 span{float:right;border-radius:4px;padding:0 6px;font-size:14px;line-height:22px}
+.incomplete{background:#b3543d;color:#fff}
+.complete{background:#378b61;color:#fff}
+.week-task p{font-size:18px;line-height:27px;color:#b9a488;margin-top:12px}
+.week-card>.awards{position:absolute;bottom:115px;left:0;right:0}
+.week-card>.texture-button{position:absolute;bottom:24px;width:244px;left:20px}
+
+.competition>.section-heading{margin-bottom:29px}
+.competition-card{display:flex;align-items:center;gap:30px;padding:24px;width:1024px;height:288px;margin:auto;background:url("figma-original/单个赛事入口.png") center/1024px 288px no-repeat;border:1px solid #8b79d666}
+.competition-card>img{width:430px;height:240px;object-fit:cover}
+.competition-copy{flex:1;min-width:0}
+.competition-copy h3{font-size:32px;font-weight:700;line-height:38px}
+.competition-copy>p{font-size:18px;line-height:24px;margin-top:18px}
+.competition-reward{margin-top:48px;display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.competition-reward .texture-button{width:244px}
+.page-footer{position:absolute;top:8275px;left:0;width:2560px;height:96px;background:#2a160c;display:flex;align-items:center;justify-content:center}
+.page-footer img{width:225px;height:40px}
+
+dialog{background:#2b1e18;color:#fff;border:1px solid #c89251;border-radius:8px;padding:32px;width:420px}
+dialog::backdrop{background:#000b}
+dialog p{line-height:1.7;margin:20px 0}
+dialog button{padding:10px 24px;background:#ffb665;color:#211206;border-radius:4px}
+

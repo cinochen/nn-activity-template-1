@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赛事竞猜 &amp; 选手评比 · 模块需求文档</title>
+<style>
+  :root{
+    --ink:#1f2329;
+    --ink-2:#3c424b;
+    --muted:#646a73;
+    --muted-2:#86909c;
+    --line:#e5e6eb;
+    --line-2:#f0f1f3;
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --accent:#b45309;
+    --accent-2:#d97706;
+    --accent-soft:#fff8ef;
+    --accent-line:#f3d9b5;
+    --green:#0f7b4f;
+    --green-soft:#eefaf3;
+    --red:#c02a2a;
+    --red-soft:#fff2f2;
+    --blue:#1d4ed8;
+    --blue-soft:#eef3ff;
+    --radius:8px;
+    --mono:"Cascadia Mono","Consolas","SFMono-Regular",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:400 15px/1.75 "MiSans VF","MiSans","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------------- 侧栏 ---------------- */
+  .sidebar{
+    position:fixed;inset:0 auto 0 0;width:266px;
+    background:#fff;border-right:1px solid var(--line);
+    display:flex;flex-direction:column;z-index:20;
+  }
+  .brand{padding:22px 22px 16px;border-bottom:1px solid var(--line-2)}
+  .brand .kicker{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:700}
+  .brand h1{margin:6px 0 4px;font-size:17px;line-height:1.5;font-weight:700;letter-spacing:.2px}
+  .brand p{margin:0;font-size:12px;color:var(--muted-2);line-height:1.6}
+  .toc{flex:1;overflow-y:auto;padding:14px 10px 26px}
+  .toc .group{margin:14px 0 6px;padding:0 12px;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted-2)}
+  .toc a{
+    display:block;padding:6px 12px;margin:1px 0;
+    font-size:13px;line-height:1.5;color:var(--ink-2);text-decoration:none;
+    border-left:2px solid transparent;border-radius:0 4px 4px 0;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .toc a.lv2{padding-left:26px;font-size:12.5px;color:var(--muted)}
+  .toc a:hover{background:#fafafa;color:var(--accent)}
+  .toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+  .sidebar-foot{padding:14px 20px 18px;border-top:1px solid var(--line-2);font-size:11.5px;color:var(--muted-2);line-height:1.7}
+
+  /* ---------------- 正文 ---------------- */
+  .main{margin-left:266px;padding:44px 48px 96px;max-width:1240px}
+  .doc-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+  .doc-head .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+  .doc-head h1{margin:10px 0 12px;font-size:34px;line-height:1.35;font-weight:700;letter-spacing:.3px}
+  .doc-head .lead{margin:0;font-size:15.5px;color:var(--muted);max-width:900px}
+
+  section{margin:0 0 52px;scroll-margin-top:24px}
+  h2{
+    margin:0 0 18px;font-size:23px;line-height:1.4;font-weight:700;letter-spacing:.2px;
+    display:flex;align-items:baseline;gap:12px;
+  }
+  h2 .num{
+    font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;background:var(--ink);
+    padding:3px 8px;border-radius:4px;letter-spacing:.5px;flex:none;transform:translateY(-2px);
+  }
+  h3{margin:30px 0 12px;font-size:17.5px;line-height:1.5;font-weight:700;color:var(--ink);scroll-margin-top:20px}
+  h3::before{content:"";display:inline-block;width:3px;height:15px;background:var(--accent);border-radius:2px;margin-right:9px;transform:translateY(1px)}
+  h4{margin:20px 0 8px;font-size:14.5px;font-weight:700;color:var(--ink-2)}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:5px 0}
+  strong{font-weight:700}
+  code{
+    font-family:var(--mono);font-size:12.5px;padding:1px 5px;border-radius:4px;
+    background:#f2f3f5;color:#b03a2e;white-space:nowrap;
+  }
+
+  /* ---------------- 表格 ---------------- */
+  .table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65}
+  thead th{
+    background:#fafbfc;text-align:left;font-weight:700;color:var(--ink-2);
+    padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  tbody td{padding:9px 12px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2)}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#fcfcfd}
+  td.c{text-align:center;white-space:nowrap}
+  td.n{font-family:var(--mono);font-size:12.5px;white-space:nowrap;color:var(--ink)}
+  th.req,td.req{white-space:nowrap}
+  .dim{color:var(--muted-2)}
+
+  /* ---------------- 标签 ---------------- */
+  .tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11.5px;line-height:18px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+  .tag.must{background:var(--red-soft);color:var(--red);border-color:#f7d4d4}
+  .tag.opt{background:#f2f3f5;color:var(--muted);border-color:var(--line)}
+  .tag.fix{background:var(--blue-soft);color:var(--blue);border-color:#d9e4ff}
+  .tag.new{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+  .tag.ok{background:var(--green-soft);color:var(--green);border-color:#cbead9}
+  .tag.sys{background:#f7f2ff;color:#6d28d9;border-color:#e4d8ff}
+
+  /* ---------------- 提示块 ---------------- */
+  .note,.warn,.okbox{
+    margin:16px 0;padding:14px 16px;border-radius:var(--radius);
+    font-size:13.5px;line-height:1.75;border:1px solid;border-left-width:3px;
+  }
+  .note{background:var(--accent-soft);border-color:var(--accent-line);border-left-color:var(--accent)}
+  .warn{background:var(--red-soft);border-color:#f5d2d2;border-left-color:var(--red)}
+  .okbox{background:var(--green-soft);border-color:#cbead9;border-left-color:var(--green)}
+  .note b,.warn b,.okbox b{color:var(--ink)}
+
+  /* ---------------- 结构树 ---------------- */
+  .tree{
+    margin:14px 0;padding:16px 18px;background:#1f2329;border-radius:var(--radius);
+    font-family:var(--mono);font-size:12.5px;line-height:1.95;color:#d6dae0;overflow-x:auto;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .tree .k{color:#ffd08a}
+  .tree .c{color:#7d8590}
+  .tree .a{color:#7ee2b8}
+
+  /* ---------------- 步骤 ---------------- */
+  .steps{counter-reset:s;margin:14px 0;padding:0;list-style:none}
+  .steps li{
+    counter-increment:s;position:relative;margin:0 0 10px;padding:12px 16px 12px 48px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);font-size:13.5px;line-height:1.75;
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:14px;top:12px;
+    width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;
+    font-family:var(--mono);font-size:12px;font-weight:700;display:grid;place-items:center;
+  }
+
+  /* ---------------- 卡片网格 ---------------- */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:14px 0}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .mini h4{margin:0 0 6px;font-size:13.5px}
+  .mini p{margin:0;font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* ---------------- 结构示意 ---------------- */
+  .wire{margin:16px 0 20px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  .wire .cap{font-size:12px;color:var(--muted-2);margin:0 0 10px;letter-spacing:.02em}
+  .wire .block{border:1px dashed #d9dde3;border-radius:6px;padding:9px 12px;background:#fcfcfd;font-size:12.5px;color:var(--muted);text-align:center}
+  .wire .bar{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}
+  .wire .btn{min-width:120px;text-align:center;border:1px solid var(--line);border-radius:4px;padding:7px 12px;font-size:12px;background:#fff;color:var(--ink-2)}
+  .wire .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:10px 0}
+  .wire .tabs span{text-align:center;font-size:12px;padding:8px 4px;border:1px solid var(--line);border-radius:3px;background:#fafafa;color:var(--muted)}
+  .wire .tabs .on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-weight:700}
+  .wire .card{border:1px solid var(--line);border-radius:6px;padding:12px;background:#fcfcfd}
+  .wire .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+  .wire .meta .sp{margin-left:auto}
+  .wire .q{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--ink-2)}
+  .wire .q .pill{margin-left:auto;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--accent-line);border-radius:4px;color:var(--accent);background:var(--accent-soft)}
+  .wire .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .wire .opt{height:52px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:11.5px;color:var(--muted)}
+  .wire .opt.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+  .wire .foot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line-2);font-size:11.5px;color:var(--muted)}
+  .wire .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .wire .row .sp{margin-left:auto}
+  .wire .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .wire .vcard{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff}
+  .wire .vart{height:40px;background:repeating-linear-gradient(135deg,#f1ede8 0 6px,#f8f5f1 6px 12px);border-bottom:1px solid var(--line-2)}
+  .wire .vbody{padding:6px 8px;font-size:10.5px;color:var(--muted);line-height:1.5}
+  .wire .vbody b{display:block;font-size:11px;color:var(--ink-2)}
+  @media (max-width:640px){
+    .wire .grid,.wire .tabs,.wire .vgrid{grid-template-columns:repeat(2,1fr)}
+  }
+
+  /* ---------------- 状态条 ---------------- */
+  .states{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .st{
+    display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:6px;
+    font-size:12.5px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  }
+  .st i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.8}
+  .st.up{color:#8b93a1;border-color:#dfe2e7;background:#fafbfc}
+  .st.open{color:#b45309;border-color:var(--accent-line);background:var(--accent-soft)}
+  .st.pending{color:#1d4ed8;border-color:#d9e4ff;background:var(--blue-soft)}
+  .st.sealed{color:#6b7280;border-color:#e2e5ea;background:#f7f8fa}
+  .st.won{color:var(--green);border-color:#cbead9;background:var(--green-soft)}
+  .st.lost{color:#a03a3a;border-color:#f3dada;background:#fdf6f6}
+
+  /* ---------------- 规格表 ---------------- */
+  .spec{
+    display:grid;grid-template-columns:170px 1fr;gap:0;margin:14px 0;
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;
+  }
+  .spec dt{
+    padding:9px 14px;background:#fafbfc;border-bottom:1px solid var(--line-2);
+    font-size:12.5px;font-weight:700;color:var(--ink-2);
+  }
+  .spec dd{
+    margin:0;padding:9px 14px;border-bottom:1px solid var(--line-2);
+    font-size:13px;color:var(--ink-2);
+  }
+  .spec dt:nth-last-of-type(1),.spec dd:nth-last-of-type(1){border-bottom:0}
+
+  /* ---------------- 清单 ---------------- */
+  .check{list-style:none;padding:0;margin:12px 0}
+  .check li{
+    position:relative;padding:8px 12px 8px 34px;margin:0 0 6px;
+    background:#fff;border:1px solid var(--line);border-radius:6px;font-size:13.5px;
+  }
+  .check li::before{
+    content:"";position:absolute;left:13px;top:14px;width:12px;height:12px;
+    border:1.5px solid #c9cdd4;border-radius:3px;background:#fff;
+  }
+
+  hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+
+  .kv{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .kv span{
+    padding:4px 11px;border-radius:6px;font-size:12.5px;background:#fff;
+    border:1px solid var(--line);color:var(--ink-2);
+  }
+  .kv b{color:var(--accent);font-weight:700}
+
+  @media (max-width:1100px){
+    .sidebar{display:none}
+    .main{margin-left:0;padding:28px 20px 72px}
+    .spec{grid-template-columns:1fr}
+  }
+  @media print{
+    .sidebar{display:none}
+    .main{margin:0;padding:0;max-width:none}
+    body{background:#fff;font-size:12px}
+    section{page-break-inside:avoid}
+    .table-wrap{overflow:visible}
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="kicker">NN · 社区活动模板</div>
+    <h1>赛事竞猜 &amp; 选手评比<br>模块需求文档</h1>
+    <p>前端页面展示与交互 · 后台组件配置 · 静态资源清单</p>
+  </div>
+  <nav class="toc" id="toc">
+    <div class="group">概览</div>
+    <a href="#info">0 文档信息与范围</a>
+    <a href="#frame">1 依赖的活动模板框架</a>
+    <div class="group">前端页面</div>
+    <a href="#pred-view">2 赛事竞猜 · 展示内容</a>
+    <a href="#pred-rule" class="lv2">2.4 状态机与判定</a>
+    <a href="#pred-ux">3 赛事竞猜 · 交互逻辑</a>
+    <a href="#vote-view">4 选手评比 · 展示内容</a>
+    <a href="#vote-ux">5 选手评比 · 交互逻辑</a>
+    <div class="group">管理后台</div>
+    <a href="#admin">6 社区活动模板组件配置</a>
+    <a href="#admin-pred" class="lv2">6.2 竞猜组件字段</a>
+    <a href="#admin-vote" class="lv2">6.3 投票组件字段</a>
+    <a href="#admin-rule" class="lv2">6.4 规则后台挂载</a>
+    <a href="#admin-valid" class="lv2">6.5 校验与发布</a>
+    <div class="group">资源与交付</div>
+    <a href="#assets">7 静态资源清单</a>
+    <a href="#assets-spec" class="lv2">7.4 资源规范与接入点</a>
+    <a href="#mapping">8 配置项 → 前台映射</a>
+    <a href="#edge">9 边界与异常</a>
+    <a href="#accept">10 验收清单</a>
+    <a href="#open">11 待确认问题</a>
+    <a href="#appendix">附 埋点建议</a>
+  </nav>
+  <div class="sidebar-foot">版本 v1.0 · 基准画布 2560×自适应缩放<br>对应实现：活动模板1（PATR 07 / 08）</div>
+</aside>
+
+<main class="main">
+
+  <header class="doc-head">
+    <div class="eyebrow">PRODUCT REQUIREMENT DOCUMENT</div>
+    <h1>赛事竞猜与选手评比模块需求文档</h1>
+    <p class="lead">
+      本次在社区活动模板中新增两个活动组件：<strong>「赛事竞猜」</strong>（消耗积分猜比赛结果，赢倍率积分）与
+      <strong>「选手评比」</strong>（用任务获得的赛事票为候选选手投票）。两个组件不独立成页，
+      而是作为社区活动模板的第 7、8 个模块挂载在现有模板框架内，复用模板的标题、操作条、卡片、弹窗、提示等视觉与交互语言。
+    </p>
+  </header>
+
+  <!-- ============================================================ 0 -->
+  <section id="info">
+    <h2><span class="num">00</span>文档信息与范围</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:150px">项目</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>需求名称</td><td>社区活动模板新增「赛事竞猜」「选手评比」两个组件</td></tr>
+          <tr><td>承载形态</td><td>PC 活动页（社区活动模板，逻辑画布 2560px，按视口宽度等比缩放，最小适配 1024）</td></tr>
+          <tr><td>模块位置</td><td>模板内容区末尾追加，依次为第 7 模块「赛事竞猜」、第 8 模块「选手评比」</td></tr>
+          <tr><td>对应实现</td><td><code>活动模板1.html</code> + <code>assets/activity-prediction.css / .js</code> + <code>assets/activity-vote.css / .js</code></td></tr>
+          <tr><td>视觉参考</td><td><code>活动模板1设计规范.md</code>（第 4.1 / 4.2 节）、<code>refs/prediction-reference.png</code>、<code>refs/vote-reference.png</code></td></tr>
+          <tr><td>本期范围</td><td>① 前端页面展示内容 ② 前端功能交互逻辑 ③ 社区活动模板后台的组件级配置 ④ 所需静态资源清单</td></tr>
+          <tr><td>不在本期范围</td><td>竞猜/投票<strong>规则内容的配置后台</strong>（已有，前台仅做引用与展示）；赛事真实数据源接入；移动端独立版式；奖品履约</td></tr>
+          <tr><td>依赖能力</td><td>活动积分账户（竞猜消耗与奖励）、任务系统（投票票数产出）、赛事结果数据（正确答案 / 参与人数）、规则配置后台、分享链接</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>阅读约定：</b>文档中的像素值均为 <b>2560 逻辑画布</b>下的设计值，浏览器按 <code>scale = 视口宽 / 2560</code> 等比缩放，
+      因此不要按导出图的实际像素反推。<b>两个模块的规则文案不再由本次新建设置页配置</b>，而是引用已有规则后台；
+      本文只描述“引用哪一套规则、在哪个入口展示”。
+    </div>
+
+    <h3>0.1 名词</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:130px">名词</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>场次</td><td>竞猜的阶段分类，如入围赛、瑞士轮、四强、决赛。一个场次下可挂多道竞猜题。</td></tr>
+          <tr><td>竞猜题</td><td>一次可参与的竞猜单元，包含一个问题、若干候选战队、开放/截止时间、倍率与消耗积分。</td></tr>
+          <tr><td>封盘</td><td>到达截止时间后不可再参与的状态。</td></tr>
+          <tr><td>赛事票</td><td>投票模块的专用票数，由活动任务产出，1 票对应 1 张票，投票即消耗。</td></tr>
+          <tr><td>候选选手</td><td>投票模块中的被投对象，包含姓名、称号、招式、所属阵营、立绘与当前票数。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ 1 -->
+  <section id="frame">
+    <h2><span class="num">01</span>依赖的活动模板框架</h2>
+    <p>两个组件都是“模板内组件”而不是独立页面，因此先明确它们复用了模板的哪些能力、又在哪些位置产生新的要求。</p>
+
+    <h3>1.1 复用的模板能力（不重复开发）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:170px">模板能力</th><th>复用内容</th><th style="width:150px">两个模块的用法</th></tr></thead>
+        <tbody>
+          <tr><td>区块标题</td><td>182 高标题区：艺术序号（PATR）、50px/700 渐变文字标题、左右装饰符号、装饰横线、22px 副标题</td><td>竞猜用 PATR 07、投票用 PATR 08</td></tr>
+          <tr><td>操作条</td><td>171×44 按钮、#5D3817 底色、18px 文字、gap 16、整组水平居中</td><td>竞猜 2 个按钮、投票 3 个按钮</td></tr>
+          <tr><td>内容容器</td><td>1200 宽内容区、模块间距恒定 120</td><td>两个模块均在 content 末尾追加</td></tr>
+          <tr><td>弹窗体系</td><td>白底、圆角 8、900 宽记录弹窗（表头 40 / 行 54）、黑底主按钮 + 浅灰取消按钮（44 高、16px/400）</td><td>记录、规则、支付/投票确认</td></tr>
+          <tr><td>轻提示 Toast</td><td>底部居中、深色底 + 金色描边、前置橙色圆点、2.6s 自动消失</td><td>参与成功、校验失败、复制结果</td></tr>
+          <tr><td>字体</td><td>MiSans VF 可变字体（wght 150–700），子集化 woff2</td><td>两个模块全部文字</td></tr>
+          <tr><td>舞台布局</td><td>页脚位置与舞台高度由脚本按内容实际高度重算（间距恒 120），不写死画布高度</td><td>新增模块后页脚自动下移</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>1.2 模块插入位置与导航</h3>
+    <p>导航 tab 由 6 个扩展到 8 个，顺序与页面模块顺序一致；新增 tab 沿用模板 tab 结构（主文案 24px/700 + 英文副文案 12px）。</p>
+    <div class="tree">
+<span class="c">// 页面结构（content 内）</span>
+.reward-group
+  nav.tabs                     <span class="c">← 8 个 tab，新增后两个</span>
+    a.tab → #rewards           奖励兑换 / REWARD REDEMPTION
+    a.tab → #checkin           每日签到 / ATTENDANCE
+    a.tab → #tasks             积分任务 / ASSIGNMENT
+    a.tab → #lottery           福利抽奖 / LOTTERY
+    a.tab → #team              小队任务 / TEAM MISSION
+    a.tab → #competition       PNCL赛事 / COMPETITION
+    a.tab → <span class="k">#prediction</span>        <span class="a">赛事竞猜 / PREDICTION</span>      <span class="c">← 新增</span>
+    a.tab → <span class="k">#vote</span>              <span class="a">选手评比 / MVP VOTE</span>      <span class="c">← 新增</span>
+  section.reward …
+  section.checkin …
+  section.tasks …
+  section.lottery …
+  section.team …
+  section.competition …
+  <span class="k">section.prediction</span>           <span class="a">第 7 模块 · 赛事竞猜</span>
+  <span class="k">section.vote</span>                 <span class="a">第 8 模块 · 选手评比</span>
+footer.page-footer               <span class="c">← 位置由 layout() 按内容高度 + 120 重算</span>
+    </div>
+
+    <div class="warn">
+      <b>必须一起改的三处：</b>
+      ① 导航 tab 增加两项（8 项在 1200 宽内需保证文案单行不换行）；
+      ② 内容区末尾追加两个 section；
+      ③ 页脚与舞台高度不再使用固定画布高度，改由脚本读取页脚实际位置重算，否则新增模块会被页脚覆盖。
+    </div>
+
+    <h3>1.3 两个模块共享的视觉语言</h3>
+    <div class="spec">
+      <dt>区块宽度</dt><dd>1200px（与奖励区、小队任务一致），主体内容左边界与其它模块对齐</dd>
+      <dt>标题区</dt><dd>高 182，标题 50px/700，渐变文字 <code>linear-gradient(#FFCA8E 20%, #FFF 80%)</code>，下方间距 40</dd>
+      <dt>标题装饰</dt><dd>复用模板装饰横线资源；两侧「▷▷▷ / ◁◁◁」为 DOM 字符，18px，<code>rgba(255,236,214,.34)</code></dd>
+      <dt>副标题</dt><dd>22px / 字重 330 / #FBFBFB，距标题区顶部 157</dd>
+      <dt>面板底色</dt><dd>深色渐变 <code>#2B1E18 → #1A110B → #150E09</code> + 14×14 网点纹理</dd>
+      <dt>强调色</dt><dd>琥珀 #FFB665、金 #FBC42B、米金文字 #E8C79A、正文 #FBFBFB</dd>
+      <dt>弹窗</dt><dd>白底、圆角 8、无描边、投影 <code>0 24px 64px rgba(0,0,0,.35)</code></dd>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2 -->
+  <section id="pred-view">
+    <h2><span class="num">02</span>赛事竞猜 · 页面展示内容</h2>
+    <p>模块标题：<strong>最强预言家：赛事竞猜赢海量积分</strong>；副标题：<strong>使用积分参与竞猜，竞猜成功赚取倍率积分</strong>。</p>
+
+    <div class="tree">
+section.prediction#prediction
+  header.section-heading
+    .heading-art            <span class="c">PATR 07（装饰序号）</span>
+    h2                      最强预言家：赛事竞猜赢海量积分
+    .heading-rule           <span class="c">装饰横线 + 两侧 ▷▷▷ / ◁◁◁</span>
+    p                       使用积分参与竞猜，竞猜成功赚取倍率积分
+  .prediction-body
+    .prediction-actions     <span class="c">[竞猜记录] [竞猜规则]</span>
+    .prediction-tabs        <span class="c">入围赛 | 瑞士轮 | 四强 | 决赛（单选，4 等分）</span>
+    article.prediction-card
+      .prediction-meta      <span class="c">场次标签 · 倍率徽标 · 截止时间</span>
+      .prediction-question  <span class="c">题目 34px + 状态徽标 + 1/N + ‹ ›</span>
+      p.prediction-hint     <span class="c">说明行（随状态变化）</span>
+      .prediction-grid      <span class="c">战队选项网格（2 / 4 / 8 / 12 支）</span>
+        button.team-option × N
+          .team-flag / .team-flag-edge<span class="c">（旗形底摆 + 描边）</span>
+          .team-crest <span class="c">（盾形队徽 SVG）</span>
+          .team-name / .team-full
+          .team-answer        <span class="c">「正确答案」角标（结算后）</span>
+    </div>
+
+    <div class="wire" role="img" aria-label="赛事竞猜模块结构示意：标题区、操作条、场次切换、竞猜卡（卡头、问题、说明、战队网格、卡脚）">
+      <p class="cap">图 2-1 · 赛事竞猜模块结构示意（1200 宽）</p>
+      <div class="block">标题区：PATR 07 · 主标题（50px 渐变）· 装饰线 · 副标题（22px）</div>
+      <div class="bar"><span class="btn">竞猜记录</span><span class="btn">竞猜规则</span></div>
+      <div class="tabs"><span class="on">入围赛</span><span>瑞士轮</span><span>四强</span><span>决赛</span></div>
+      <div class="card">
+        <div class="meta"><span>入围赛竞猜</span><span>×1.5 倍</span><span class="sp">2026.09.23 20:00 截止</span></div>
+        <div class="q"><span>入围赛首日，哪支战队能率先吃鸡？</span><span class="pill">可参与</span><span>‹ 1/3 ›</span></div>
+        <div class="meta">每场竞猜独立结算，参与后结果不可修改</div>
+        <div class="grid">
+          <span class="opt sel">已选 · 4AM</span><span class="opt">17</span><span class="opt">PeRo</span><span class="opt">NH</span>
+          <span class="opt">Tianba</span><span class="opt">WBG</span><span class="opt">Tyloo</span><span class="opt">Gen.G</span>
+        </div>
+        <div class="foot"><span>已选择：4AM · 消耗 100 积分</span><span>结算后自动发放 150 积分奖励</span></div>
+      </div>
+    </div>
+
+    <h3>2.1 分区展示说明</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:150px">区域</th><th>展示内容</th><th style="width:260px">样式与尺寸</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>操作条</td>
+            <td>「竞猜记录」「竞猜规则」两个按钮</td>
+            <td>按钮 171×44，gap 16，整组居中，距标题区 40</td>
+          </tr>
+          <tr>
+            <td>场次切换</td>
+            <td>场次名称（入围赛 / 瑞士轮 / 四强 / 决赛），当前场次高亮并带向下箭头</td>
+            <td>1200×66，4 等分，间距 3；选中态渐变 <code>#FFD3A2 → #F09246</code>，文字 #3B230B；下方 9px 箭头</td>
+          </tr>
+          <tr>
+            <td>竞猜卡 · 卡头</td>
+            <td>场次标签（如「瑞士轮竞猜」）、倍率徽标（×1.5 倍）、右侧截止时间（如「2026.09.26 20:00 截止」）</td>
+            <td>卡内 padding 32；标签与徽标 18px，截止时间 18px 右对齐，前置发光圆点</td>
+          </tr>
+          <tr>
+            <td>竞猜卡 · 题目行</td>
+            <td>竞猜问题、状态徽标、题序（1/3）、上一题/下一题箭头</td>
+            <td>问题 34px/700 行高 48；状态徽标高 40、20px/600；箭头 38×38</td>
+          </tr>
+          <tr>
+            <td>竞猜卡 · 说明行</td>
+            <td>参与说明、结算说明或已选战队提示，随状态切换文案（见 2.4）</td>
+            <td>18px / 字重 330 / #C9B6A4</td>
+          </tr>
+          <tr>
+            <td>战队选项</td>
+            <td>盾形队徽、队名（缩写）、副信息「N 人参与 X%」</td>
+            <td>252×252，4 列、行高 252、gap 24；旗面 V 形底摆；队名 22px/600、副信息 15px</td>
+          </tr>
+          <tr>
+            <td>参与后卡脚</td>
+            <td>左侧「已选择：战队 · 消耗 N 积分」，右侧「结算后自动发放 N 积分奖励」</td>
+            <td>卡底分隔线 1px <code>rgba(151,94,41,.35)</code>，18px</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="warn">
+      <b>设计规范与当前预览的差异（需开发前确认）：</b>
+      ① 设计规范定义了竞猜卡底部的「已选择 · 消耗 / 结算后自动发放」汇总条；
+      ② 4 支 / 2 支场次只有一行战队时，用「竞猜赛程 + 结算说明」补齐到 252 高，保证四个场次卡片等高，切场次页脚不跳动。
+      以上两块在现有交互预览中尚未渲染。若确认保留，开发需按规范补齐；若去掉，则切换场次时卡片高度会随战队数量变化。
+      ③ 记录弹窗：规范为 812 宽（列 148 / 自适应 / 96 / 132），当前实现为 900 宽（列 200 / 自适应 / 132 / 168）。
+      ④ 支付确认弹窗：规范为 468 宽，当前实现为 420 宽（padding 24）。
+      本文按当前实现描述，若需回到规范值请一并确认。
+    </div>
+
+    <h3>2.2 场次与题目切换</h3>
+    <ul>
+      <li><strong>场次</strong>：一期固定 4 个（入围赛、瑞士轮、四强、决赛），单选切换，默认落在当前进行中的场次；无进行中场次时落在最近一个未封盘场次。</li>
+      <li><strong>题目</strong>：一个场次下可有多道题，用「‹ 1/3 ›」切换；首题禁用左箭头、末题禁用右箭头。</li>
+      <li><strong>记忆</strong>：每个场次分别记住停留到第几题，来回切场次不重置。</li>
+      <li><strong>高度稳定</strong>：不同场次战队数量不同（12 / 8 / 4 / 2），卡片高度必须一致，切换场次时页脚不允许跳动（见 9.1）。</li>
+    </ul>
+
+    <h3>2.3 战队选项的四种视觉态</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:110px">状态</th><th>视觉表现</th><th style="width:220px">说明</th></tr></thead>
+        <tbody>
+          <tr><td>默认</td><td>深色旗面、暗金描边、队徽与队名全亮</td><td>可参与时的常态</td></tr>
+          <tr><td>悬停</td><td>描边提亮至 #FFCF8A / 2.5px + 柔光，整体上移 4px，队徽投影加深</td><td>与选中态同一套封边语言</td></tr>
+          <tr><td>已选</td><td>整圈金色封边 3px + 8px 柔光，旗面提亮，队名后出现「已选」标签</td><td>不使用右上角对钩</td></tr>
+          <tr><td>锁定</td><td>描边降至 <code>rgba(151,94,41,.26)</code>，内容透明度 .38 + 灰度 .7，悬停无位移与发光</td><td>本题已参与其它战队、未开始、已封盘时</td></tr>
+          <tr><td>正确答案</td><td>金色实心封边 + 「正确答案」角标，即使处于锁定态也保持全亮</td><td>结算后标记正确答案</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="pred-rule">2.4 状态机与判定规则</h3>
+    <p>题目状态由「时间窗」与「是否有参与记录 / 是否有正确答案」共同决定，前端只做展示与拦截，最终以服务端判定为准。</p>
+
+    <div class="states">
+      <span class="st up"><i></i>待开始</span>
+      <span class="st open"><i></i>可参与</span>
+      <span class="st pending"><i></i>待结算</span>
+      <span class="st sealed"><i></i>已封盘</span>
+      <span class="st won"><i></i>已中奖</span>
+      <span class="st lost"><i></i>未猜中</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:96px">状态</th>
+            <th style="width:250px">判定条件</th>
+            <th style="width:130px">徽标</th>
+            <th style="width:88px">能否参与</th>
+            <th>说明行文案（模板）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>待开始</b></td>
+            <td>当前时间 &lt; 开放时间</td>
+            <td>浅描边、低对比</td>
+            <td class="c">否</td>
+            <td>本场竞猜将于 {开放时间} 开启，开启后即可选择战队参与</td>
+          </tr>
+          <tr>
+            <td><b>可参与</b></td>
+            <td>开放时间 ≤ 当前时间 &lt; 截止时间，且本人未参与</td>
+            <td>高对比亮描边</td>
+            <td class="c">是</td>
+            <td>{题目提示}；猜对按 {倍率} 倍返还，单次消耗 {消耗积分} 积分</td>
+          </tr>
+          <tr>
+            <td><b>待结算</b></td>
+            <td>本人已参与，尚未出结果（含已过截止时间）</td>
+            <td>加亮底 + 呼吸圆点</td>
+            <td class="c">否</td>
+            <td>每场竞猜独立结算，参与后结果不可修改；已选择 {战队}</td>
+          </tr>
+          <tr>
+            <td><b>已封盘</b></td>
+            <td>当前时间 ≥ 截止时间，本人未参与，且未出结果</td>
+            <td>灰字灰边</td>
+            <td class="c">否</td>
+            <td>本场竞猜已于 {截止时间} 封盘，封盘后不可再参与</td>
+          </tr>
+          <tr>
+            <td><b>已中奖</b></td>
+            <td>已出正确答案，且本人所选 = 正确答案</td>
+            <td>最亮描边</td>
+            <td class="c">否</td>
+            <td>本场正确答案是 {战队}，你猜中了，奖励积分已发放至账户</td>
+          </tr>
+          <tr>
+            <td><b>未猜中</b></td>
+            <td>已出正确答案，且本人所选 ≠ 正确答案</td>
+            <td>灰字灰边</td>
+            <td class="c">否</td>
+            <td>本场正确答案是 {战队}，很遗憾本场未猜中</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>两个时间文案：</b>未开始时卡头显示「{开放时间} 开始」，进行中与已结束显示「{截止时间} 截止」。
+      结算结果缺失时保持「待结算」，不得出现空白或错误答案。
+    </div>
+
+    <h3>2.5 支付确认弹窗</h3>
+    <p>白底、圆角 8、宽 420、padding 24、无描边，投影 <code>0 24px 64px rgba(0,0,0,.35)</code>。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:150px">区块</th><th>内容</th><th style="width:220px">样式</th></tr></thead>
+        <tbody>
+          <tr><td>标题</td><td>确认参与本次竞猜</td><td>20px/600 #1F2329，右上 × 32×32</td></tr>
+          <tr><td>问题</td><td>当前竞猜题的问题原文</td><td>14px #4E5969</td></tr>
+          <tr><td>所选战队</td><td>队徽 + 队名 + 右侧场次名</td><td>浅灰块 #F7F8FA、1px #E5E6EB、圆角 4</td></tr>
+          <tr><td>三栏数字</td><td>消耗积分 / 猜对倍率 / 可得奖励</td><td>数字 19px/600，单位 12px 灰</td></tr>
+          <tr><td>说明</td><td>确认使用 {N} 积分参与…猜对后可获得 {倍率} 倍积分奖励；参与后余额 {余额} 积分。参与后结果不可修改。</td><td>13px #4E5969</td></tr>
+          <tr><td>按钮</td><td>确认参与（主）/ 取消（次）</td><td>高 44、圆角 4、16px/400，主 #1F2329 白字，次 #F2F3F5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.6 竞猜记录弹窗</h3>
+    <ul>
+      <li>白底弹窗，宽 900；表单内边距 32/36/28，最大高度 <code>min(78vh, 680px)</code>，超出内部滚动。</li>
+      <li>表头 40 高，数据行 54 高，四列宽度 200 / 自适应 / 132 / 168。</li>
+      <li>列：<b>竞猜时间</b>、<b>竞猜内容</b>（场次标签 + 问题，最多两行截断）、<b>花费积分</b>、<b>奖励积分</b>（<code>+N</code> 或 0，并附状态徽标）。</li>
+      <li>状态徽标：待结算 / 已中奖 / 未猜中，与卡片状态一一对应。</li>
+      <li>空态：<b>「还没有竞猜记录，选择战队参与第一场竞猜吧」</b>；有记录时底部展示「没有更多了」，无记录时不展示该行。</li>
+      <li>记录按竞猜时间倒序，最新在上。</li>
+    </ul>
+
+    <h3>2.7 竞猜规则弹窗</h3>
+    <p>白底弹窗，编号条目式，条目之间 20 间距 + 1px 分隔线。原型内置 4 条：<b>参与方式 / 场次与倍率 / 封盘与结算 / 其它说明</b>，底部固定「活动最终解释权归 NN 所有」。</p>
+    <div class="note">
+      <b>本次不做规则配置页：</b>规则内容（条目文案、条数、顺序）由已有规则后台维护，模板侧只配置
+      「是否展示规则入口」与「引用哪一套规则（ruleSetId）」。若规则后台接口不可用，规则弹窗应降级为隐藏入口，而不是展示空弹窗。
+    </div>
+  </section>
+
+  <!-- ============================================================ 3 -->
+  <section id="pred-ux">
+    <h2><span class="num">03</span>赛事竞猜 · 交互逻辑</h2>
+
+    <h3>3.1 主流程</h3>
+    <ol class="steps">
+      <li><b>进入</b>：点击导航「赛事竞猜」锚点跳转到第 7 模块；页面加载时默认选中当前进行中的场次，并展示该场次停留的题。</li>
+      <li><b>切场次</b>：点击任一 tab → 高亮切换 + 卡片整体淡入上浮动画，保留该场次上次停留题序。</li>
+      <li><b>切题</b>：点击 ‹ / › → 切换同场次内的竞猜题，首末题箭头禁用。</li>
+      <li><b>选战队</b>：点击可参与的战队卡 → 打开支付确认弹窗，展示所选战队、消耗积分、倍率、可得奖励与参与后余额。</li>
+      <li><b>确认</b>：点击「确认参与」→ 前置校验（见 3.3）→ 通过后扣减积分、锁定选择、写入竞猜记录、刷新卡片与记录列表、Toast 提示。</li>
+      <li><b>取消</b>：点击「取消」/ × / 遮罩 / Esc → 关闭弹窗，不扣积分、不产生记录。</li>
+      <li><b>查询</b>：点击「竞猜记录」查看历史；点击「竞猜规则」查看规则。</li>
+    </ol>
+
+    <h3>3.2 参与成功后的界面变化</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:190px">位置</th><th>变化</th></tr></thead>
+        <tbody>
+          <tr><td>所选战队卡</td><td>进入「已选」态（金色封边 + 「已选」标签），不可再点</td></tr>
+          <tr><td>其它战队卡</td><td>进入「锁定」态（暗化 + 禁用），悬停无反馈</td></tr>
+          <tr><td>状态徽标</td><td>由「可参与」变为「待结算」（带呼吸点）</td></tr>
+          <tr><td>说明行</td><td>变为「每场竞猜独立结算，参与后结果不可修改；已选择 {战队}」</td></tr>
+          <tr><td>卡脚</td><td>展示「已选择：{战队} · 消耗 {N} 积分」与「结算后自动发放 {M} 积分奖励」</td></tr>
+          <tr><td>积分</td><td>立即扣减，页面上的积分余额同步刷新</td></tr>
+          <tr><td>记录</td><td>新增一条「待结算」记录，位于列表最前</td></tr>
+          <tr><td>提示</td><td>Toast「参与成功，已锁定 {战队}，等待结算」，2.6s 后消失</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.3 校验与反馈文案</h3>
+    <p>校验顺序自上而下，命中第一条即返回，不继续后续校验。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:56px">序</th><th style="width:190px">校验项</th><th style="width:250px">触发条件</th><th>反馈（Toast / 拦截方式）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">1</td><td>未开始</td><td>当前时间 &lt; 开放时间</td><td>「本场竞猜尚未开始，请留意开赛时间」</td></tr>
+          <tr><td class="c">2</td><td>已封盘</td><td>当前时间 ≥ 截止时间</td><td>「本场竞猜已封盘，不可再参与」</td></tr>
+          <tr><td class="c">3</td><td>重复参与</td><td>本题已有本人参与记录</td><td>「本题已参与，请勿重复参与」</td></tr>
+          <tr><td class="c">4</td><td>积分不足</td><td>账户积分 &lt; 单题消耗积分</td><td>「积分不足，请先前往任务中心赚取积分」</td></tr>
+          <tr><td class="c">5</td><td>服务端幂等</td><td>并发或重复提交</td><td>以后端返回为准，前端回滚为未参与态并提示失败原因</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">
+      前端校验只用于减少无效请求，<b>扣积分与锁定必须在服务端原子完成</b>；服务端返回失败时，页面不得出现“已选但未扣分”或“扣分但未记录”的中间态。
+    </div>
+
+    <h3>3.4 弹窗与键盘</h3>
+    <ul>
+      <li>三个弹窗（支付确认 / 记录 / 规则）均支持：× 关闭、遮罩点击关闭、Esc 关闭；关闭后焦点回到触发按钮。</li>
+      <li>关闭支付弹窗必须清空待确认选择，重新打开时默认展示最新点击的战队。</li>
+      <li>战队卡、tab、箭头均为可聚焦按钮，Tab 可遍历，Enter / Space 触发。</li>
+      <li>偏好「减少动态效果」的用户（<code>prefers-reduced-motion</code>）不播放卡片入场动画与状态呼吸动画。</li>
+    </ul>
+
+    <h3>3.5 数据刷新时机</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:200px">数据</th><th>刷新时机</th></tr></thead>
+        <tbody>
+          <tr><td>场次与题目</td><td>进入页面、切换场次、切换题目时读取</td></tr>
+          <tr><td>题目状态（可参与/待结算/已封盘）</td><td>进入页面、切场次、参与成功后；页面停留跨过截止时间时按下一自然分钟刷新</td></tr>
+          <tr><td>正确答案与结算结果</td><td>进入页面、打开记录弹窗、切场次；已封盘未出结果时保持「待结算」</td></tr>
+          <tr><td>积分余额</td><td>进入页面、参与成功后</td></tr>
+          <tr><td>参与人数 / 占比</td><td>进入页面、切场次；可延迟展示，不参与按钮可用性判断</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4 -->
+  <section id="vote-view">
+    <h2><span class="num">04</span>选手评比 · 页面展示内容</h2>
+    <p>模块标题：<strong>选手评比：谁是年度最佳选手</strong>；副标题：<strong>通过任务获得赛事票，为你心中 MVP 选手投出关键一票</strong>。</p>
+
+    <div class="tree">
+section.vote#vote
+  header.section-heading
+    .heading-art            <span class="c">PATR 08</span>
+    h2                      选手评比：谁是年度最佳选手
+    .heading-rule           <span class="c">装饰横线 + 两侧 ▷▷▷ / ◁◁◁</span>
+    p                       通过任务获得赛事票，为你心中MVP选手投出关键一票
+  .vote-body
+    .vote-bar               <span class="c">[投票记录] [获票记录] [规则说明]</span>
+    .vote-search-row
+      .vote-balance         <span class="c">剩余票数：N 票 🎫</span>
+      .vote-search          <span class="c">🔍 搜索选手名称 ×</span>
+      .vote-count-hint      <span class="c">共 N 位候选选手 / 搜索到 N 位选手</span>
+    .vote-list
+      .vote-grid            <span class="c">4 列选手卡，超过 12 位时内部滚动</span>
+        article.vote-card × N
+          .vote-art         <span class="c">纯图片卡面 + 名次标签 + 分享按钮</span>
+          .vote-info        <span class="c">选手名 / 副标题 / 票数 / 投票按钮</span>
+      .vote-scrollbar       <span class="c">自绘金色细滚动条（hover 淡入）</span>
+    p.vote-empty             <span class="c">搜索无结果时的空态</span>
+    </div>
+
+    <div class="wire" role="img" aria-label="选手评比模块结构示意：标题区、三个操作按钮、剩余票数、搜索、候选数量、四列选手卡网格">
+      <p class="cap">图 4-1 · 选手评比模块结构示意（1200 宽）</p>
+      <div class="block">标题区：PATR 08 · 主标题（50px 渐变）· 装饰线 · 副标题（22px）</div>
+      <div class="bar"><span class="btn">投票记录</span><span class="btn">获票记录</span><span class="btn">规则说明</span></div>
+      <div class="row">
+        <span class="btn" style="min-width:150px;text-align:left">剩余票数：8 票</span>
+        <span class="block" style="flex:1;min-width:200px;text-align:left">搜索选手名称</span>
+        <span style="font-size:11.5px;color:var(--muted)">共 16 位候选选手</span>
+      </div>
+      <div class="vgrid">
+        <div class="vcard"><div class="vart"></div><div class="vbody"><b>韦鲁斯</b>惩戒之箭 · 复仇之矢<br>1,286 票<br><span class="opt" style="display:block;height:22px;margin-top:4px;line-height:22px">投票</span></div></div>
+        <div class="vcard"><div class="vart"></div><div class="vbody"><b>娜美</b>唤潮鲛姬 · 潮汐之灵<br>1,042 票<br><span class="opt sel" style="display:block;height:22px;margin-top:4px;line-height:22px">已投 1 票 继续支持</span></div></div>
+        <div class="vcard"><div class="vart"></div><div class="vbody"><b>烬</b>戏命师 · 完美谢幕<br>968 票<br><span class="opt" style="display:block;height:22px;margin-top:4px;line-height:22px">投票</span></div></div>
+        <div class="vcard"><div class="vart"></div><div class="vbody"><b>拉克丝</b>光辉女郎 · 光之束缚<br>874 票<br><span class="opt" style="display:block;height:22px;margin-top:4px;line-height:22px">投票</span></div></div>
+      </div>
+    </div>
+
+    <h3>4.1 分区展示说明</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:150px">区域</th><th>展示内容</th><th style="width:280px">样式与尺寸</th></tr></thead>
+        <tbody>
+          <tr><td>操作条</td><td>「投票记录」「获票记录」「规则说明」三个按钮</td><td>各 171×44，#5D3817，gap 16，整组水平居中</td></tr>
+          <tr><td>剩余票数</td><td>「剩余票数：{N} 票」+ 票券图标</td><td>高 44、padding 0 18；数字 26px/700 #FFD98A，后缀 16px；金色描边小面板</td></tr>
+          <tr><td>搜索框</td><td>占位「搜索选手名称」，含搜索图标与清空 ×</td><td>420×44；默认描边 <code>rgba(151,94,41,.62)</code>，聚焦转 #FFCF8A + 3px 柔光</td></tr>
+          <tr><td>数量提示</td><td>未搜索时「共 N 位候选选手」，搜索时「搜索到 N 位选手」</td><td>18px #B89A79，数字 #FFD98A，右对齐</td></tr>
+          <tr><td>选手卡</td><td>卡面、名次标签、分享按钮、姓名、副标题、票数、投票按钮</td><td>282 宽；卡面 186 高；4 列、gap 24</td></tr>
+          <tr><td>空态</td><td>「没有找到匹配的选手，试试其他的选手名称或称号」</td><td>1200 宽、虚线上边框区域，垂直居中</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2 选手卡规格</h3>
+    <div class="spec">
+      <dt>卡片结构</dt><dd>上：卡面（纯图片）186 高；下：卡身（姓名 / 副标题 / 票数 / 按钮）；卡片无边框、无四角描金、卡面与卡身之间无分隔线，仅保留 14×14 网点纹理</dd>
+      <dt>卡面</dt><dd>280×186，<code>object-fit:cover</code>、<code>object-position:center 22%</code>；底部 68px 压暗渐变与卡身接缝</dd>
+      <dt>卡面悬停</dt><dd>图片放大 1.12，0.5s <code>cubic-bezier(.22,.61,.36,1)</code>；卡片上移 4px 并加深投影</dd>
+      <dt>无图兜底</dt><dd>缺立绘时退回「阵营色光晕 + 斜纹 + 盾形徽章」，不出现空卡或破图</dd>
+      <dt>名次标签</dt><dd>卡面右上、分享按钮左侧；高 30、padding 0 10、13px/500 #FFD0A0、深色 50% 底 + 金色描边；<b>第 1–8 名同一套样式，不做前三名特殊化</b>；票数变化时实时重算，同票并列</dd>
+      <dt>分享按钮</dt><dd>卡面右上角 30×30、距卡边 9；黑色 50% 底 + 金色描边，外链图标 17px</dd>
+      <dt>选手名</dt><dd>26px/700 #FBFBFB，行高 34，单行截断</dd>
+      <dt>副标题</dt><dd>15px #A58C76，行高 22，单行截断，格式「称号 · 招式」</dd>
+      <dt>票数</dt><dd>30px/700 #FFD98A + 「票」16px #B89A79</dd>
+      <dt>投票按钮</dt><dd>复用「立即兑换 / 立即领取 / 签到」同一张原生按钮纹理（268×56），文字「投票」；卡内左右各留 7</dd>
+      <dt>卡片编号</dt><dd>设计规范定义：右下角两位编号，34px/700 <code>rgba(255,236,214,.12)</code>，仅作纹理不承载信息；<b>当前预览未渲染，是否保留待视觉确认</b></dd>
+    </div>
+
+    <div class="note">
+      <b>与参考投票页的取舍：</b>参考页（test-web 投票页）还包含「排序 / 默认」下拉与「积分兑换」入口，
+      当前模板版未纳入。如需保留，需要在操作条右侧增加排序控件、在剩余票数旁增加兑换入口，均属新增交互，走变更确认。
+    </div>
+
+    <h3>4.3 投票按钮的四种状态</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:150px">条件</th><th style="width:250px">按钮文案</th><th style="width:230px">样式</th><th style="width:90px">可点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>未投过，且有剩余票</td><td>投票</td><td>原生浅金纹理 + 深色文字</td><td class="c">是</td></tr>
+          <tr><td>已投 1–2 票，且有剩余票</td><td>已投 {N} 票 继续支持</td><td>深色实底 #1B1A1A + 白字（22px/500）</td><td class="c">是</td></tr>
+          <tr><td>已投满 3 票</td><td>已投 3 票 已投满</td><td>#171616 底、82% 白字</td><td class="c">否</td></tr>
+          <tr><td>剩余票数为 0（未投满）</td><td>票数不足</td><td>纹理压暗 <code>brightness(.62) saturate(.7)</code></td><td class="c">否</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      文案优先级：<b>已投满 &gt; 票数不足 &gt; 继续支持 &gt; 投票</b>。
+      「已投满」与「票数不足」都是禁用态，但视觉必须可区分：前者深色实底、后者纹理压暗。
+    </div>
+
+    <h3>4.4 投票弹窗</h3>
+    <p>白底、圆角 8、宽 520、padding 24、无描边。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:150px">区块</th><th>内容</th><th style="width:230px">样式</th></tr></thead>
+        <tbody>
+          <tr><td>标题</td><td>投票</td><td>20px/600 #1F2329；右上 × 32×32、26px #4E5969</td></tr>
+          <tr><td>选手行</td><td>52×52 头像 + 选手名 + 右侧「已投此选手：N 票」</td><td>#F7F8FA 底、1px #E5E6EB、圆角 4；名字 15px/600；数字 19px/600</td></tr>
+          <tr><td>票数行</td><td>左侧「剩余：N 票」；右侧步进器（− / N / +）</td><td>步进器 186×44，三段 57/70/57，边框 #E5E6EB；数字 19px/600</td></tr>
+          <tr><td>按钮</td><td>确定投 {N} 票（主）/ 取消（次）</td><td>高 44、圆角 4、16px/400；主 #1F2329 白字，次 #F2F3F5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>票数上限取 <code>min(每人上限 − 已投给该选手的票数, 剩余票数)</code>。</li>
+      <li>票数为 1 时减号禁用；达到上限时加号禁用；剩余票为 0 时「确定投 N 票」禁用。</li>
+      <li>关闭方式：× / 取消 / 点击遮罩 / Esc，<b>关闭不扣票</b>，待确认状态清空。</li>
+    </ul>
+
+    <h3>4.5 记录与规则弹窗</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:130px">弹窗</th><th>列 / 内容</th><th style="width:250px">说明</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>投票记录</td>
+            <td>投票时间 / 投票对象（称号贴片 + 选手名）/ 消耗票数 / 状态</td>
+            <td>宽 900，列宽 200 / 自适应 / 132 / 168；状态为「已计入」；空态「还没有投票记录，为心中的年度最佳选手投出第一票吧」</td>
+          </tr>
+          <tr>
+            <td>获票记录</td>
+            <td>获得时间 / 获得途径 / 获得票数（<code>+N</code> 金色）/ 状态</td>
+            <td>同宽同列；列表下方灰底汇总条「活动期间累计获得 N 票，当前剩余 N 票，投票记录可在「投票记录」中查看。」</td>
+          </tr>
+          <tr>
+            <td>规则说明</td>
+            <td>编号条目式，原型 5 条：参与方式 / 投票对象 / 票数获取 / 评比结果 / 其它说明</td>
+            <td>白底弹窗，条目标题 16px/500 + 序号徽标，正文 13px，条目间 20 间距 + 分隔线；底部「活动最终解释权归 NN 所有」</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.6 网格滚动规则</h3>
+    <ul>
+      <li>默认只露出 <b>3 行</b>（4 列 × 3 行 = 12 位）；≤12 位时保持自然高度，不出现滚动。</li>
+      <li>&gt;12 位时给网格加可滚动状态，最大高度按卡片实测高度计算（约 402×3 + 24×2），不写死像素。</li>
+      <li>原生滚动条宽度设为 0，不挤占列宽（四列始终 282）；右侧另置 6px 金色自绘滚动条，轨道贴合网格高度，滑块随滚动同步。</li>
+      <li>滚动条<b>默认隐藏，鼠标移入投票区或键盘聚焦时才淡入</b>；竞猜网格同样处理。</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 5 -->
+  <section id="vote-ux">
+    <h2><span class="num">05</span>选手评比 · 交互逻辑</h2>
+
+    <h3>5.1 主流程</h3>
+    <ol class="steps">
+      <li><b>进入</b>：点击导航「选手评比」跳转到第 8 模块；展示剩余票数、候选总数与全部选手卡。</li>
+      <li><b>搜索</b>：在搜索框输入关键词 → 实时筛选（不区分大小写，匹配选手名与称号）；右侧数量提示切为「搜索到 N 位选手」。</li>
+      <li><b>清空</b>：点击 × 或按 Esc → 恢复全部候选与「共 N 位候选选手」。</li>
+      <li><b>点投票</b>：点击选手卡上的「投票」→ 打开投票弹窗，默认 1 票。</li>
+      <li><b>调票数</b>：− / + 调整本次投票数，范围 1 ~ min(每人上限 − 已投, 剩余票数)。</li>
+      <li><b>确认</b>：点击「确定投 N 票」→ 扣票、票数入账、按钮与名次即时更新、写入投票记录、Toast 提示。</li>
+      <li><b>分享</b>：点击卡面右上分享按钮 → 复制分享文案 → Toast 结果；不消耗票、不触发投票。</li>
+      <li><b>查询</b>：通过操作条查看投票记录、获票记录、规则说明。</li>
+    </ol>
+
+    <h3>5.2 投票成功后的界面变化</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:190px">位置</th><th>变化</th></tr></thead>
+        <tbody>
+          <tr><td>该选手票数</td><td>立即 +N，并做一次轻微数字强调</td></tr>
+          <tr><td>名次标签</td><td>按新票数重算名次，票数相同的并列同一名次</td></tr>
+          <tr><td>投票按钮</td><td>已投未满 → 「已投 N 票 继续支持」；投满 → 「已投 3 票 已投满」并禁用</td></tr>
+          <tr><td>剩余票数</td><td>同步扣减；归零时其余未投选手按钮转「票数不足」并禁用</td></tr>
+          <tr><td>记录</td><td>新增一条「已计入」记录，位于投票记录列表最前</td></tr>
+          <tr><td>提示</td><td>Toast「投票成功，你已为 {选手} 投出 N 票」</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>局部更新优先：</b>投票后只更新对应卡片、剩余票数与名次，不整表重绘，避免卡片入场动画重放、滚动位置跳动、搜索筛选被重置。
+      仅当「票数归零」或「该选手投满」需要把其它按钮切到禁用态时才重建网格。
+    </div>
+
+    <h3>5.3 校验与反馈文案</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:56px">序</th><th style="width:190px">校验项</th><th style="width:260px">触发条件</th><th>反馈</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">1</td><td>票数不足</td><td>剩余票数 = 0 时点击投票</td><td>按钮已禁用；若从其它入口触发 →「票数不足，完成任务即可获得更多赛事票」</td></tr>
+          <tr><td class="c">2</td><td>已投满</td><td>该选手已投满每人上限</td><td>「每位选手最多可投 {上限} 票」</td></tr>
+          <tr><td class="c">3</td><td>数量越界</td><td>步进器超过上限或低于 1</td><td>按钮禁用或数值收敛到边界，不弹错误</td></tr>
+          <tr><td class="c">4</td><td>服务端幂等</td><td>并发/重复提交</td><td>以后端返回为准，前端回滚票数与按钮态并提示失败原因</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.4 搜索规则</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:170px">项</th><th>规则</th></tr></thead>
+        <tbody>
+          <tr><td>匹配字段</td><td>选手名（如「韦鲁斯」）+ 称号（如「惩戒之箭」）；<b>不含招式与阵营</b>，如需扩展需确认</td></tr>
+          <tr><td>匹配方式</td><td>包含匹配，不区分大小写，忽略首尾空格</td></tr>
+          <tr><td>触发时机</td><td>输入即筛（无需回车）</td></tr>
+          <tr><td>计数联动</td><td>有关键词时显示「搜索到 N 位选手」，无关键词时显示「共 N 位候选选手」</td></tr>
+          <tr><td>无结果</td><td>隐藏网格与滚动条，展示空态文案；不展示空白网格</td></tr>
+          <tr><td>清空</td><td>× 按钮或 Esc；清空后焦点回到输入框</td></tr>
+          <tr><td>筛选保持</td><td>在筛选结果中投票后仍保持当前关键词与结果集</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.5 分享</h3>
+    <ul>
+      <li>点击分享按钮：复制分享文案到剪贴板，成功 Toast「分享链接已复制到剪切板」；失败 Toast「复制失败，请手动长按复制链接」。</li>
+      <li>剪贴板 API 不可用时（非 https / 非 localhost）自动回退到临时 textarea + <code>execCommand</code>。</li>
+      <li>分享文案模板（【】内为随选手变化的部分）：</li>
+    </ul>
+    <div class="tree">
+🔥 赛事投票（英雄联盟英雄评选）火热进行中！我为【<span class="k">{称号}·{选手名}</span>】疯狂打call！
+TA目前暂未上榜，急需你的关键一票！点击链接投票助TA登顶：<span class="a">{分享链接}</span> #赛事投票
+    </div>
+    <div class="note">
+      若某位选手需要单独的展示名，后台补「分享名（shareName）」字段覆盖默认的「称号·名字」，其余文案整段固定，由后台配置。
+    </div>
+
+    <h3>5.6 弹窗与键盘</h3>
+    <ul>
+      <li>四个弹窗（投票 / 投票记录 / 获票记录 / 规则说明）均支持 × 关闭、遮罩关闭、Esc 关闭；投票弹窗关闭不扣票。</li>
+      <li>Tab 可遍历搜索框、清空按钮、每张卡的分享与投票按钮；Enter 触发当前聚焦按钮。</li>
+      <li>键盘焦点使用金色描边环（3px），保证深色底上的可见性。</li>
+      <li><code>prefers-reduced-motion</code> 下禁用卡面放大与入场动画。</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 6 -->
+  <section id="admin">
+    <h2><span class="num">06</span>社区活动模板组件配置</h2>
+    <p>
+      两个组件作为社区活动模板的可选模块接入：模板中增加「赛事竞猜」「选手评比」两个组件配置区，
+      运营按组件维度开启、填标题与内容、绑定规则集与资源，保存后由模板渲染到第 7 / 8 模块。
+      <strong>规则明细不在本后台配置</strong>（已有规则后台），这里只做引用与开关。
+    </p>
+
+    <h3>6.1 配置结构（组件级）</h3>
+    <div class="tree">
+社区活动模板 · 活动配置
+├─ 基础信息            活动名称 / 时间 / 渠道 / 主题皮肤        <span class="c">（模板已有）</span>
+├─ 页面模块
+│   ├─ 奖励兑换 … PNCL赛事                            <span class="c">（模板已有 6 个模块）</span>
+│   ├─ <span class="k">赛事竞猜</span>   <span class="a">新增组件</span>
+│   │   ├─ 组件开关 / 导航文案 / 标题副标题
+│   │   ├─ 场次与题目（1–4 场次，每场 1–N 题）
+│   │   ├─ 战队库（队名 / 全称 / 缩写 / 队色 / 队徽）
+│   │   ├─ 积分数值（消耗 / 倍率）与结算方式
+│   │   └─ 规则引用（ruleSetId）与记录弹窗开关
+│   └─ <span class="k">选手评比</span>   <span class="a">新增组件</span>
+│       ├─ 组件开关 / 导航文案 / 标题副标题
+│       ├─ 操作条按钮文案 / 搜索占位 / 计数与空态文案
+│       ├─ 候选选手库（姓名 / 称号 / 招式 / 阵营 / 立绘 / 编号）
+│       ├─ 投票规则引用（每人上限、单次上限由规则后台下发）
+│       └─ 分享开关与分享文案模板
+└─ 发布                 预览 / 校验 / 审批 / 发布            <span class="c">（模板已有）</span>
+    </div>
+
+    <h3 id="admin-pred">6.2 赛事竞猜组件字段</h3>
+
+    <h4>6.2.1 组件与文案</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th><th style="width:180px">字段</th><th style="width:90px">类型</th>
+            <th style="width:74px">必填</th><th style="width:150px">默认值</th><th>说明 / 约束</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">1</td><td>组件启用</td><td>布尔</td><td class="c"><span class="tag must">必填</span></td><td>关闭</td><td>关闭后模板不渲染该模块，导航也不出现对应 tab</td></tr>
+          <tr><td class="c">2</td><td>导航 tab 主文案</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>赛事竞猜</td><td>≤ 6 个汉字；8 个 tab 时需保证单行不换行</td></tr>
+          <tr><td class="c">3</td><td>导航 tab 副文案</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>PREDICTION</td><td>英文，≤ 14 字符，全大写更佳</td></tr>
+          <tr><td class="c">4</td><td>模块标题</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>最强预言家：赛事竞猜赢海量积分</td><td>≤ 24 字，单行；使用渐变文字样式</td></tr>
+          <tr><td class="c">5</td><td>模块副标题</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>使用积分参与竞猜，竞猜成功赚取倍率积分</td><td>≤ 40 字，建议单行</td></tr>
+          <tr><td class="c">6</td><td>记录按钮文案</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>竞猜记录</td><td>≤ 6 字，171 宽按钮</td></tr>
+          <tr><td class="c">7</td><td>规则按钮文案</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>竞猜规则</td><td>≤ 6 字</td></tr>
+          <tr><td class="c">8</td><td>积分账户来源</td><td>枚举</td><td class="c"><span class="tag fix">固定</span></td><td>活动积分</td><td>与奖励兑换、任务中心共用同一活动积分账户</td></tr>
+          <tr><td class="c">9</td><td>是否展示我的积分</td><td>布尔</td><td class="c"><span class="tag opt">选填</span></td><td>关闭</td><td>开启后在操作条展示账户余额；当前预览未展示，弹窗内始终展示「参与后余额」</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>6.2.2 场次配置（支持 1–4 个，建议 4）</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th><th style="width:180px">字段</th><th style="width:90px">类型</th>
+            <th style="width:74px">必填</th><th style="width:150px">默认值</th><th>说明 / 约束</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">10</td><td>场次名称</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>入围赛 / 瑞士轮 / 四强 / 决赛</td><td>≤ 5 字，用于 tab 与记录标签</td></tr>
+          <tr><td class="c">11</td><td>场次副名</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>PLAY-IN / SWISS / SEMI-FINAL / GRAND FINAL</td><td>英文，显示在 tab 主文案下方 12px</td></tr>
+          <tr><td class="c">12</td><td>猜对倍率</td><td>数值</td><td class="c"><span class="tag must">必填</span></td><td>1.5 / 1.5 / 2 / 3</td><td>0.1–10，最多 1 位小数；影响可得奖励 = 消耗积分 × 倍率（取整）</td></tr>
+          <tr><td class="c">13</td><td>单题消耗积分</td><td>整数</td><td class="c"><span class="tag must">必填</span></td><td>100</td><td>1–100000；同一场次下所有题共用</td></tr>
+          <tr><td class="c">14</td><td>开放时间</td><td>时间</td><td class="c"><span class="tag must">必填</span></td><td>2026-09-20 20:00</td><td>早于截止时间；活动周期内</td></tr>
+          <tr><td class="c">15</td><td>截止时间</td><td>时间</td><td class="c"><span class="tag must">必填</span></td><td>2026-09-23 20:00</td><td>必须晚于开放时间；到点即封盘</td></tr>
+          <tr><td class="c">16</td><td>排序</td><td>整数</td><td class="c"><span class="tag opt">选填</span></td><td>按创建顺序</td><td>决定 tab 从左到右的顺序</td></tr>
+          <tr><td class="c">17</td><td>是否开放</td><td>布尔</td><td class="c"><span class="tag opt">选填</span></td><td>是</td><td>关闭后该 tab 置灰但保留位置，不参与可参与判定</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>6.2.3 竞猜题配置（每场次 1–N 题）</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th><th style="width:180px">字段</th><th style="width:90px">类型</th>
+            <th style="width:74px">必填</th><th style="width:150px">默认值</th><th>说明 / 约束</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">18</td><td>题目文案</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>入围赛首日，哪支战队能率先吃鸡？</td><td>≤ 30 字，卡片内单行展示（34px），超长需换行并保持卡高</td></tr>
+          <tr><td class="c">19</td><td>题目提示</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>每场竞猜独立结算，参与后结果不可修改</td><td>≤ 40 字，展示在说明行（可参与态）</td></tr>
+          <tr><td class="c">20</td><td>题目简称</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>首日吃鸡</td><td>≤ 8 字，用于题序与箭头提示</td></tr>
+          <tr><td class="c">21</td><td>候选战队</td><td>多选</td><td class="c"><span class="tag must">必填</span></td><td>12 支</td><td>只能从战队库选择；建议 2 / 4 / 8 / 12 支；超过 8 支时网格内滚动</td></tr>
+          <tr><td class="c">22</td><td>题序</td><td>整数</td><td class="c"><span class="tag opt">选填</span></td><td>按创建顺序</td><td>决定 ‹ 1/N › 的顺序</td></tr>
+          <tr><td class="c">23</td><td>正确答案</td><td>战队引用</td><td class="c"><span class="tag opt">选填</span></td><td>—</td><td>结算时填写；填写后到截止时间才对外可见</td></tr>
+          <tr><td class="c">24</td><td>展示参与人数</td><td>布尔</td><td class="c"><span class="tag opt">选填</span></td><td>是</td><td>关闭后战队卡副信息不显示「N 人参与 X%」</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>6.2.4 战队库</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th><th style="width:180px">字段</th><th style="width:90px">类型</th>
+            <th style="width:74px">必填</th><th style="width:150px">默认值</th><th>说明 / 约束</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">25</td><td>战队名称</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>4AM</td><td>≤ 6 字符，卡片主标题（22px/600）</td></tr>
+          <tr><td class="c">26</td><td>战队全称</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>Four Angry Men</td><td>≤ 24 字符，仅在卡片有空间时展示</td></tr>
+          <tr><td class="c">27</td><td>徽章缩写</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>4AM</td><td>≤ 3 字符，用于生成盾形队徽</td></tr>
+          <tr><td class="c">28</td><td>队色（主/辅/描边）</td><td>色值 ×3</td><td class="c"><span class="tag must">必填</span></td><td>#FF6A4D / #7C1B10 / #FFC2AE</td><td>生成队徽渐变与描边光晕；需与深色底有足够对比</td></tr>
+          <tr><td class="c">29</td><td>队徽图片</td><td>图片</td><td class="c"><span class="tag opt">选填</span></td><td>无（按缩写生成）</td><td>上传则替代生成徽章；96×96，PNG 透明，≤ 60KB</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>6.2.5 结算、记录与规则</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th><th style="width:180px">字段</th><th style="width:90px">类型</th>
+            <th style="width:74px">必填</th><th style="width:150px">默认值</th><th>说明 / 约束</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">30</td><td>结算方式</td><td>枚举</td><td class="c"><span class="tag must">必填</span></td><td>后台填写正确答案后自动结算</td><td>自动 / 人工确认；自动结算需在截止时间之后</td></tr>
+          <tr><td class="c">31</td><td>结算时限</td><td>数值</td><td class="c"><span class="tag opt">选填</span></td><td>比赛结束后 24 小时内</td><td>仅用于规则文案与运营提醒，不改变结算逻辑</td></tr>
+          <tr><td class="c">32</td><td>奖励发放方式</td><td>枚举</td><td class="c"><span class="tag fix">固定</span></td><td>自动到账</td><td>奖励积分直接发放至活动积分账户</td></tr>
+          <tr><td class="c">33</td><td>记录弹窗开关</td><td>布尔</td><td class="c"><span class="tag opt">选填</span></td><td>开启</td><td>关闭后隐藏「竞猜记录」按钮</td></tr>
+          <tr><td class="c">34</td><td>记录每页条数</td><td>整数</td><td class="c"><span class="tag opt">选填</span></td><td>20</td><td>超出滚动加载；底部展示「没有更多了」</td></tr>
+          <tr><td class="c">35</td><td>规则集引用</td><td>规则后台 ID</td><td class="c"><span class="tag must">必填</span></td><td>—</td><td><b>指向已有规则后台的竞猜规则集</b>，前台按序渲染，不在模板内编辑条目</td></tr>
+          <tr><td class="c">36</td><td>规则入口开关</td><td>布尔</td><td class="c"><span class="tag opt">选填</span></td><td>开启</td><td>关闭或规则集为空时隐藏「竞猜规则」按钮</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="admin-vote">6.3 选手评比组件字段</h3>
+
+    <h4>6.3.1 组件与文案</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th><th style="width:180px">字段</th><th style="width:90px">类型</th>
+            <th style="width:74px">必填</th><th style="width:150px">默认值</th><th>说明 / 约束</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">1</td><td>组件启用</td><td>布尔</td><td class="c"><span class="tag must">必填</span></td><td>关闭</td><td>关闭后不渲染模块与 tab</td></tr>
+          <tr><td class="c">2</td><td>导航 tab 主文案</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>选手评比</td><td>≤ 6 字</td></tr>
+          <tr><td class="c">3</td><td>导航 tab 副文案</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>MVP VOTE</td><td>英文 ≤ 14 字符</td></tr>
+          <tr><td class="c">4</td><td>模块标题</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>选手评比：谁是年度最佳选手</td><td>≤ 24 字，单行</td></tr>
+          <tr><td class="c">5</td><td>模块副标题</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>通过任务获得赛事票，为你心中MVP选手投出关键一票</td><td>≤ 40 字</td></tr>
+          <tr><td class="c">6</td><td>投票记录按钮文案</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>投票记录</td><td>≤ 6 字</td></tr>
+          <tr><td class="c">7</td><td>获票记录按钮文案</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>获票记录</td><td>≤ 6 字</td></tr>
+          <tr><td class="c">8</td><td>规则说明按钮文案</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>规则说明</td><td>≤ 6 字</td></tr>
+          <tr><td class="c">9</td><td>票数名称</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>票 / 赛事票</td><td>按钮上「N 票」、记录「+N 票」共用该名称</td></tr>
+          <tr><td class="c">10</td><td>搜索占位文案</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>搜索选手名称</td><td>≤ 12 字</td></tr>
+          <tr><td class="c">11</td><td>计数文案模板</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>共 {n} 位候选选手 / 搜索到 {n} 位选手</td><td>两段模板，{n} 为占位符</td></tr>
+          <tr><td class="c">12</td><td>搜索空态文案</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>没有找到匹配的选手，试试其他的选手名称或称号</td><td>≤ 40 字</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>6.3.2 候选选手库（1–N，超过 12 位启用滚动）</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th><th style="width:180px">字段</th><th style="width:90px">类型</th>
+            <th style="width:74px">必填</th><th style="width:150px">默认值</th><th>说明 / 约束</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">13</td><td>选手名</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>韦鲁斯</td><td>≤ 6 字，单行截断；搜索主字段</td></tr>
+          <tr><td class="c">14</td><td>称号</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>惩戒之箭</td><td>≤ 8 字；参与搜索匹配；用于分享文案</td></tr>
+          <tr><td class="c">15</td><td>招式 / 副标题</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>复仇之矢</td><td>≤ 10 字；卡面副标题「称号 · 招式」，单行截断</td></tr>
+          <tr><td class="c">16</td><td>阵营</td><td>枚举/文本</td><td class="c"><span class="tag must">必填</span></td><td>艾欧尼亚</td><td>决定兜底徽章与记录贴片的色板；建议在模板色板内取值</td></tr>
+          <tr><td class="c">17</td><td>分享名</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>（缺省用「称号·选手名」）</td><td>仅影响分享文案，不影响卡片展示</td></tr>
+          <tr><td class="c">18</td><td>编号</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>01…N</td><td>两位；卡片右下角纹理编号</td></tr>
+          <tr><td class="c">19</td><td>立绘图片</td><td>图片</td><td class="c"><span class="tag must">必填</span></td><td>—</td><td>建议 1128×744 以上、比例约 1.7:1、JPG/WebP、单张 ≤ 250KB；卡面按 center 22% 裁切</td></tr>
+          <tr><td class="c">20</td><td>初始票数</td><td>整数</td><td class="c"><span class="tag opt">选填</span></td><td>0</td><td>≥ 0；正式环境中应与后端票数一致，仅作初始化/预览</td></tr>
+          <tr><td class="c">21</td><td>是否参与排名</td><td>布尔</td><td class="c"><span class="tag opt">选填</span></td><td>是</td><td>关闭后展示卡片但不显示名次、不参与排序</td></tr>
+          <tr><td class="c">22</td><td>排序</td><td>整数</td><td class="c"><span class="tag opt">选填</span></td><td>按票数降序</td><td>同票时按该字段或编号稳定排序</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>6.3.3 投票规则参数与记录</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th><th style="width:180px">字段</th><th style="width:90px">类型</th>
+            <th style="width:74px">必填</th><th style="width:150px">默认值</th><th>说明 / 约束</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">23</td><td>每人投票上限</td><td>整数</td><td class="c"><span class="tag sys">规则后台</span></td><td>3</td><td>由规则后台下发，模板只读展示；决定「已投满」判定</td></tr>
+          <tr><td class="c">24</td><td>单次投票上限</td><td>整数</td><td class="c"><span class="tag sys">规则后台</span></td><td>3</td><td>由规则后台下发；步进器上限 = min(每人上限 − 已投, 剩余票数)</td></tr>
+          <tr><td class="c">25</td><td>票数获取来源</td><td>任务引用</td><td class="c"><span class="tag sys">规则后台</span></td><td>每日任务 2 / 单次任务 1 / 绑定账号 3</td><td>引用任务后台的「赛事票」奖励配置，前台不在模板内编辑数值</td></tr>
+          <tr><td class="c">26</td><td>是否展示名次</td><td>布尔</td><td class="c"><span class="tag opt">选填</span></td><td>是</td><td>关闭后卡面不显示「第 x 名」</td></tr>
+          <tr><td class="c">27</td><td>名次并列规则</td><td>枚举</td><td class="c"><span class="tag fix">固定</span></td><td>同票并列同名次</td><td>名次 = 票数高于本人的选手数 + 1，实时计算</td></tr>
+          <tr><td class="c">28</td><td>投票记录开关</td><td>布尔</td><td class="c"><span class="tag opt">选填</span></td><td>开启</td><td>关闭后隐藏「投票记录」按钮</td></tr>
+          <tr><td class="c">29</td><td>获票记录开关</td><td>布尔</td><td class="c"><span class="tag opt">选填</span></td><td>开启</td><td>关闭后隐藏「获票记录」按钮与汇总条</td></tr>
+          <tr><td class="c">30</td><td>获票汇总文案模板</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>活动期间累计获得 {total} 票，当前剩余 {left} 票，投票记录可在「投票记录」中查看。</td><td>{total} / {left} 为占位符</td></tr>
+          <tr><td class="c">31</td><td>规则集引用</td><td>规则后台 ID</td><td class="c"><span class="tag must">必填</span></td><td>—</td><td><b>指向已有规则后台的投票规则集</b>（5 条），前台按序渲染</td></tr>
+          <tr><td class="c">32</td><td>规则入口开关</td><td>布尔</td><td class="c"><span class="tag opt">选填</span></td><td>开启</td><td>关闭或规则集为空时隐藏「规则说明」按钮</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>6.3.4 分享配置</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th><th style="width:180px">字段</th><th style="width:90px">类型</th>
+            <th style="width:74px">必填</th><th style="width:150px">默认值</th><th>说明 / 约束</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">33</td><td>分享开关</td><td>布尔</td><td class="c"><span class="tag opt">选填</span></td><td>开启</td><td>关闭后卡面不显示分享按钮</td></tr>
+          <tr><td class="c">34</td><td>分享文案模板</td><td>文本</td><td class="c"><span class="tag must">必填</span></td><td>🔥 赛事投票（英雄联盟英雄评选）火热进行中！我为【{name}】…</td><td>{name} 由「分享名 / 称号·选手名」填充，其余固定</td></tr>
+          <tr><td class="c">35</td><td>分享链接</td><td>URL</td><td class="c"><span class="tag must">必填</span></td><td>http://test.nnplay.cn/e/0ziHy0</td><td>需可在正式环境替换为活动短链；上线前必须切换</td></tr>
+          <tr><td class="c">36</td><td>分享话题</td><td>文本</td><td class="c"><span class="tag opt">选填</span></td><td>#赛事投票</td><td>拼在文案末尾</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="admin-rule">6.4 规则后台的挂载方式（本次不新建）</h3>
+    <p>竞猜规则与投票规则的<strong>内容配置已有后台</strong>，本次只在活动模板侧做“引用 + 展示”的轻量接入，避免同一套规则维护两份。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:150px">事项</th><th style="width:280px">已有后台负责</th><th>模板侧负责</th></tr></thead>
+        <tbody>
+          <tr><td>规则条目</td><td>条目标题、正文、顺序、启用状态；多套规则集管理</td><td>填写规则集 ID；按顺序渲染编号条目；底部固定「活动最终解释权归 NN 所有」</td></tr>
+          <tr><td>规则版本</td><td>版本号、生效时间、历史版本</td><td>活动发布时快照当前版本，活动期间不随规则后台改动而变</td></tr>
+          <tr><td>数值类规则</td><td>每人上限、单次上限、票数获取数量、倍率区间校验</td><td>只读展示，参与判定以后端下发为准</td></tr>
+          <tr><td>降级</td><td>接口异常时返回空</td><td>隐藏规则入口，不渲染空弹窗；不影响参与主流程</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="admin-valid">6.5 配置校验与发布检查</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:180px">校验项</th><th>规则</th><th style="width:170px">阻断级别</th></tr></thead>
+        <tbody>
+          <tr><td>倍率范围</td><td>0.1–10，最多 1 位小数</td><td><span class="tag must">阻止保存</span></td></tr>
+          <tr><td>消耗积分</td><td>正整数，1–100000</td><td><span class="tag must">阻止保存</span></td></tr>
+          <tr><td>时间窗</td><td>截止时间 &gt; 开放时间，且落在活动周期内</td><td><span class="tag must">阻止发布</span></td></tr>
+          <tr><td>场次重叠</td><td>同活动内场次时间不建议重叠（重叠仅提示）</td><td><span class="tag opt">警告</span></td></tr>
+          <tr><td>候选战队</td><td>每题 ≥ 2 支，且均来自战队库；建议 2/4/8/12 支</td><td><span class="tag must">阻止保存</span></td></tr>
+          <tr><td>题目文案</td><td>≤ 30 字，不允许换行符</td><td><span class="tag must">阻止保存</span></td></tr>
+          <tr><td>候选人数量</td><td>≥ 2 位</td><td><span class="tag must">阻止发布</span></td></tr>
+          <tr><td>候选人立绘</td><td>必填，比例 1.5:1–2:1，单张 ≤ 250KB，总数 ≤ 3MB</td><td><span class="tag must">阻止发布</span></td></tr>
+          <tr><td>规则集</td><td>组件启用时规则集 ID 必填且可读取</td><td><span class="tag must">阻止发布</span></td></tr>
+          <tr><td>分享链接</td><td>正式环境不允许包含 test 域名</td><td><span class="tag must">阻止发布</span></td></tr>
+          <tr><td>导航文案长度</td><td>主文案 ≤ 6 字，8 个 tab 下预览不换行</td><td><span class="tag opt">警告</span></td></tr>
+          <tr><td>预览</td><td>发布前必须走一次 PC 预览（2560 / 1920 / 1280）</td><td><span class="tag must">阻止发布</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7 -->
+  <section id="assets">
+    <h2><span class="num">07</span>静态资源清单</h2>
+    <p>
+      两个新模块<b>不需要新的位图卡片</b>：卡片、旗面、徽章、网点、滚动条、图标均为 CSS 或内联 SVG 生成。
+      真正需要准备的只有：复用模板的标题装饰与按钮纹理、<b>投票候选人的 16 张立绘</b>，以及新增文案后的字体子集。
+    </p>
+
+    <h3>7.1 赛事竞猜</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th><th style="width:210px">资源</th><th style="width:180px">用途</th>
+            <th style="width:170px">尺寸 / 格式</th><th style="width:230px">路径</th><th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c">1</td><td>标题装饰横线</td><td>标题下方装饰线</td>
+            <td>2196×86，RGBA PNG（显示 1098×43）</td>
+            <td class="n">assets/figma-original/title-rule.png</td>
+            <td>复用模板，不新增、不替换</td>
+          </tr>
+          <tr>
+            <td class="c">2</td><td>标题两侧符号</td><td>▷▷▷ / ◁◁◁</td>
+            <td>DOM 字符，无文件</td>
+            <td class="dim">—</td>
+            <td>18px，<code>rgba(255,236,214,.34)</code></td>
+          </tr>
+          <tr>
+            <td class="c">3</td><td>页面背景</td><td>整页背景</td>
+            <td>2560×8371，RGBA PNG</td>
+            <td class="n">assets/figma-original/page-background.png</td>
+            <td>复用；新增模块超出原图范围的部分用 <code>#130a06</code> 纯色补齐</td>
+          </tr>
+          <tr>
+            <td class="c">4</td><td>按钮纹理</td><td>投票/参与类按钮纹理</td>
+            <td>268×56，RGBA PNG</td>
+            <td class="n">assets/figma-original/007-默认.png</td>
+            <td>与兑换、领取、签到共用同一张纹理</td>
+          </tr>
+          <tr>
+            <td class="c">5</td><td>品牌 Logo</td><td>页头/页脚</td>
+            <td>450×80，RGBA PNG</td>
+            <td class="n">assets/figma-original/083-logo.png</td>
+            <td>复用模板</td>
+          </tr>
+          <tr>
+            <td class="c">6</td><td>战队徽章</td><td>盾形队徽</td>
+            <td>96×96 视口 SVG，内联生成</td>
+            <td class="dim">—（后台配队色 + 缩写）</td>
+            <td>无独立文件；如需真实队徽，走字段 29 上传 96×96 透明 PNG</td>
+          </tr>
+          <tr>
+            <td class="c">7</td><td>旗面与网点</td><td>战队卡底纹</td>
+            <td>CSS 渐变 + 14×14 网点</td>
+            <td class="dim">—</td>
+            <td>无图片依赖；V 形底摆用 <code>clip-path</code> 裁切</td>
+          </tr>
+          <tr>
+            <td class="c">8</td><td>字体</td><td>全部文字</td>
+            <td>可变 woff2，wght 150–700</td>
+            <td class="n">assets/fonts/MiSansVF.subset.woff2</td>
+            <td>新增文案后需重跑子集化脚本</td>
+          </tr>
+          <tr>
+            <td class="c">9</td><td>Toast / 弹窗</td><td>提示与弹窗</td>
+            <td>纯 CSS</td>
+            <td class="dim">—</td>
+            <td>无图片依赖</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.2 选手评比</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th><th style="width:210px">资源</th><th style="width:180px">用途</th>
+            <th style="width:170px">尺寸 / 格式</th><th style="width:230px">路径</th><th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c">1</td><td>标题装饰横线</td><td>标题下方装饰线</td>
+            <td>2196×86，RGBA PNG</td>
+            <td class="n">assets/figma-original/title-rule.png</td>
+            <td>与竞猜共用</td>
+          </tr>
+          <tr>
+            <td class="c">2</td><td>按钮纹理</td><td>「投票」按钮</td>
+            <td>268×56，RGBA PNG</td>
+            <td class="n">assets/figma-original/007-默认.png</td>
+            <td>与模板其它主按钮一致，仅文案不同</td>
+          </tr>
+          <tr>
+            <td class="c">3</td><td><b>候选选手立绘</b></td><td>卡面主视觉</td>
+            <td>1215×717 JPG，单张 115–211KB，合计约 2.8MB</td>
+            <td class="n">assets/vote-art/&lt;Champion&gt;-splash.jpg</td>
+            <td><b>唯一需要新增的成批位图</b>；共 16 张，按英雄英文名命名；须使用自有版权的赛事素材</td>
+          </tr>
+          <tr>
+            <td class="c">4</td><td>无图兜底徽章</td><td>立绘缺失时的占位</td>
+            <td>内联 SVG</td>
+            <td class="dim">—</td>
+            <td>阵营色光晕 + 斜纹 + 盾形徽章，不出现破图</td>
+          </tr>
+          <tr>
+            <td class="c">5</td><td>票券图标</td><td>剩余票数右侧</td>
+            <td>22×22，内联 SVG</td>
+            <td class="dim">—</td>
+            <td>描边图标，颜色继承 #FFCF8A</td>
+          </tr>
+          <tr>
+            <td class="c">6</td><td>搜索图标</td><td>搜索框左侧</td>
+            <td>18×18，内联 SVG（data URI）</td>
+            <td class="dim">—</td>
+            <td>写在 CSS 背景中，不单独出图</td>
+          </tr>
+          <tr>
+            <td class="c">7</td><td>分享图标</td><td>卡面右上角</td>
+            <td>17×17，内联 SVG</td>
+            <td class="dim">—</td>
+            <td>方框 + 外链箭头</td>
+          </tr>
+          <tr>
+            <td class="c">8</td><td>字体</td><td>全部文字</td>
+            <td>可变 woff2</td>
+            <td class="n">assets/fonts/MiSansVF.subset.woff2</td>
+            <td>新增选手名/称号后需重跑子集化</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.3 资源总量与新增项</h3>
+    <div class="kv">
+      <span>竞猜新增位图：<b>0</b></span>
+      <span>投票新增位图：<b>16 张立绘（约 2.8MB）</b></span>
+      <span>复用模板资源：<b>4 个</b></span>
+      <span>内联 SVG / CSS 生成：<b>8 类</b></span>
+      <span>字体子集：<b>需重跑 1 次</b></span>
+    </div>
+
+    <h3 id="assets-spec">7.4 资源规范与接入点</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:150px">规范项</th><th>要求</th></tr></thead>
+        <tbody>
+          <tr><td>来源</td><td>只使用自有版权素材或已授权赛事素材；<b>不引用第三方图床/CDN</b>，避免 403 与版权风险</td></tr>
+          <tr><td>立绘比例</td><td>约 1.7:1（如 1215×717）；卡面按 <code>center 22%</code> 裁切，因此人物头部需落在画面上部 1/4 区域</td></tr>
+          <tr><td>立绘体积</td><td>单张 ≤ 250KB，单活动 ≤ 3MB；建议 WebP 优先、JPG 兜底</td></tr>
+          <tr><td>纹理/装饰</td><td>PNG-24 + Alpha，2x 导出，按逻辑尺寸等比显示</td></tr>
+          <tr><td>命名</td><td>kebab-case：<code>vote-art/Varus-splash.jpg</code>、<code>figma-original/007-默认.png</code>；不出现空格与中文以外的特殊字符</td></tr>
+          <tr><td>接入点 · CSS</td><td>背景类资源写在 <code>background:url(...)</code>；替换时只改 CSS，不改结构</td></tr>
+          <tr><td>接入点 · 数据</td><td>人物立绘走数据字段 <code>image</code>；战队徽章走 <code>队色 + 缩写</code>，可选 <code>logo</code></td></tr>
+          <tr><td>字体子集</td><td>页面文案变更后必须重跑 <code>tools/subset_misans.py</code>，否则新字可能缺字形</td></tr>
+          <tr><td>缓存</td><td>静态资源带 hash 或版本参数；活动期间替换图片需换文件名，避免用户端命中旧缓存</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ 8 -->
+  <section id="mapping">
+    <h2><span class="num">08</span>配置项 → 前台映射</h2>
+    <p>后台改动后，前台需要能一一对应，便于验收与排查。</p>
+
+    <h3>8.1 赛事竞猜</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:260px">后台字段</th><th>前台位置</th></tr></thead>
+        <tbody>
+          <tr><td>组件启用</td><td>整个 <code>section.prediction</code> 与导航第 7 个 tab 的显隐</td></tr>
+          <tr><td>导航 tab 主/副文案</td><td>导航第 7 项的主标题与英文小字</td></tr>
+          <tr><td>模块标题 / 副标题</td><td>模块 H2 与下方说明行</td></tr>
+          <tr><td>记录 / 规则按钮文案</td><td>操作条两个按钮</td></tr>
+          <tr><td>场次名称 / 副名</td><td>场次 tab 文案与卡头「{场次}竞猜」标签</td></tr>
+          <tr><td>倍率 / 消耗积分</td><td>卡头倍率徽标、说明行、支付弹窗三栏数字、卡脚奖励金额</td></tr>
+          <tr><td>开放 / 截止时间</td><td>卡头时间文案与状态徽标、说明行</td></tr>
+          <tr><td>题目文案 / 提示 / 简称</td><td>卡片问题（34px）、说明行、题序与箭头提示</td></tr>
+          <tr><td>候选战队</td><td>战队网格数量与排列（2/4/8/12 支自适应）</td></tr>
+          <tr><td>战队名称 / 缩写 / 队色</td><td>队名、盾形徽章、描边光晕、卡面配色</td></tr>
+          <tr><td>正确答案</td><td>结算后「正确答案」角标与说明行文案</td></tr>
+          <tr><td>规则集引用</td><td>竞猜规则弹窗的全部条目</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>8.2 选手评比</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:260px">后台字段</th><th>前台位置</th></tr></thead>
+        <tbody>
+          <tr><td>组件启用</td><td>整个 <code>section.vote</code> 与导航第 8 个 tab 的显隐</td></tr>
+          <tr><td>导航 tab 主/副文案</td><td>导航第 8 项的主标题与英文小字</td></tr>
+          <tr><td>模块标题 / 副标题</td><td>模块 H2 与说明行</td></tr>
+          <tr><td>三个按钮文案</td><td>操作条按钮</td></tr>
+          <tr><td>票数名称</td><td>剩余票数后缀、按钮「N 票」、记录「+N 票」</td></tr>
+          <tr><td>搜索占位 / 空态 / 计数模板</td><td>搜索框、空态区、右上角数量提示</td></tr>
+          <tr><td>选手名 / 称号 / 招式</td><td>卡面姓名、副标题「称号 · 招式」、搜索结果；投票记录中用「称号」作贴片</td></tr>
+          <tr><td>阵营</td><td>无立绘时的兜底徽章配色与光晕</td></tr>
+          <tr><td>编号</td><td>卡片右下角纹理编号</td></tr>
+          <tr><td>立绘图片</td><td>卡面主图（282×186 裁切）与弹窗 52×52 头像</td></tr>
+          <tr><td>初始票数</td><td>卡片票数与名次计算</td></tr>
+          <tr><td>每人/单次上限</td><td>投票弹窗步进器上限、按钮「已投满」判定</td></tr>
+          <tr><td>分享文案 / 链接 / 话题</td><td>分享按钮复制内容</td></tr>
+          <tr><td>规则集引用</td><td>规则说明弹窗 5 条条目</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ 9 -->
+  <section id="edge">
+    <h2><span class="num">09</span>边界与异常</h2>
+
+    <h3>9.1 布局类</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:230px">场景</th><th>处理要求</th></tr></thead>
+        <tbody>
+          <tr><td>新增模块后页脚位置</td><td>页脚与舞台高度按内容实际高度重算，页脚与最后一个模块间距恒为 120，不允许出现遮挡或底部空白</td></tr>
+          <tr><td>战队数量差异（2/4/8/12）</td><td>四个场次卡片等高；2 支时两列居中、4 支与 8 支单行、12 支两行；切换场次页脚不跳动</td></tr>
+          <tr><td>选手超过 12 位</td><td>网格限高 3 行并内部滚动，四列宽度不变；滚动条不挤占列宽</td></tr>
+          <tr><td>视口 1024–2560</td><td>按 2560 逻辑画布等比缩放，无横向溢出；缩放系数 &lt; 1 时末列不被挤出容器</td></tr>
+          <tr><td>8 个导航 tab</td><td>1200 宽内等分，主副文案均单行不换行、不溢出</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>9.2 数据与状态类</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:230px">场景</th><th>处理要求</th></tr></thead>
+        <tbody>
+          <tr><td>竞猜未开始 / 已封盘</td><td>战队卡全部锁定禁用，点击不打开支付弹窗；若通过其它入口触发，Toast 明确原因</td></tr>
+          <tr><td>竞猜重复参与</td><td>同一题同一用户仅可参与 1 次，前端拦截 + 服务端幂等</td></tr>
+          <tr><td>积分不足</td><td>不扣分、不记录，Toast 引导去任务中心</td></tr>
+          <tr><td>结算结果缺失</td><td>保持「待结算」，不展示空白正确答案；不得把未结算当作未猜中</td></tr>
+          <tr><td>规则接口异常</td><td>隐藏规则入口，不弹空弹窗；不影响参与</td></tr>
+          <tr><td>投票余票为 0</td><td>所有未投满选手按钮转「票数不足」并禁用；已投满仍显示「已投满」</td></tr>
+          <tr><td>同一选手达上限</td><td>按钮「已投 N 票 已投满」禁用，即使有余票也不可再投</td></tr>
+          <tr><td>投票请求失败</td><td>票数、按钮态、名次回滚到提交前，Toast 提示失败原因</td></tr>
+          <tr><td>立绘缺失/加载失败</td><td>退回阵营色 + 盾形徽章兜底，不出现破图或空卡</td></tr>
+          <tr><td>分享复制失败</td><td>Toast 提示手动复制，不阻塞页面</td></tr>
+          <tr><td>搜索无结果</td><td>隐藏网格与滚动条，仅展示空态文案</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>9.3 并发与一致性</h3>
+    <ul>
+      <li>参与竞猜、投票均需服务端幂等键，防止连点产生重复扣减。</li>
+      <li>积分与票数扣减、记录写入、奖励入账应在同一事务或补偿链路内完成，失败需回滚。</li>
+      <li>票数与名次以服务端为准；前端即时更新只作体验优化，刷新后必须与服务端一致。</li>
+      <li>同一活动多人同时投票时，名次允许秒级滞后，但票数不允许丢失。</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 10 -->
+  <section id="accept">
+    <h2><span class="num">10</span>验收清单</h2>
+
+    <h3>10.1 赛事竞猜</h3>
+    <ul class="check">
+      <li>2560 / 1920 / 1440 / 1280 / 1024 五档视口无横向溢出，页脚与最后模块间距恒 120</li>
+      <li>4 个场次切换正常，各场次题序独立记忆，首末题箭头正确禁用</li>
+      <li>2 / 4 / 8 / 12 支战队四种布局均不破版，四场次卡片等高</li>
+      <li>待开始、可参与、待结算、已封盘、已中奖、未猜中六种状态徽标与说明行文案一一对应</li>
+      <li>参与流程：选战队 → 支付弹窗 → 确认 → 扣分 / 锁定 / 记录 / Toast 全链路正确</li>
+      <li>四类拦截（未开始 / 已封盘 / 重复参与 / 积分不足）文案正确且不产生脏数据</li>
+      <li>取消、×、遮罩、Esc 四种关闭方式均不扣积分</li>
+      <li>竞猜记录列表倒序、字段完整、空态与「没有更多了」展示正确</li>
+      <li>竞猜规则弹窗条目来自规则后台，接口异常时入口隐藏</li>
+      <li>控制台无报错、无破图、字体真实加载</li>
+    </ul>
+
+    <h3>10.2 选手评比</h3>
+    <ul class="check">
+      <li>五档视口无横向溢出，卡面裁切不出现人脸截断错位</li>
+      <li>剩余票数、搜索框、数量提示三段对齐，间距 16，距操作条 32</li>
+      <li>搜索：命中选手名与称号、大小写不敏感、空结果空态、× 与 Esc 复位、计数同步</li>
+      <li>超过 12 位时网格滚动生效，四列仍为 282，滚动条 hover 才出现</li>
+      <li>投票弹窗步进器上下限正确，减号/加号/确认按钮禁用态正确</li>
+      <li>投票后票数、名次、按钮文案、剩余票数、记录五处同步更新</li>
+      <li>按钮四态（投票 / 继续支持 / 已投满 / 票数不足）文案与配色可区分</li>
+      <li>票数归零时其它选手按钮转禁用；投满选手不可再投</li>
+      <li>分享复制成功与失败两种 Toast 正确，分享不扣票</li>
+      <li>投票记录、获票记录、规则说明三个弹窗内容与空态正确，获票汇总条数值正确</li>
+      <li>键盘可完整操作，焦点环可见；减动效设置下无动画</li>
+      <li>控制台无报错、无破图</li>
+    </ul>
+
+    <h3>10.3 后台配置</h3>
+    <ul class="check">
+      <li>两个组件开关独立生效，关闭后模块与导航 tab 同时消失，其余模块不受影响</li>
+      <li>标题、文案、按钮名等字段修改后前台即时反映，无残留默认文案</li>
+      <li>场次、题目、战队、候选人增删改后预览与前台一致</li>
+      <li>倍率、积分、时间窗、数量等校验按 6.5 正常阻断或告警</li>
+      <li>规则集引用生效，条目顺序与后台一致；规则集为空时入口隐藏</li>
+      <li>发布前预览可用，发布后活动可正常访问且配置可回滚</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ 11 -->
+  <section id="open">
+    <h2><span class="num">11</span>待确认问题</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:44px">#</th><th style="width:330px">问题</th><th style="width:220px">当前实现/默认</th><th>影响</th></tr></thead>
+        <tbody>
+          <tr><td class="c">1</td><td>同一道竞猜题是否允许重复参与？</td><td>每人每题 1 次</td><td>影响扣分逻辑与记录条数</td></tr>
+          <tr><td class="c">2</td><td>未猜中是否返还部分积分？</td><td>不返还</td><td>影响规则文案与用户预期</td></tr>
+          <tr><td class="c">3</td><td>战队「N 人参与 X%」是否公开？</td><td>公开</td><td>可能影响用户跟风，需运营确认</td></tr>
+          <tr><td class="c">4</td><td>投票是否展示票数与名次？</td><td>都展示，第 1–8 名同款样式</td><td>是否隐藏票数以防刷票引导</td></tr>
+          <tr><td class="c">5</td><td>每人 3 票、单次 3 票是否可按活动调整？</td><td>由规则后台下发</td><td>需确认规则后台已支持该字段</td></tr>
+          <tr><td class="c">6</td><td>投票后是否允许撤票/改票？</td><td>不可撤回</td><td>影响规则文案与接口设计</td></tr>
+          <tr><td class="c">7</td><td>分享链接与话题是否固定？</td><td>test 短链 + #赛事投票</td><td>上线前必须替换为正式短链</td></tr>
+          <tr><td class="c">8</td><td>候选对象是虚拟英雄还是真人选手？</td><td>当前为英雄（含称号/招式）</td><td>影响字段定义（是否需要战队、位置、战绩）</td></tr>
+          <tr><td class="c">9</td><td>是否需要移动端独立版式？</td><td>仅等比缩放，最小 1024</td><td>手机端体验需另行评估</td></tr>
+          <tr><td class="c">10</td><td>规则文案是否完全由规则后台下发？</td><td>原型内置，需接入后台</td><td>决定联调优先级</td></tr>
+          <tr><td class="c">11</td><td>竞猜题是否支持图片选项或多选？</td><td>仅文案 + 单选战队</td><td>扩展需改卡片结构</td></tr>
+          <tr><td class="c">12</td><td>是否需要埋点与活动数据看板？</td><td>见附录建议</td><td>影响数据侧排期</td></tr>
+          <tr><td class="c">13</td><td>竞猜卡脚与「竞猜赛程 + 结算说明」补齐区是否保留？</td><td>设计规范有、预览未渲染</td><td>直接影响四场次卡片是否等高、页脚是否跳动</td></tr>
+          <tr><td class="c">14</td><td>参考投票页的「排序」「积分兑换」入口是否纳入？</td><td>未纳入</td><td>需要改操作条/搜索行布局</td></tr>
+          <tr><td class="c">15</td><td>选手卡右下角编号是否保留？</td><td>规范有、预览未渲染</td><td>纯装饰，可去掉</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ 附录 -->
+  <section id="appendix">
+    <h2><span class="num">附</span>埋点建议（可选）</h2>
+    <p class="dim">以下为建议清单，字段命名以数据侧规范为准。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:150px">事件</th><th style="width:220px">触发时机</th><th>关键参数</th></tr></thead>
+        <tbody>
+          <tr><td>模块曝光</td><td>模块进入可视区</td><td>module（prediction / vote）、activity_id、position</td></tr>
+          <tr><td>场次切换</td><td>竞猜 tab 切换</td><td>round_id、round_name</td></tr>
+          <tr><td>题目切换</td><td>竞猜题上下翻</td><td>round_id、item_id、index</td></tr>
+          <tr><td>点击参与</td><td>点击战队卡</td><td>item_id、team_id</td></tr>
+          <tr><td>参与成功</td><td>支付确认成功</td><td>item_id、team_id、cost、multiplier、balance_after</td></tr>
+          <tr><td>参与失败</td><td>校验/接口失败</td><td>item_id、reason（not_started / sealed / duplicated / insufficient）</td></tr>
+          <tr><td>记录查看</td><td>打开竞猜记录</td><td>count、pending_count</td></tr>
+          <tr><td>搜索</td><td>投票搜索输入（去抖）</td><td>keyword、result_count</td></tr>
+          <tr><td>点击投票</td><td>点击投票按钮</td><td>player_id、already_voted、tickets_left</td></tr>
+          <tr><td>投票成功</td><td>确认投票</td><td>player_id、count、tickets_after、player_votes_after</td></tr>
+          <tr><td>投票拦截</td><td>票数不足 / 已投满</td><td>player_id、reason</td></tr>
+          <tr><td>分享</td><td>点击分享按钮</td><td>player_id、result（success / fallback / fail）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr>
+  <p class="dim" style="font-size:12.5px">
+    本文档描述的是社区活动模板中「赛事竞猜」「选手评比」两个模块的需求口径：
+    前端展示与交互以《活动模板1设计规范》与现有实现为基准，后台部分为组件级配置字段建议，落地时字段命名与存储需按中台规范对齐。
+  </p>
+
+</main>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if (!targets.length || !('IntersectionObserver' in window)) return;
+
+  var visible = new Set();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) visible.add(e.target.id); else visible.delete(e.target.id);
+    });
+    var currentId = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (visible.has(targets[i].id)) { currentId = targets[i].id; break; }
+    }
+    if (!currentId) return;
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+    });
+  }, { rootMargin: '-10% 0px -70% 0px', threshold: 0 });
+
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,686 @@
+/* ============================================================================
+   activity.css — 活动页「金秋集结 好运开战」组件样式
+   ----------------------------------------------------------------------------
+   基准：2560px 画布（Figma PC 页面 2560×8371）
+   坐标：严格按 Figma Auto Layout 计算结果，非截图测量
+   字体：MiSans VF（assets/fonts/MiSansVF.subset.woff2）
+   资源：assets/figma-original/*.png（原生导出，非截图）
+   ----------------------------------------------------------------------------
+   ⚠️ 本文件只负责组件样式。HTML 结构与文案由父级负责。
+   ⚠️ 所有尺寸为 2560 基准的 1x 值，不做 2x 缩放。
+   ========================================================================== */
+
+/* ===== 字体 ===== */
+@font-face {
+  font-family: "MiSans VF";
+  src: url("fonts/MiSansVF.subset.woff2") format("woff2-variations"),
+       url("fonts/MiSansVF.subset.woff2") format("woff2");
+  font-weight: 150 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+/* ===== 设计令牌 ===== */
+:root {
+  /* 尺寸基准 */
+  --canvas-w: 2560px;
+  --content-w: 1200px;
+  --content-left: 680px;
+
+  /* 垂直节奏（Auto Layout 实测） */
+  --content-top: 665.17px;
+  --content-gap: 120px;
+
+  /* 颜色 */
+  --bg-base: #160B05;
+  --title-from: #FFF6E4;
+  --title-to: #F3C880;
+  --text-primary: #FBFBFB;
+  --text-body: #FFFFFF;
+  --text-stock: #C9A882;
+  --gold: #F5A75C;
+  --btn-text: #4A2800;
+
+  /* 字体 */
+  --font: "MiSans VF", "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* 资源路径 */
+  --img: "figma-original";
+}
+
+/* ===== 根容器 ===== */
+main#activity {
+  position: relative;
+  width: var(--canvas-w);
+  margin: 0 auto;
+  font-family: var(--font);
+  color: var(--text-body);
+  background: var(--bg-base);
+  overflow: hidden;
+}
+
+/* 页面背景（075 分段拼接产物） */
+main#activity > .page-bg {
+  position: absolute;
+  inset: 0;
+  background: url("figma-original/page-background.png") center top / 2560px 8371px no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== 内容列 ===== */
+.content {
+  position: relative;
+  z-index: 1;
+  width: var(--content-w);
+  margin: 0 auto;
+  left: 0;
+  padding-top: var(--content-top);
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+/* ============================================================================
+   1. 奖励组：Tabs + 奖励区（合并为一个 Auto Layout 组）
+   组高 1653 = tab 66 + gap 40 + reward 1547
+   ========================================================================== */
+.reward-group {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: var(--content-w);
+}
+
+/* --- Tabs --- */
+.tabs {
+  display: flex;
+  box-sizing: border-box;
+  width: var(--content-w);
+  max-width: var(--content-w);
+  height: 66px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.tabs > .tab { box-sizing: border-box; }
+
+.tab {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  position: relative;
+  cursor: pointer;
+  background: rgba(92, 56, 22, 0.92);
+  border-right: 1px solid rgba(0, 0, 0, 0.28);
+  transition: background 0.2s ease;
+}
+
+.tab:last-child { border-right: none; }
+
+.tab .cn {
+  font-size: 20px;
+  font-weight: 700;
+  color: #E8C79A;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.tab .en {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(232, 199, 154, 0.55);
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.tab.is-active {
+  background: linear-gradient(180deg, #F7B96E 0%, #E89A45 100%);
+}
+
+.tab.is-active .cn { color: #3A1F00; }
+.tab.is-active .en { color: rgba(58, 31, 0, 0.6); }
+
+/* 选中态下方三角 */
+.tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  border: 10px solid transparent;
+  border-top-color: #E89A45;
+  pointer-events: none;
+}
+
+/* --- 区块标题（通用） --- */
+.section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 182px;              /* 标题块总高 */
+  position: relative;
+  text-align: center;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 50px;            /* Figma: 50px */
+  font-weight: 700;           /* Figma: 700 Heavy */
+  line-height: 32px;
+  letter-spacing: 0;
+  background: linear-gradient(180deg, var(--title-from) 0%, var(--title-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================================
+   2. 奖励区 section.reward  高 1547
+   ========================================================================== */
+section.reward {
+  position: relative;
+  height: 1547px;
+  width: var(--content-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 奖励区内部：title 182 -> gap40 -> bar 39 -> gap40 -> grid 1106 -> gap60 -> more 80 */
+section.reward > .section-title { margin-bottom: 40px; }
+
+/* --- 积分栏 --- */
+.reward-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  height: 39px;
+  margin-bottom: 40px;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text-body);
+}
+
+.reward-bar .score {
+  font-size: 20px;
+  color: var(--text-body);
+}
+
+.reward-bar .score b {
+  color: #FFD98A;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.reward-bar .sep {
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.reward-bar a {
+  color: var(--text-body);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.reward-bar a:hover { color: var(--gold); }
+
+/* --- 奖励网格 --- */
+/* grid 宽 1106 高 1144 居中；实测：卡片 256x338, 列 gap 40, 行 gap 46 */
+.reward-grid {
+  width: 1144px;              /* 4×256 + 3×40 = 1024+120 = 1144 */
+  height: 1106px;
+  display: grid;
+  grid-template-columns: repeat(4, 256px);
+  grid-auto-rows: 338px;
+  column-gap: 40px;
+  row-gap: 46px;
+  justify-content: center;
+  align-content: start;
+  margin-bottom: 60px;
+}
+
+/* --- 奖励卡片 --- */
+.reward-card {
+  position: relative;
+  width: 256px;
+  height: 338px;
+  box-sizing: border-box;
+}
+
+/* 卡片底色：原生纹理 056/059（538×691 → 269×345 显示，偏移 -7,-7） */
+.reward-card::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 269px;
+  height: 345px;
+  background: url("figma-original/059-Frame 2131333394.png") center / 269px 345px no-repeat;
+  pointer-events: none;
+}
+
+.reward-card.is-alt::before {
+  background-image: url("figma-original/056-Frame 2131333395.png");
+}
+
+/* 奖品图：168×168，top 20，水平居中
+   ⚠️ 真实道具图尚未从 Figma 导出（原生资源中无独立奖品图层）
+      此处 img 挂占位，待补充 assets/prizes/*.png 后替换 src 即可 */
+.reward-card .thumb {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  width: 168px;
+  height: 168px;
+  object-fit: contain;
+  z-index: 2;
+}
+
+/* 无图时的占位视觉（避免露出纹理） */
+.reward-card .thumb:not([src]),
+.reward-card .thumb[src=""] {
+  display: none;
+}
+.reward-card .thumb-placeholder {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  width: 168px;
+  height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: rgba(251, 251, 251, 0.35);
+  background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.06), transparent 70%);
+  border: 1px dashed rgba(249, 208, 138, 0.25);
+  border-radius: 8px;
+  z-index: 2;
+}
+
+/* 标题：20/500/#FBFBFB，top 194（原图 1272-1288 → card 1072 + 200） */
+.reward-card .title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 194px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 库存说明：18/400，top 229 */
+.reward-card .stock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 229px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text-stock);
+}
+
+/* 稀有角标 */
+.reward-card .badge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 3px 14px 3px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+  background: linear-gradient(90deg, #E03B2F 0%, #C22B22 100%);
+  border-radius: 0 0 0 14px;
+}
+
+/* CTA 按钮：268×56，left -6，bottom 0 */
+.reward-card .btn {
+  position: absolute;
+  left: -6px;
+  bottom: 0;
+  width: 268px;
+  height: 56px;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--btn-text);
+  background: url("figma-original/007-默认.png") center / 268px 56px no-repeat;
+  transition: filter 0.2s ease;
+}
+
+.reward-card .btn:hover { filter: brightness(1.08); }
+.reward-card .btn:active { transform: scale(0.98); }
+
+/* --- 更多商品按钮 --- */
+.more-btn {
+  width: 340px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+  background: linear-gradient(180deg, #8A5A26 0%, #6B4318 100%);
+  box-shadow: inset 0 0 0 1px rgba(249, 208, 138, 0.35);
+  transition: filter 0.2s ease;
+}
+
+.more-btn:hover { filter: brightness(1.15); }
+
+/* ============================================================================
+   3. 签到 section.checkin  高 611 = title 182 + gap 60 + 卡片 343
+   ========================================================================== */
+section.checkin {
+  position: relative;
+  height: 611px;
+  width: var(--content-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+section.checkin > .section-title { margin-bottom: 60px; }
+
+.checkin-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px;
+  height: 343px;
+}
+
+.checkin-card {
+  position: relative;
+  width: 214px;
+  height: 343px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(59, 38, 24, 0.35);
+  border: 1px solid rgba(249, 208, 138, 0.22);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.checkin-card .date {
+  margin-top: 24px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #F6E3CB;
+  letter-spacing: 1px;
+}
+
+.checkin-card .thumb {
+  width: 112px;
+  height: 112px;
+  margin-top: 18px;
+  object-fit: contain;
+}
+
+.checkin-card .value {
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: 500;
+  color: #F0DCC2;
+}
+
+.checkin-card .state {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.checkin-card.is-done .state {
+  background: rgba(190, 190, 190, 0.28);
+  color: #E6E6E6;
+}
+
+.checkin-card.is-todo .state {
+  background: url("figma-original/007-默认.png") center / 268px 56px no-repeat;
+  color: var(--btn-text);
+}
+
+.checkin-card.is-today {
+  box-shadow: 0 0 0 2px rgba(245, 167, 92, 0.85),
+              0 0 28px rgba(245, 167, 92, 0.3);
+}
+
+/* ============================================================================
+   4. 任务 section.tasks  高 1544
+   ========================================================================== */
+section.tasks {
+  position: relative;
+  height: 1544px;
+  width: var(--content-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+section.tasks > .section-title { margin-bottom: 60px; }
+
+/* 任务网格：卡片 256×338，列 gap 32，行 gap 32，起点 y3490.17，grid 高 708 */
+.task-grid {
+  width: 1120px;              /* 4×256 + 3×32 = 1024+96 = 1120 */
+  height: 708px;
+  display: grid;
+  grid-template-columns: repeat(4, 256px);
+  grid-auto-rows: 338px;
+  column-gap: 32px;
+  row-gap: 32px;
+  justify-content: center;
+  align-content: start;
+}
+
+/* 任务卡片：原生底图 036/037/038（256×338） */
+.task-card {
+  position: relative;
+  width: 256px;
+  height: 338px;
+  background: url("figma-original/037-任务卡片.png") center / 256px 338px no-repeat;
+}
+
+.task-card.is-daily {
+  background-image: url("figma-original/036-任务卡片.png");
+}
+
+.task-card.is-pre {
+  background-image: url("figma-original/038-任务卡片.png");
+}
+
+/* 任务卡内部文字层（底图已含标签/说明，这里只叠动态内容） */
+.task-card .task-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 74px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.task-card .btn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--btn-text);
+  background: url("figma-original/007-默认.png") center / 268px 56px no-repeat;
+}
+
+/* 金秋补给：start 4258，高 455 */
+.supply {
+  width: var(--content-w);
+  height: 455px;
+  margin-top: 60px;
+}
+
+/* ============================================================================
+   5. 抽奖 section.lottery  高 1161
+   ========================================================================== */
+section.lottery {
+  position: relative;
+  height: 1161px;
+  width: var(--content-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+section.lottery > .section-title { margin-bottom: 60px; }
+
+/* 抽奖池卡片：226×226 */
+.lottery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 226px);
+  grid-auto-rows: 226px;
+  gap: 24px;
+  justify-content: center;
+}
+
+/* 普通奖池纹理（028）/ 红池纹理（027） */
+.lottery-card {
+  position: relative;
+  width: 226px;
+  height: 226px;
+  background: url("figma-original/028-抽奖.png") center / 226px 226px no-repeat;
+}
+
+.lottery-card.is-red {
+  background-image: url("figma-original/027-抽奖.png");
+}
+
+.lottery-card .thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================================================
+   6. 小队 section.team  高 1396
+   ========================================================================== */
+section.team {
+  position: relative;
+  height: 1396px;
+  width: var(--content-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+section.team > .section-title { margin-bottom: 60px; }
+
+/* ============================================================================
+   7. 赛事 section.competition  高 464 = title 147 + gap 29 + panel 288
+   ============================================================================ */
+section.competition {
+  position: relative;
+  height: 464px;
+  width: var(--content-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+section.competition > .section-title {
+  height: 147px;
+  margin-bottom: 29px;
+}
+
+.competition-panel {
+  width: var(--content-w);
+  height: 288px;
+  display: flex;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(249, 208, 138, 0.22);
+  background: rgba(48, 30, 14, 0.92);
+}
+
+.competition-panel .poster {
+  width: 512px;
+  height: 288px;
+  flex: none;
+  object-fit: cover;
+}
+
+.competition-panel .info {
+  flex: 1;
+  padding: 40px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.competition-panel .info h3 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.competition-panel .info p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--text-body);
+}

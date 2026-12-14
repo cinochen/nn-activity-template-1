@@ -1,0 +1,1216 @@
+/* ============================================================================
+   activity-vote.css — 「选手评比：谁是年度最佳选手」（模板内第 8 个模块）
+   ----------------------------------------------------------------------------
+   设计规范沿用活动模板1 / 最强预言家：
+     · 内容区宽 1200，标题 182 + gap40，标题 50px/700 渐变，副标题 22px/330
+     · 面板：linear-gradient(#2B1E18 → #19110D)，描边 rgba(151,94,41,.62)
+     · 强调色：琥珀 #FFB665 / 金 #FBC42B / 米金文字 #E8C79A
+     · 卡片尺寸全部为 2560 逻辑画布下的整数尺寸，不随视口缩放
+   本文件在 activity-prediction.css 之后加载，只作用于 #vote 与投票弹窗。
+   ========================================================================== */
+
+/* ============================================================================
+   1. 区块根
+   ========================================================================== */
+section.vote {
+  position: relative;
+  width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+}
+
+section.vote > .section-heading {
+  height: 182px;
+  margin: 0 0 40px;
+  flex: none;
+}
+
+/* ---------- DOM 艺术标题（新模块无原生标题资源，与其他新增模块同一套还原） ---------- */
+#vote .section-heading::before {
+  content: none;
+  background: none;
+}
+
+#vote .section-heading::after {
+  display: none;
+}
+
+#vote .heading-art {
+  display: block;
+  inset: 0 0 auto;
+  font-size: 96px;
+  line-height: 105px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #fff;
+  opacity: .075;
+  text-align: center;
+}
+
+#vote .section-heading h2 {
+  color: transparent;
+  background: linear-gradient(#ffca8e 20%, #fff 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 50px;
+  line-height: 68px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+#vote .heading-rule {
+  display: block;
+  position: relative;
+  top: 104px;
+  left: 0;
+  width: 1098px;
+  height: 43px;
+  background: url("figma-original/title-rule.png") center / contain no-repeat;
+}
+
+#vote .heading-rule::before,
+#vote .heading-rule::after {
+  position: absolute;
+  top: -46px;
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: rgba(255, 236, 214, .34);
+}
+
+#vote .heading-rule::before {
+  content: "▷▷▷";
+  left: 62px;
+}
+
+#vote .heading-rule::after {
+  content: "◁◁◁";
+  right: 62px;
+}
+
+#vote .section-heading p {
+  top: 157px;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 330;
+  color: #fbfbfb;
+}
+
+/* ============================================================================
+   2. 主体：操作条 / 搜索
+   ========================================================================== */
+.vote-body {
+  width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+}
+
+/* ---------- 操作条：三个按钮整组居中 ---------- */
+.vote-bar {
+  width: 1200px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex: none;
+}
+
+.vote-actions {
+  display: flex;
+  gap: 16px;
+  height: 44px;
+  flex: none;
+}
+
+/* 与「福利抽奖 / 赛事竞猜」操作条同一尺寸与配色 */
+.vote-actions button {
+  width: 171px;
+  height: 44px;
+  padding: 0;
+  font-size: 18px;
+  color: #fff;
+  background: #5d3817;
+  transition: background .18s ease, color .18s ease;
+}
+
+.vote-actions button:hover {
+  background: #6f4520;
+}
+
+.vote-actions button:focus-visible {
+  outline: 3px solid #ffdc69;
+  outline-offset: 3px;
+}
+
+/* 剩余票数：与搜索同排，位于搜索框左侧，白色描边小面板 */
+.vote-balance {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  font-size: 18px;
+  font-weight: 400;
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .38);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vote-balance b {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+
+.vote-balance small {
+  font-size: 16px;
+  color: #fff;
+}
+
+.vote-ticket {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: #fff;
+}
+
+/* 剩余票数右侧的「积分兑换」入口：与搜索框同高，白色描边按钮 */
+.vote-exchange {
+  flex: none;
+  height: 44px;
+  padding: 0 20px;
+  font-family: "MiSans VF", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .38);
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+
+.vote-exchange:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .16);
+  border-color: rgba(255, 255, 255, .8);
+}
+
+.vote-exchange:focus-visible {
+  outline: 3px solid #ffdc69;
+  outline-offset: 3px;
+}
+
+/* ---------- 搜索区：投票列表上方，剩余票数在左、搜索框紧随其后 ---------- */
+.vote-search-row {
+  width: 1200px;
+  height: 44px;
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  flex: none;
+}
+
+.vote-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 420px;
+  height: 44px;
+  padding: 0 12px 0 14px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .3);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.vote-search:hover {
+  border-color: rgba(255, 255, 255, .55);
+}
+
+.vote-search:focus-within {
+  border-color: #fff;
+  background: rgba(255, 255, 255, .08);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .12);
+}
+
+.vote-search-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M16.6 16.6 21 21'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+
+.vote-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  color: #fff;
+  background: none;
+  border: 0;
+  outline: 0;
+  appearance: none;
+}
+
+.vote-search input::placeholder {
+  color: rgba(255, 255, 255, .45);
+}
+
+/* 去掉 search 类型的原生清除按钮，统一用自绘的 × */
+.vote-search input::-webkit-search-cancel-button,
+.vote-search input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.vote-search-clear {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: #fff;
+  background: none;
+}
+
+.vote-search-clear:hover {
+  color: #fff;
+  opacity: .75;
+}
+
+.vote-search-clear[hidden] {
+  display: none;
+}
+
+.vote-count-hint {
+  margin-left: auto;
+  font-size: 18px;
+  font-weight: 330;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vote-count-hint b {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ============================================================================
+   3. 投票网格：一行 4 个
+   ========================================================================== */
+/* 4 列等宽：1200 容器内每列 (1200-3×24)/4 = 282，与奖励区/竞猜区同一左边界 */
+.vote-list {
+  position: relative;
+  width: 1200px;
+  margin-top: 28px;
+  flex: none;
+}
+
+.vote-grid {
+  width: 1200px;
+  margin-top: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  justify-content: stretch;
+  align-content: start;
+  flex: none;
+}
+
+.vote-grid[hidden] {
+  display: none;
+}
+
+/* ---------- 超过三行才滚动 ----------
+   三行高度由 JS 按卡片实测高度计算（约 402×3 + 24×2 ≈ 1254）。
+   只有真超过三行才加 .is-scrollable，两行时保持自然高度。
+   滚动条宽度设为 0：不让它挤占列宽，四列始终 282，
+   可见性与当前滚动位置由右侧自绘的金色细条提示（见下）。 */
+.vote-grid.is-scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-padding-top: 8px;
+  scrollbar-width: none;
+  /* 固定列宽：滚动条已隐藏，四列 282 与两行时完全一致，不会因滚动而变窄 */
+  width: 1200px;
+  grid-template-columns: repeat(4, 282px);
+}
+
+.vote-grid.is-scrollable::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* 自绘滚动指示条：绝对定位在网格右侧，不参与布局 */
+/* 滚动条默认隐藏，鼠标移入投票区（网格或滚动条本身）时才淡入 */
+.vote-scrollbar {
+  position: absolute;
+  top: 0;
+  right: -10px;
+  width: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .04);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .22s ease, visibility .22s ease;
+  pointer-events: none;
+}
+
+.vote-list:hover .vote-scrollbar,
+.vote-list:focus-within .vote-scrollbar {
+  opacity: 1;
+  visibility: visible;
+}
+
+.vote-scrollbar i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  border-radius: 3px;
+  background: rgba(255, 183, 101, .45);
+  transition: background .16s ease;
+}
+
+.vote-list:hover .vote-scrollbar i {
+  background: rgba(255, 183, 101, .7);
+}
+
+
+.vote-empty {
+  width: 1200px;
+  margin-top: 0;
+  padding: 78px 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 330;
+  color: #a58c76;
+  background: rgba(255, 255, 255, .02);
+  border: 1px dashed rgba(151, 94, 41, .5);
+}
+
+.vote-empty[hidden] {
+  display: none;
+}
+
+/* 空态与网格二选一，间距由各自容器承担 */
+.vote-list[hidden] {
+  display: none;
+}
+
+/* ---------- 选手卡 ---------- */
+.vote-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* 无边框：只保留卡身底色与仿真网点，悬停靠位移 + 投影区分 */
+  background:
+    radial-gradient(rgba(255, 214, 160, .04) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #2b1e18, #1a110b 62%, #150e09);
+  border: 0;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.vote-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .46);
+}
+
+/* 键盘焦点：卡片本身不出框，改成轻微投影之外由按钮 focus 环承担 */
+.vote-card:focus-within {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .42);
+}
+
+/* ---------- 卡面：无肖像资源时用队色 + 队徽生成，有 img 时直接铺图 ---------- */
+.vote-art {
+  position: relative;
+  width: 100%;
+  height: 186px;
+  flex: none;
+  overflow: hidden;
+  background: #1a110b;
+  /* 卡面与卡身之间也不画分隔线，靠底部压暗渐变过渡 */
+  border: 0;
+}
+
+/* 队色光晕 + 斜纹底：只作无原画时的兜底，纯图片卡面不叠加色层 */
+.vote-art.no-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 88% at 50% 16%, var(--c1), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 13px);
+  opacity: .26;
+}
+
+/* 聚光：卡面中央一团极柔和的暖光，队徽浮在上面 */
+.vote-spot {
+  position: absolute;
+  inset: -30% -20% 0;
+  background: radial-gradient(46% 52% at 50% 46%, rgba(255, 214, 160, .16), transparent 78%);
+  pointer-events: none;
+}
+
+/* 卡面图片：铺满并裁切，鼠标移入时缓慢放大 */
+.vote-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transform: scale(1);
+  transition: transform .5s cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
+}
+
+.vote-card:hover .vote-art-img,
+.vote-card:focus-within .vote-art-img {
+  transform: scale(1.12);
+}
+
+/* 图片底部压一层渐变，让卡面与卡身自然接缝 */
+.vote-art::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 68px;
+  background: linear-gradient(180deg, rgba(21, 14, 9, 0), rgba(21, 14, 9, .92) 82%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 分享按钮压在接缝渐变之上 */
+.vote-share {
+  z-index: 3;
+}
+
+.vote-crest {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.vote-crest svg {
+  width: 104px;
+  height: 104px;
+  display: block;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .5));
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.vote-card:hover .vote-crest svg {
+  transform: translateY(-3px) scale(1.02);
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .55)) drop-shadow(0 0 14px var(--edge, rgba(255, 183, 101, .4)));
+}
+
+/* 名次标签：分享按钮左侧，半透明底 + 线框，不遮挡卡图 */
+.vote-rank {
+  position: absolute;
+  right: 52px;
+  top: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: .5px;
+  color: #fff;
+  white-space: nowrap;
+  background: rgba(12, 6, 3, .55);
+  border: 1px solid rgba(255, 255, 255, .55);
+  backdrop-filter: blur(2px);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 分享按钮：与名次标签同高，白描边 + 半透明底 */
+.vote-share {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #fff;
+  background: rgba(12, 6, 3, .55);
+  border: 1px solid rgba(255, 255, 255, .55);
+  backdrop-filter: blur(2px);
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+
+.vote-share svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.vote-share:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .22);
+  border-color: #fff;
+}
+
+.vote-share:active {
+  background: rgba(255, 255, 255, .32);
+}
+
+.vote-share:focus-visible {
+  outline: 3px solid #ffdc69;
+  outline-offset: 2px;
+}
+
+/* ---------- 卡身 ---------- */
+.vote-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 左右 6 = (282 - 2 边框 - 268 按钮) / 2：纹理按钮 268 居中后左右各留 7，
+     与上方票数条、文字块同一条竖向栅格，不贴边也不越界 */
+  padding: 18px 6px 22px;
+  flex: 1;
+}
+
+.vote-name {
+  width: 100%;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: 1px;
+  color: #fbfbfb;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vote-sub {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vote-stat {
+  margin-top: 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  font-size: 16px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.vote-stat b {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 32px;
+  color: #fff;
+  letter-spacing: .5px;
+}
+
+.vote-stat small {
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+}
+
+/* 投票按钮 */
+/* 投票按钮：与「立即兑换 / 立即领取 / 签到」同一张原生纹理（007-默认.png），只是文案不同 */
+.vote-btn {
+  width: 268px;
+  height: 56px;
+  margin: 18px auto 0;
+  padding: 0 12px;
+  flex: none;
+  font-family: "MiSans VF", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 56px;
+  white-space: nowrap;
+  color: #080808;
+  background: url("figma-original/007-默认.png") center / 100% 100% no-repeat;
+  border: 0;
+  transition: filter .18s ease;
+}
+
+.vote-btn:hover:not(:disabled) {
+  filter: brightness(1.06) drop-shadow(0 6px 14px rgba(255, 178, 96, .28));
+}
+
+.vote-btn:active:not(:disabled) {
+  filter: brightness(.96);
+}
+
+.vote-btn:focus-visible {
+  outline: 3px solid #ffdc69;
+  outline-offset: 3px;
+}
+
+/* 已投过但还能继续支持：深色实底按钮「已投 N 票 继续支持」，仍可点击 */
+.vote-btn.is-voted {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #fbfbfb;
+  background: #1b1a1a;
+  border: 1px solid #1b1a1a;
+}
+
+.vote-btn.is-voted:hover:not(:disabled) {
+  background: #2b2a2a;
+  border-color: #2b2a2a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .45);
+}
+
+/* 票数不足：纹理压暗，仍看得出是可用的按钮 */
+.vote-btn:disabled {
+  color: #080808;
+  cursor: default;
+}
+
+/* 票数不足：纹理压暗 */
+.vote-btn:disabled:not(.is-voted) {
+  filter: brightness(.62) saturate(.7);
+}
+
+.vote-btn:disabled:not(.is-voted):hover {
+  filter: brightness(.62) saturate(.7);
+}
+
+/* 已投满：深色实底保留，文字降到 80% 仍有足够对比度 */
+.vote-btn.is-voted:disabled {
+  color: rgba(251, 251, 251, .82);
+  background: #171616;
+  border-color: #171616;
+  cursor: default;
+}
+
+.vote-btn.is-voted:disabled:hover {
+  background: #171616;
+  border-color: #171616;
+  box-shadow: none;
+}
+
+/* 投票成功：卡面与票数轻微跳动 */
+.vote-card.is-voted .vote-stat b {
+  animation: vote-pop .42s cubic-bezier(.2, .7, .3, 1);
+}
+
+@keyframes vote-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22); color: #fff3d4; }
+  100% { transform: scale(1); }
+}
+
+.vote-card.is-in {
+  animation: vote-rise .38s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+@keyframes vote-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vote-card,
+  .vote-crest svg,
+  .vote-art-img {
+    transition: none;
+  }
+  .vote-card:hover .vote-art-img,
+  .vote-card:focus-within .vote-art-img {
+    transform: none;
+  }
+  .vote-card.is-voted .vote-stat b,
+  .vote-card.is-in {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   4. 弹窗：投票记录 / 获票记录 / 规则说明
+   （基底复用 activity-prediction.css 的 .records-dialog 白底语言，只改列宽）
+   ========================================================================== */
+/* 投票记录：时间 / 投票对象 / 消耗票数 / 状态 */
+#voteRecordsDialog .records-row {
+  grid-template-columns: 200px minmax(0, 1fr) 132px 168px;
+}
+
+/* 获票记录：时间 / 获得途径 / 获得票数 / 状态 */
+#voteGainsDialog .records-row {
+  grid-template-columns: 200px minmax(0, 1fr) 132px 168px;
+}
+
+.vote-rec-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* 选手名前的队标贴片 */
+.vote-rec-team {
+  flex: none;
+  padding: 2px 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #4e5969;
+  background: #f5f6f7;
+  border: 1px solid #e5e6eb;
+}
+
+.vote-rec-name b {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vote-rec-count {
+  color: #1f2329;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 获票记录的「+N」用金色强调，其余保持白底灰字 */
+.vote-rec-count.is-gain {
+  font-weight: 700;
+  color: #c98a1c;
+}
+
+.vote-rec-state {
+  padding: 2px 10px;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  color: #4e5969;
+  background: #f2f3f5;
+  border: 1px solid #e5e6eb;
+}
+
+/* activity-layout.css 里的全局 section{width:1200px;display:flex} 会命中弹窗里的
+   <section class="rule-item">，把正文撑到 1200 并居中；这里在弹窗作用域内收回。
+   赛事竞猜的规则弹窗用的是同一批节点，一并纠正。 */
+.records-dialog .rules-body .rule-item {
+  width: auto;
+  display: block;
+  align-items: normal;
+  flex: none;
+}
+
+.records-dialog .rules-body .rule-item h3 {
+  align-items: center;
+}
+
+/* 获票汇总行 */
+.vote-gain-summary {
+  margin-top: 20px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 24px;
+  color: #4e5969;
+  background: #f7f8fa;
+  border: 1px solid #eceef0;
+}
+
+.vote-gain-summary b {
+  font-weight: 700;
+  color: #c98a1c;
+}
+
+/* ============================================================================
+   5. 轻提示
+   ========================================================================== */
+.vote-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 56px;
+  z-index: 60;
+  transform: translate(-50%, 16px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  font-size: 15px;
+  color: #ffe6c6;
+  background: rgba(38, 23, 13, .96);
+  border: 1px solid rgba(255, 183, 101, .6);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.vote-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.vote-toast::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffb665;
+}
+/* ---------- 积分兑换弹窗：与投票弹窗同一套白底语言 ---------- */
+.exchange-dialog {
+  width: 560px;
+}
+
+/* 「每票消耗」：纯文字行，不加外框 */
+.exchange-figures {
+  display: flex;
+  margin: 20px 0 0;
+}
+
+.exchange-figures div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: none;
+}
+
+.exchange-figures dt {
+  font-size: 13px;
+  color: #86909c;
+}
+
+.exchange-figures dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #1f2329;
+  font-variant-numeric: tabular-nums;
+}
+
+.exchange-figures dd b {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* 可用积分 + 积分商城入口 */
+.exchange-balance {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 20px 0 0;
+  font-size: 13px;
+  line-height: 21px;
+  color: #4e5969;
+}
+
+.exchange-balance b {
+  font-size: 19px;
+  font-weight: 600;
+  color: #1f2329;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 兑换数量行：左侧说明 + 右侧步进器 */
+.exchange-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.exchange-label {
+  font-size: 15px;
+  line-height: 22px;
+  color: #1f2329;
+  white-space: nowrap;
+}
+
+.exchange-label b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.exchange-stepper {
+  flex: none;
+  height: 52px;
+}
+
+.exchange-stepper button {
+  font-size: 22px;
+}
+
+.exchange-stepper .vote-step-input {
+  font-size: 22px;
+}
+
+/* ============================================================================
+   6. 投票弹窗（点击「投票」后确认票数）
+   ----------------------------------------------------------------------------
+   几何按参考截图像素量化；**字号 / 字重 / 颜色一律沿用赛事竞猜支付弹窗
+   （.pay-dialog）的规范**，不另立一套：
+     标题 20px/600 #1F2329 · 关闭 32×32 / 26px #4E5969
+     主体名 15px/600 · 次要说明 13px #86909C · 数字 19px/600
+     按钮 16px/600，高 44，圆角 4；主按钮 #1F2329，次按钮 #F2F3F5
+   ========================================================================== */
+.vote-dialog {
+  width: 520px;
+  max-width: calc(100vw - 32px);
+  padding: 0;
+  text-align: left;
+  color: #1f2329;
+  background: #fff;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .35);
+}
+
+.vote-dialog::backdrop {
+  background: rgba(0, 0, 0, .45);
+}
+
+/* 内边距与竞猜弹窗一致：24 */
+.vote-dialog form {
+  padding: 24px;
+  text-align: left;
+}
+
+/* ---------- 标题行：与 .records-head 同一套（20px/600 + 32×32 ×） ---------- */
+.vote-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+}
+
+.vote-dialog-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #1f2329;
+}
+
+.vote-dialog-close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  color: #4e5969;
+  background: transparent;
+  border: 0;
+}
+
+.vote-dialog-close:hover {
+  color: #1f2329;
+}
+
+/* ---------- 选手行：对齐 .pay-choice（浅灰块 + 15px/600 名称） ---------- */
+.vote-dialog-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #f7f8fa;
+  border: 1px solid #e5e6eb;
+  border-radius: 4px;
+}
+
+.vote-dialog-avatar {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 4px;
+  background-color: #e5e6eb;
+  background-position: center 22%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.vote-dialog-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #1f2329;
+}
+
+.vote-dialog-mine {
+  margin-left: auto;
+  font-size: 13px;
+  color: #86909c;
+  white-space: nowrap;
+}
+
+.vote-dialog-mine b {
+  margin-left: 2px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #1f2329;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 票数行：说明字 13px + 数字 19px/600（同 .pay-figures） ---------- */
+.vote-dialog-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.vote-dialog-left {
+  font-size: 13px;
+  line-height: 21px;
+  color: #4e5969;
+  white-space: nowrap;
+}
+
+.vote-dialog-left b {
+  margin: 0 2px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #1f2329;
+  font-variant-numeric: tabular-nums;
+}
+
+.vote-stepper {
+  margin-left: auto;
+  display: flex;
+  align-items: stretch;
+  width: 186px;
+  height: 44px;
+  border: 1px solid #e5e6eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.vote-stepper button {
+  width: 57px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: #4e5969;
+  background: #fff;
+  border: 0;
+  transition: background .16s ease, color .16s ease;
+}
+
+.vote-stepper button:hover:not(:disabled) {
+  background: #f5f6f7;
+  color: #1f2329;
+}
+
+.vote-stepper button:disabled {
+  color: #c9cdd4;
+  cursor: default;
+  background: #fff;
+}
+
+.vote-step-input {
+  width: 70px;
+  padding: 0;
+  font-family: "MiSans VF", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  text-align: center;
+  color: #1f2329;
+  background: #fff;
+  border: 0;
+  border-left: 1px solid #e5e6eb;
+  border-right: 1px solid #e5e6eb;
+  outline: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 底部按钮：与 .pay-confirm / .pay-cancel 完全同参数 ---------- */
+.vote-dialog-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.vote-dialog-actions button {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  font-family: "MiSans VF", sans-serif;
+  font-size: 16px;
+  /* 与竞猜弹窗一致：文案不加粗 */
+  font-weight: 400;
+  letter-spacing: 0;
+  border: 0;
+  border-radius: 4px;
+  transition: background .18s ease;
+}
+
+.vote-confirm {
+  color: #fff;
+  background: #1f2329;
+}
+
+.vote-confirm:hover:not(:disabled) {
+  background: #000;
+}
+
+.vote-confirm:disabled {
+  color: #fff;
+  background: #c9cdd4;
+  cursor: default;
+}
+
+.vote-cancel {
+  color: #1f2329;
+  background: #f2f3f5;
+}
+
+.vote-cancel:hover {
+  background: #e5e6eb;
+}
+
+.vote-dialog button:focus-visible {
+  outline: 3px solid #ffdc69;
+  outline-offset: 2px;
+}

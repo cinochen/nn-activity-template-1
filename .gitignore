@@ -1,0 +1,53 @@
+# ---------- 临时脚本：页面校准期的一次性分析脚本 ----------
+_*.py
+_*.mjs
+
+# ---------- 浏览器与自动化残留 ----------
+.edgeprof*/
+.edgeud/
+.downloads/
+.playwright-cli/
+*.log
+
+# ---------- 截图与证据：体积大且可重新生成 ----------
+shots/
+evidence/
+slices/
+.audit/
+preview_*.png
+shot_*.png
+.pcsliced.png
+*.webp
+
+# ---------- 设计参考素材：不属于页面运行时 ----------
+切图/
+refs/
+
+# ---------- 一次性状态文件 ----------
+.cap*.json
+.exp*.json
+.final.json
+.multi.json
+.pos.json
+.render.json
+
+# ---------- 工具脚本目录 ----------
+.tools/
+tools/
+
+# ---------- 字体：只保留页面实际引用的子集 ----------
+# 页面仅引用 assets/fonts/MiSansVF.subset.woff2，完整字体源文件不入库
+assets/fonts/MiSansVF.ttf
+assets/fonts/MiSansVF.woff2
+assets/MiSans-Regular.otf
+assets/MiSans-Regular.ttf
+
+# ---------- 系统与编辑器 ----------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# ---------- 备份副本 ----------
+index.previous-build.html

@@ -1,0 +1,52 @@
+/* Original Figma title artwork is permitted as an asset, not a design screenshot.
+   All descriptive copy, reward names, quantities, and operative controls remain DOM text. */
+#rewards .section-heading{--native-title:url("figma-original/072-标题.png")}
+#checkin .section-heading{--native-title:url("figma-original/071-标题.png")}
+#tasks .section-heading{--native-title:url("figma-original/070-标题.png")}
+#lottery .section-heading{--native-title:url("figma-original/069-标题.png")}
+#team .section-heading{--native-title:url("figma-original/068-标题.png")}
+#competition .section-heading{--native-title:url("figma-original/067-标题.png")}
+.section-heading::before{content:"";position:absolute;left:0;top:0;width:1098px;height:147px;background:var(--native-title) center top/1098px 147px no-repeat;pointer-events:none}
+.section-heading::after,.heading-art,.heading-rule{display:none}
+.section-heading h2{color:transparent;background:none;-webkit-text-fill-color:transparent}
+.texture-button{font-weight:500}
+.reward-card.rare>.texture-button{background-image:url("figma-original/057-默认.png")}
+section.team .week-grid .week-card>.texture-button{font-weight:500;letter-spacing:0}
+.task-card h3::before,.task-card h3::after{width:20px;height:2px;margin:0 8px}
+.award>[data-icon="gift"]{background-color:#c6b4ef}
+.supply-grid .award>[data-icon="gift"]{background-color:#c6b4ef}
+.supply-grid .awards{top:108px}
+.supply-grid .texture-button{bottom:24px}
+/* Same original 1x button texture, not its exported label-bearing variant. */
+.checkin-card>.texture-button{background-size:214px 56px}
+.checkin-card::before{border:0;background:url("figma-original/048-签到卡片.png") center top/214px 343px no-repeat}
+.checkin-card.today::before{background:url("figma-original/051-签到卡片.png") center top/214px 343px no-repeat}
+.checkin-arrow.previous{left:-36px}.checkin-arrow.next{right:-36px}
+.competition-reward>span{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:400;color:#e0c7b0}
+.lottery-card h3{font-size:24px;font-weight:500;color:#fbfbfb}
+.lottery-grid .lottery-card:nth-child(2){box-shadow:inset 0 0 0 4px #f5c689}
+.winner-panel{padding-top:32px}
+.winner-panel h3{font-size:28px;font-weight:600;line-height:38px}
+.winner-panel h3::before,.winner-panel h3::after{content:"▷▷▷";font-size:18px;color:#ffffff66;margin:0 8px}
+.winner-panel h3::after{content:"◁◁◁"}
+.winner-panel ol{margin-top:22px}
+.winner-panel li{margin-bottom:28px;line-height:28px}
+.winner-panel li strong{font-weight:400;font-size:20px}
+.lottery-draw span{top:130px;font-size:22px;font-weight:400}
+section.team .team-slots{left:0;}
+section.team .my-team{width:728px;}
+section.team .team-top{justify-content:space-between;gap:0;}
+section.team .my-team>h3{padding-top:8px;}
+section.team .my-team>p{font-size:22px;line-height:29px;}
+section.team .week-grid .week-card{border-radius:0;}
+section.team .week-grid .week-card>header time{font-weight:330;font-size:18px;}
+section.team .week-grid .week-card>.awards{padding-top:0;margin-top:38px;}
+section.team .week-grid .week-card .week-task p{font-size:18px;line-height:26px;}
+.supply-grid>article{background:linear-gradient(0deg,#975e2966,#19110d);}
+.task-card h3{letter-spacing:0;}
+section.team .week-grid .week-card:nth-child(1){--week-number:url("figma-original/016-01.png");}
+section.team .week-grid .week-card:nth-child(2){--week-number:url("figma-original/015-02.png");}
+section.team .week-grid .week-card:nth-child(3){--week-number:url("figma-original/014-03.png");}
+section.team .week-grid .week-card:nth-child(4){--week-number:url("figma-original/013-04.png");}
+section.team .week-grid .week-card::before{content:"";position:absolute;right:0;top:0;width:120px;height:192px;background:var(--week-number) center/120px 192px no-repeat;pointer-events:none;}
+.competition-reward>span::before{content:"";display:inline-block;width:50px;height:50px;border-radius:7px;background:#ffedb8 url("figma-original/sign-icon-0.png") center/50px no-repeat}
