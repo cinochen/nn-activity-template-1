@@ -782,3 +782,97 @@
   .exchange-stepper button { width: 50px; font-size: 18px; }
   .exchange-stepper .vote-step-input { width: 58px; font-size: 19px; }
 }
+
+/* ============================================================================
+   14. 可读性下限
+   ----------------------------------------------------------------------------
+   H5 画布 750 宽、按视口等比缩放，375px 屏幕上 scale=0.5。
+   设计字号 < 24px 时实显不足 12px，小屏会看不清。
+   这里把说明性文字统一抬到可读区间：
+     24px → 实显 12px（正文下限）
+     26px → 实显 13px（次要信息）
+     28px → 实显 14px（标题、表头）
+   ========================================================================== */
+@media (max-width: 768px) {
+
+  /* ---------- 页面级 ---------- */
+  .rules-tab { font-size: 24px; }
+
+  .section-heading p { font-size: 26px; line-height: 36px; }
+
+  .tab strong { font-size: 24px; }
+  .tab small { font-size: 20px; }
+
+  .account-bar { font-size: 24px; }
+
+  .bind-tip { font-size: 24px; line-height: 34px; }
+
+  /* ---------- 奖励 / 任务 / 抽奖 / 小队 ---------- */
+  .supply > p { font-size: 24px; line-height: 34px; }
+
+  .lottery-actions button { font-size: 24px; }
+
+  section.team .my-team > p { font-size: 24px; line-height: 34px; }
+
+  section.team .week-heading p { font-size: 24px; line-height: 32px; }
+
+  .competition-copy > p,
+  .competition-reward { font-size: 24px; line-height: 34px; }
+
+  /* ---------- 赛事竞猜 ---------- */
+  .prediction-actions button { font-size: 24px; }
+
+  .prediction-sub { font-size: 24px; line-height: 32px; }
+
+  .prediction-state { font-size: 24px; }
+
+  .prediction-count { font-size: 24px; }
+
+  .team-full { font-size: 24px; line-height: 30px; }
+
+  /* ---------- 选手评比 ---------- */
+  .vote-actions button { font-size: 24px; }
+
+  .vote-balance,
+  .vote-balance small { font-size: 24px; }
+
+  .vote-exchange { font-size: 24px; }
+
+  .vote-count-hint { font-size: 24px; }
+
+  .vote-sub { font-size: 24px; line-height: 32px; }
+
+  .vote-stat,
+  .vote-stat small { font-size: 24px; }
+
+  .vote-rank { font-size: 24px; }
+
+  .vote-empty { font-size: 24px; line-height: 34px; }
+
+  /* ---------- 弹窗内文字 ---------- */
+  .vote-dialog-head h2 { font-size: 28px; }
+
+  .records-row.is-head,
+  .records-list .records-row { font-size: 24px; }
+
+  .vote-dialog-mine { font-size: 24px; }
+
+  .vote-stepper button { font-size: 24px; }
+  .vote-step-input { font-size: 26px; }
+
+  .vote-dialog-actions button { font-size: 24px; }
+
+  .exchange-label { font-size: 24px; }
+
+  .exchange-stepper button { font-size: 24px; }
+  .exchange-stepper .vote-step-input { font-size: 26px; }
+
+  /* 规则弹窗正文与序号 */
+  .rule-item h3 { font-size: 26px; line-height: 36px; }
+  .rule-item h3 span { width: 30px; height: 30px; font-size: 22px; }
+  .rule-item p { margin-left: 40px; font-size: 24px; line-height: 36px; }
+
+  .records-more { font-size: 24px; }
+
+  .dialog-btn { height: 52px; font-size: 24px; }
+}
