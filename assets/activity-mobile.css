@@ -500,20 +500,17 @@
     margin-top: 16px;
   }
 
-  .prediction-hint {
-    font-size: 20px;
-    line-height: 28px;
-  }
-
-  .prediction-meta {
+  /* 标题下方的时间行：桌面 18px，H5 提到 22px 保证可读 */
+  .prediction-sub {
     flex-wrap: wrap;
-    height: auto;
-    gap: 12px;
+    gap: 10px 16px;
+    margin-top: 14px;
+    font-size: 22px;
+    line-height: 30px;
   }
 
-  .prediction-deadline {
-    margin-left: 0;
-    font-size: 20px;
+  .prediction-sub .prediction-when {
+    white-space: normal;
   }
 
   .prediction-grid {
@@ -528,6 +525,42 @@
 
   .prediction-slide {
     margin-left: 0;
+  }
+
+  /* 状态徽标与页码在 H5 下单行占满，避免与标题挤在一起 */
+  .prediction-state {
+    height: 48px;
+    font-size: 22px;
+    padding: 0 16px;
+  }
+
+  .prediction-count {
+    font-size: 24px;
+  }
+
+  .prediction-count b {
+    font-size: 30px;
+  }
+
+  .slide-arrow {
+    width: 52px;
+    height: 52px;
+    font-size: 26px;
+  }
+
+  /* 战队卡在 2 列布局下加高，保证队徽、队名、占比都清楚 */
+  .team-option {
+    height: 252px;
+    padding: 20px 10px 30px;
+  }
+
+  .team-name {
+    font-size: 24px;
+  }
+
+  .team-full {
+    font-size: 18px;
+    line-height: 24px;
   }
 
   /* ==========================================================================
@@ -647,20 +680,27 @@
    13. 弹窗：弹窗不在缩放画布内，按真实视口适配
    ========================================================================== */
 @media (max-width: 768px) {
-  .prediction-dialog,
   .vote-dialog {
     width: calc(100vw - 40px);
     max-width: 560px;
   }
 
-  .prediction-dialog form,
   .vote-dialog form {
     padding: 22px 20px;
   }
 
   .vote-dialog-head h2 { font-size: 20px; }
 
-  .record-dialog,
+  /* 竞猜支付弹窗：桌面 420，H5 下占满可用宽度 */
+  .pay-dialog {
+    width: calc(100vw - 40px);
+    max-width: 480px;
+  }
+
+  .pay-dialog form {
+    padding: 22px 20px;
+  }
+
   .records-dialog {
     width: calc(100vw - 24px);
   }
