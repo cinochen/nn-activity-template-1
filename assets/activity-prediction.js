@@ -741,8 +741,10 @@
     /* 用 clientWidth 而不是 innerWidth：后者含滚动条宽度，
        桌面/移动上有 15px 左右差异，会让画布被裁切 */
     const viewW = document.documentElement.clientWidth || window.innerWidth;
-    const scale = Math.min(1, viewW / canvasW);
-    main.style.transform = 'scale(' + scale + ')';
+    /* H5：画布 375 原生宽随视口铺满，不做整体缩放 */
+    const isMobile = canvasW <= 768;
+    const scale = isMobile ? 1 : Math.min(1, viewW / canvasW);
+    main.style.transform = isMobile ? 'none' : 'scale(' + scale + ')';
     viewport.style.height = (stageHeight * scale) + 'px';
   }
 
