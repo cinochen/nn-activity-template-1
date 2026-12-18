@@ -1,0 +1,2714 @@
+/* ============================================================================
+   activity-h5.css — 活动模板1 H5（375 原生画布，按 Figma 重建）
+   ----------------------------------------------------------------------------
+   设计源：Figma「H5设计稿」node 4347-15771，frame 375 × 4306，1x 原生尺寸。
+   与桌面（activity-layout.css 等）的关系：
+     桌面 = 2560 画布 + 1200 内容宽 + 73 处绝对定位，按 2560 坐标搭建；
+     H5   = 375 画布，本文件**从零按 375 坐标重写**，不复用桌面的绝对定位。
+   加载顺序：本文件最后加载，在 ≤768 断点内整体接管布局。
+   模块纵坐标（实测自 3x 导出图）：
+     hero+nav 0..430 / reward 430..999 / checkin 999..1326 / task 1326..2620
+     lottery 2620..3175 / team 3175..3487 / week 3487..4003 / competition 4003..4306
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+  /* ==========================================================================
+     1. 画布与舞台
+     ========================================================================== */
+  main#activity {
+    width: 100%;
+    max-width: 768px;
+    height: auto;
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  #viewport {
+    overflow: visible;
+  }
+
+  /* 页面底色：设计稿 #26160E，顶部有一段金色氛围渐变。
+     必须保持 position:absolute，否则这个 26942px 高的层会挤进流布局，
+     把 .content 推到页面底部 */
+  .page-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: #26160e;
+    background-image:
+      radial-gradient(140% 20% at 50% 0%, rgba(196, 122, 46, .48), transparent 70%),
+      linear-gradient(180deg, #33200f 0%, #2a1810 12%, #26160e 32%, #26160e 64%, #1d110a 100%);
+    background-size: auto;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  /* 顶部品牌标：设计稿 x=16 y=16，宽约 108 */
+  .brand {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 108px;
+    height: 20px;
+  }
+
+  /* 右侧「活动说明」竖签 */
+  .rules-tab {
+    position: absolute;
+    top: 76px;
+    right: 0;
+    width: 24px;
+    height: 56px;
+    border-radius: 6px 0 0 6px;
+    gap: 2px;
+    padding: 6px 0;
+    font-size: 11px;
+  }
+
+  /* 内容容器：Figma 实测子模块宽 351（左右边距 12），模块间距 20 */
+  .content {
+    display: block;
+    width: 375px;
+    max-width: 100%;
+    padding: 0 12px;
+    margin: 0 auto;
+    gap: 0;
+    box-sizing: border-box;
+  }
+
+  .content > * {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+
+  /* 模块间距 20（Figma 各模块 frame 的 itemSpacing 均为 20） */
+  .content > * + * {
+    margin-top: 20px;
+  }
+
+  /* 桌面 activity-layout.css 给所有 section 写了
+     display:flex; flex-direction:column; gap:120px，
+     这条规则会让每个模块内部被 120px gap 撑开，必须整体重置 */
+  section,
+  section.reward,
+  section.checkin,
+  section.tasks,
+  section.lottery,
+  section.team,
+  section.competition,
+  section.prediction,
+  section.vote {
+    display: block;
+    gap: 0;
+    height: auto;
+    width: 100%;
+  }
+
+  /* ==========================================================================
+     1.5 宽度重置（关键）
+     activity-team.css 与 activity-vote.css 用 `section.team .xxx` / `#vote .xxx`
+     前缀写死了 1200px 宽，特异性高于单类选择器，会把文档撑到 1210px。
+     这里用同级前缀强制收回到 100%。
+     ========================================================================== */
+  section.team,
+  section.team .team-body,
+  section.team .team-top,
+  section.team .week-heading,
+  section.team .week-grid,
+  section.team .my-team,
+  section.team .team-slots,
+  section.prediction,
+  section.prediction .prediction-body,
+  section.vote,
+  section.vote .vote-body,
+  section.vote .vote-bar,
+  section.vote .vote-search-row,
+  section.vote .vote-list,
+  section.vote .vote-grid,
+  section.vote .vote-grid.is-scrollable {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* 投票网格与周卡必须是横滚/网格容器，不能让内容溢出视口 */
+  section.vote .vote-grid {
+    overflow: visible;
+  }
+
+  section.team .week-grid {
+    overflow-x: auto;
+  }
+
+  /* 这些子块在桌面样式表里同样带 1200px 宽前缀 */
+  section.team .week-grid .week-card,
+  section.team .invite-panel,
+  section.team .team-slot,
+  section.vote .vote-card,
+  section.vote .vote-art,
+  section.vote .vote-search,
+  section.prediction .prediction-card,
+  section.prediction .prediction-tabs {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* 投票卡在 #vote 前缀下写死了 282px，必须同级覆盖为自适应 */
+  #vote .vote-card,
+  #vote .vote-art,
+  #vote .vote-info,
+  #vote .vote-grid,
+  #vote .vote-list,
+  #vote .vote-body {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* 原画区按卡片宽等比，明确给出高度避免 aspect-ratio 参与行计算 */
+  #vote .vote-art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 172 / 113;
+    overflow: hidden;
+  }
+
+  #vote .vote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    gap: 8px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    align-content: start;
+  }
+
+  #vote .vote-btn {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* 周卡横滚时按固定宽，不能压成 100% */
+  section.team .week-grid .week-card {
+    flex: 0 0 160px;
+    width: 160px;
+  }
+
+  section.team .invite-panel,
+  section.team .my-team {
+    width: 100%;
+  }
+
+  /* 桌面给各网格写死了 height（reward 1106 / task 708 / lottery 714），
+     H5 必须全部改为 auto，否则格子会被旧高度撑开 */
+  .reward-grid,
+  .task-grid,
+  .lottery-grid,
+  .checkin-grid {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  /* 桌面用固定高度的容器：H5 全部改为内容自适应。
+     这些值来自 activity-layout/team/prediction/vote 的桌面坐标，
+     在 375 画布下会留下大片空白或撑破布局 */
+  .reward-group,
+  .checkin-wrap,
+  .team-top,
+  .team-body,
+  .week-grid,
+  .supply,
+  .supply-grid > article,
+  .competition-card,
+  .winner-panel,
+  .invite-panel,
+  section.team .my-team,
+  section.team .week-grid,
+  section.team .week-grid .week-card,
+  section.team .team-top {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  main#activity {
+    height: auto;
+  }
+
+  /* 首屏：Figma banner 高 240，内容区从 y=259 开始（banner 240 + 19 间隙）。
+     .reward-group 承载 banner 占位 + 导航条 */
+  .reward-group {
+    display: block;
+    gap: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding-top: 259px;
+    padding-bottom: 0;
+    background: transparent;
+  }
+
+  /* 导航条：Figma 中位于 y=0..19.8（内容区顶部），tab 高 19.8、宽 360 */
+  .tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    width: 100%;
+    height: 20px;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 20px;
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex: 1 0 0;
+    min-width: 64px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2px;
+    transform: none;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, .06);
+    box-sizing: border-box;
+  }
+
+  .tab strong {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
+    white-space: nowrap;
+    color: #fff;
+  }
+
+  /* 设计稿只保留中文，英文副标题隐藏 */
+  .tab small {
+    display: none;
+  }
+
+  .tab.active {
+    border-color: rgba(255, 200, 120, .75);
+    background: rgba(255, 200, 120, .16);
+  }
+
+  /* ==========================================================================
+     3. 模块标题区（所有模块共用）
+     Figma 实测：标题实例 77 高（主标题条 58 + 副标题 15）
+     主标题 20px/700，装饰大字 24px/400，分隔线 19 高
+     ========================================================================== */
+  .section-heading {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    margin: 0 0 14px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    flex: none;
+    overflow: hidden;
+  }
+
+  /* 桌面用 ::before 画 1098px 宽的分隔装饰，H5 下会撑破视口，禁用 */
+  .section-heading::before,
+  .section-heading::after {
+    content: none;
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* 装饰大字：设计稿是标题背后的暗纹，桌面 96px/105 会横穿整页把容器撑高，
+     H5 必须压到标题同级并绝对定位，不参与流布局 */
+  .heading-art {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 0;
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    opacity: .07;
+    pointer-events: none;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 主标题：渐变字 */
+  .section-heading h2 {
+    position: static;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 26px;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
+    color: transparent;
+    background: linear-gradient(#ffca8e 20%, #fff 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* 标题下方的装饰分隔线 */
+  .heading-rule {
+    position: relative;
+    z-index: 1;
+    top: 0;
+    left: auto;
+    width: 78%;
+    max-width: 78%;
+    height: 14px;
+    margin: 5px auto 0;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .heading-rule::before,
+  .heading-rule::after {
+    position: absolute;
+    top: -13px;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: rgba(255, 236, 214, .34);
+  }
+
+  .heading-rule::before { content: "▷▷▷"; left: 0; }
+  .heading-rule::after { content: "◁◁◁"; right: 0; }
+
+  /* 副标题 */
+  .section-heading p {
+    position: static;
+    z-index: 1;
+    width: 100%;
+    margin: 5px 0 0;
+    transform: none;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 16px;
+    text-align: center;
+    color: #fbfbfb;
+  }
+
+  /* 窄版标题（PNCL 赛事）：设计稿更紧凑 */
+  .section-heading.compact {
+    margin-bottom: 10px;
+    padding-top: 0;
+  }
+
+  .section-heading.compact .heading-rule {
+    display: none;
+  }
+
+  /* ==========================================================================
+     4. 奖励兑换（设计稿 430..999，高 569）
+     ========================================================================== */
+  section.reward {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .reward-body {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* 账号条：我的积分 / 我的奖品 / 积分记录 / 赚积分，单行居中 */
+  .account-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    height: 20px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #fbfbfb;
+    flex-wrap: nowrap;
+  }
+
+  .account-bar > * {
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  .account-bar > * + * {
+    border-left: 1px solid rgba(255, 255, 255, .22);
+  }
+
+  .account-bar b,
+  .account-bar a {
+    color: #ffd98a;
+  }
+
+  .reward-list {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 0;
+  }
+
+  /* 设计稿实测：卡片 111×144，列距 8，行距 12，3 列，容器宽 351 */
+  .reward-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: 144px;
+    gap: 12px 8px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 0;
+    box-sizing: border-box;
+    justify-content: stretch;
+    align-content: start;
+  }
+
+  /* 奖励卡：Figma 实测 111×144，内部 图 71.8 + 标题 12px + 说明 8px + 按钮 23.9 */
+  .reward-card {
+    position: relative;
+    width: 100%;
+    height: 144px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 3px 0;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #3a2719, #241609);
+    border: 1px solid rgba(200, 160, 90, .55);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  /* 桌面用 269×345 的金框贴图，H5 尺寸下会糊，改用 CSS 边框 */
+  .reward-card::before,
+  .reward-card.rare::before {
+    content: none;
+    display: none;
+  }
+
+  /* 「稀有」角标原本画在金框贴图里，改用 CSS 伪元素还原 */
+  .reward-card.rare::after {
+    content: "稀有";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    z-index: 2;
+    padding: 0 4px;
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 12px;
+    color: #fff;
+    background: linear-gradient(180deg, #e8433a, #b81f18);
+    border-radius: 2px;
+  }
+
+  .reward-item {
+    position: static;
+    width: 72px;
+    height: 72px;
+    margin-top: 2px;
+    object-fit: contain;
+  }
+
+  /* 商品名：Figma 12px/500，行高 15.9 */
+  .reward-card h3 {
+    position: static;
+    width: 100%;
+    margin: 3px 0 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #fbfbfb;
+  }
+
+  /* 库存说明：Figma 8px/330，行高 10.6 */
+  .reward-card p {
+    position: static;
+    width: 100%;
+    margin: 2px 0 0;
+    font-size: 8px;
+    font-weight: 330;
+    line-height: 11px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    color: #d1c8c2;
+  }
+
+  .reward-card mark {
+    background: none;
+    color: #ffdf20;
+  }
+
+  /* 兑换按钮：Figma 114.6×23.9，文字 11px/500 */
+  .reward-card > .texture-button,
+  .reward-card .texture-button {
+    position: static;
+    width: 100%;
+    height: 24px;
+    margin: auto 0 0;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0;
+    box-sizing: border-box;
+  }
+
+  /* 更多兑换按钮 */
+  .more-button {
+    display: block;
+    width: calc(100% - 20px);
+    height: 34px;
+    margin: 16px 10px 0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 34px;
+    color: #fff;
+    background: #5d3817;
+    border: 0;
+    border-radius: 2px;
+  }
+
+  /* ==========================================================================
+     5. 签到（设计稿 999..1326，高 327）
+     ========================================================================== */
+  section.checkin {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    margin-top: 49px;
+  }
+
+  .checkin-wrap {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .checkin-wrap::-webkit-scrollbar { display: none; }
+
+  .checkin-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: max-content;
+    padding: 0 10px;
+    box-sizing: border-box;
+    justify-content: flex-start;
+  }
+
+  .checkin-arrow {
+    display: none;
+  }
+
+  /* 签到卡：100×150，纵向 flex 四段 */
+  .checkin-card {
+    position: relative;
+    flex: 0 0 100px;
+    width: 100px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 6px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: linear-gradient(180deg, #3a2719, #241609);
+    border: 1px solid rgba(200, 160, 90, .5);
+    border-radius: 3px;
+  }
+
+  /* 桌面卡面用 214×343 的贴图 + clip-path，H5 去掉改用纯色 */
+  .checkin-card::before,
+  .checkin-card.today::before {
+    content: none;
+    display: none;
+  }
+
+  .checkin-card.today {
+    border-color: #ffcf8a;
+    background: linear-gradient(180deg, #57391b, #3a2412);
+  }
+
+  .checkin-card h3 {
+    position: static;
+    width: 100%;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    text-align: center;
+    color: #fbfbfb;
+  }
+
+  /* 礼物是背景图 .checkin-icon */
+  .checkin-icon {
+    position: static;
+    width: 46px;
+    height: 46px;
+    margin-top: 8px;
+    transform: none;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .checkin-card p {
+    position: static;
+    width: 100%;
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 14px;
+    text-align: center;
+    color: #fbfbfb;
+  }
+
+  .checkin-card > .texture-button,
+  .checkin-card button {
+    position: static;
+    width: 100%;
+    height: 24px;
+    margin: auto 0 0;
+    padding: 0;
+    font-size: 11px;
+    line-height: 24px;
+    box-sizing: border-box;
+  }
+
+  .checkin-card.claimed > .texture-button,
+  .checkin-card.claimed button {
+    filter: grayscale(1) brightness(.7);
+  }
+
+  /* ==========================================================================
+     6. 任务中心（设计稿 1326..2620，高 1294）
+     结构：标题 70 + 绑定提示 40 + 单列任务卡 × 8 + 金秋补给双列
+     ========================================================================== */
+  section.tasks {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    margin-top: 49px;
+  }
+
+  .tasks-body {
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* 绑定提示：两行居中文字 */
+  .bind-tip {
+    width: 100%;
+    height: auto;
+    margin: 0 0 12px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 17px;
+    text-align: center;
+    white-space: normal;
+    color: #fbfbfb;
+  }
+
+  .bind-tip button {
+    font-size: 11px;
+    color: #ffd98a;
+  }
+
+  /* 任务列表：单列，卡间 8 */
+  .task-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+    justify-content: stretch;
+  }
+
+  /* 任务卡：Figma 实测 351×95（内容高自适应），由三段构成：
+       顶部标签条 15（#613E2D）+ 中间内容 65 + 底部条 15（#432F26）
+     桌面用 037/036/038 的任务卡贴图（256×338 绝对定位坐标），
+     在 351 宽下会被拉伸成橙色斜块，H5 改为纯色 + 上下边条 */
+  .task-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 95px;
+    padding: 15px 0 15px 0;
+    box-sizing: border-box;
+    /* 桌面用 037/036/038 任务卡贴图（256×338 绝对定位），
+       在 351 宽下会被拉伸成橙色斜块，H5 改纯色渐变 */
+    background: linear-gradient(180deg, #4a3323, #3a2719 40%, #2a1a10);
+    background-image: linear-gradient(180deg, #4a3323, #3a2719 40%, #2a1a10);
+    border: 1px solid rgba(200, 160, 90, .38);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* 顶部标签条：Figma 是一整条 #613E2D 横贯卡片顶部。
+     用渐变与卡片底色融合，避免出现硬边的橙色斜纹 */
+  .task-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 15px;
+    background: linear-gradient(180deg, #613e2d, #55372a);
+    border-bottom: 1px solid rgba(200, 160, 90, .18);
+    z-index: 0;
+    display: block;
+  }
+
+  /* 底部条：Figma 是 #432F26 的一整条 */
+  .task-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 15px;
+    background: #432f26;
+    border-top: 1px solid rgba(200, 160, 90, .22);
+    z-index: 0;
+    display: block;
+  }
+
+  /* 标签：Figma 9px/400，行高 11.9，文字 #1F1901 */
+  .task-tag {
+    position: absolute;
+    left: 8px;
+    top: 0;
+    right: auto;
+    z-index: 2;
+    height: 15px;
+    margin: 0;
+    padding: 0 8px;
+    font-size: 9px;
+    font-weight: 400;
+    line-height: 15px;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: nowrap;
+    color: #1f1901;
+    background: #f3d9a4;
+    border-radius: 2px;
+  }
+
+  /* 任务名：Figma 14px/500，行高 18.6，文字 #FFFFFF */
+  .task-card h3 {
+    position: absolute;
+    left: 12px;
+    top: 25px;
+    right: auto;
+    z-index: 2;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 19px;
+    letter-spacing: 0;
+    text-align: left;
+    white-space: nowrap;
+    color: #ffffff;
+  }
+
+  /* 去掉桌面给标题加的左右装饰线 */
+  .task-card h3::before,
+  .task-card h3::after {
+    content: none;
+    display: none;
+  }
+
+  /* 奖励胶囊：紧跟标题右侧，禁止超出按钮左边界。
+     设计稿里标题较短（4 字），胶囊从 79 起；为容纳两枚胶囊，
+     容器右边界收到 100（按钮左侧留 4px 间隙） */
+  .task-card > .awards {
+    position: absolute;
+    left: 76px;
+    right: 100px;
+    top: 24px;
+    bottom: auto;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
+    transform: none;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow: visible;
+    box-sizing: border-box;
+  }
+
+  /* 单枚奖励：图标 + 文字横排胶囊。桌面 .award > [data-icon] 是 46×46 圆角 7 + 黄底，
+     H5 必须压成 10×10 小图标，且用 object-fit 语义避免贴图被拉伸 */
+  .task-card > .awards .award {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    flex: 0 0 auto;
+    padding: 1px 4px;
+    font-size: 8px;
+    font-weight: 400;
+    line-height: 11px;
+    letter-spacing: 0;
+    border-radius: 2px;
+    color: #5f4c33;
+    background: #e8dcc0;
+    white-space: nowrap;
+  }
+
+  .task-card > .awards .award > [data-icon],
+  .task-card > .awards .award [data-icon] {
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    flex: none;
+    border-radius: 1px;
+    background-size: 9px 9px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+  }
+
+  /* 单枚奖励：图标 + 文字横排胶囊。桌面 .award > [data-icon] 是 46×46 圆角 7 + 黄底，
+     H5 必须压成 10×10 小图标，且用 object-fit 语义避免贴图被拉伸 */
+  .task-card > .awards .award {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    flex: 0 0 auto;
+    padding: 1px 4px;
+    font-size: 8px;
+    font-weight: 400;
+    line-height: 11px;
+    letter-spacing: 0;
+    border-radius: 2px;
+    color: #5f4c33;
+    background: #e8dcc0;
+    white-space: nowrap;
+  }
+
+  .task-card > .awards .award > [data-icon],
+  .task-card > .awards .award [data-icon] {
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    flex: none;
+    border-radius: 1px;
+    background-size: 9px 9px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    object-fit: contain;
+  }
+
+  /* 第二枚（抽奖）淡紫底 + 深蓝字，与设计稿一致 */
+  .task-card > .awards .award:nth-child(2) {
+    color: #2f3041;
+    background: #d9d2ec;
+  }
+
+  /* 奖励文字标签：设计稿是透明底，只继承胶囊底色 */
+  .task-card > .awards .award .award-label,
+  .task-card > .awards .award .coin-label,
+  .task-card > .awards .award .gift-label {
+    background: transparent;
+    background-image: none;
+    font-size: 8px;
+    font-weight: 400;
+    line-height: 11px;
+    letter-spacing: 0;
+  }
+
+  .task-card > .awards .award .coin-label { color: #5f4c33; }
+  .task-card > .awards .award .gift-label { color: #2f3041; }
+
+  /* 说明：第 3 行横跨整宽 */
+  /* 说明：Figma 11px/400，行高 15，文字 #FFFFFF */
+  .task-description {
+    position: absolute;
+    left: 12px;
+    right: 100px;
+    top: 50px;
+    z-index: 2;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 15px;
+    letter-spacing: 0;
+    text-align: left;
+    overflow: visible;
+    color: #ffffff;
+    box-sizing: border-box;
+  }
+
+  /* 状态（今日已领取）：Figma 11px/400，行高 22，色 #FFFFFF，在按钮下方居中 */
+  .task-status {
+    position: absolute;
+    left: auto;
+    right: 9px;
+    bottom: 20px;
+    z-index: 1;
+    width: 84px;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: 0;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  /* 右侧按钮：Figma 84×30，文字 12px/500 色 #1D1F2C。
+     桌面用 007-默认.png 纹理贴图，在 84×30 下会被拉伸成橙色斜块，H5 改纯色 */
+  .task-card > .texture-button,
+  .task-card > button {
+    position: absolute;
+    left: auto;
+    right: 9px;
+    top: 50%;
+    bottom: auto;
+    width: 84px;
+    max-width: 84px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    transform: translateY(-50%);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 30px;
+    letter-spacing: 0;
+    color: #1d1f2c;
+    background-image: none;
+    background-color: #f0c98a;
+    border: 1px solid rgba(255, 220, 170, .85);
+    border-radius: 2px;
+    box-sizing: border-box;
+    z-index: 2;
+  }
+
+  /* ---------- 金秋补给：双列小卡 ---------- */
+  .supply {
+    position: relative;
+    width: calc(100% - 20px);
+    height: auto;
+    margin: 16px 10px 0;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .supply > h3 {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+    text-align: center;
+    color: #ffd9a8;
+  }
+
+  .supply > p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    color: #d6bea3;
+  }
+
+  .supply-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  /* 补给卡：桌面用绝对定位把说明塞到 left:110 窄条，H5 改回流式 */
+  .supply-grid > article {
+    position: relative;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    display: block;
+    padding: 10px 10px 44px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #3a2719, #241609);
+    border: 1px solid rgba(200, 160, 90, .5);
+    border-radius: 3px;
+  }
+
+  .supply-grid h4 {
+    position: static;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 17px;
+    color: #e8c390;
+  }
+
+  .supply-grid p {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 100%;
+    margin: 4px 0 0;
+    font-size: 10px;
+    line-height: 15px;
+    color: #ddc6af;
+  }
+
+  .supply-grid .awards {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    display: flex;
+    justify-content: flex-start;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .supply-grid .award {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 5px;
+    font-size: 9px;
+    line-height: 14px;
+    border-radius: 2px;
+    color: #29170c;
+    background: #e8dcc0;
+    white-space: nowrap;
+  }
+
+  .supply-grid .award [data-icon] {
+    width: 10px;
+    height: 10px;
+    background-size: contain;
+  }
+
+  .supply-grid .texture-button {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    font-size: 11px;
+    line-height: 26px;
+    box-sizing: border-box;
+  }
+
+  /* ==========================================================================
+     7. 抽奖（设计稿 2620..3175，高 555）
+     结构：标题 + 3 个操作按钮 + 2 个奖池 Tab + 3 列奖品（中间嵌「立即领取」）
+     ========================================================================== */
+  section.lottery {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    margin-top: 49px;
+  }
+
+  .lottery-body {
+    width: 100%;
+    display: block;
+    margin-top: 12px;
+    padding: 0;
+  }
+
+  /* 三个操作按钮：单行等分 */
+  .lottery-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    height: auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .lottery-actions button {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: 30px;
+    padding: 0 4px;
+    font-size: 11px;
+    line-height: 30px;
+    box-sizing: border-box;
+  }
+
+  /* 两个奖池 Tab：左右并列胶囊 */
+  .pool-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    margin-top: 12px;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .pool-tabs button {
+    flex: 1;
+    width: auto;
+    height: 38px;
+    padding: 0 8px;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+  }
+
+  .pool-tabs button strong,
+  .pool-tabs button {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .pool-tabs button small {
+    font-size: 9px;
+    line-height: 12px;
+  }
+
+  /* 奖品格：3 列，中间一格放「立即领取」按钮（桌面结构即如此） */
+  .lottery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    gap: 6px;
+    width: 100%;
+    height: auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+    justify-content: stretch;
+  }
+
+  /* 奖池卡：正方形，图片居中 + 底部文字 */
+  .lottery-card {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+  }
+
+  .lottery-card img {
+    position: absolute;
+    left: 13%;
+    top: 4%;
+    width: 74%;
+    height: 74%;
+    object-fit: contain;
+  }
+
+  .lottery-card h3 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 5%;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    text-align: center;
+    color: #fbfbfb;
+  }
+
+  /* 中央抽奖按钮：视觉上占一格 */
+  .lottery-draw {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    padding: 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: #080808;
+    background: url("figma-original/007-默认.png") center / 100% 100% no-repeat;
+    border: 0;
+    box-sizing: border-box;
+  }
+
+  .lottery-draw strong {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .lottery-draw span {
+    font-size: 9px;
+    line-height: 12px;
+  }
+
+  /* 中奖名单：设计稿 H5 版未包含该面板，隐藏 */
+  .winner-panel {
+    display: none;
+  }
+
+  /* ==========================================================================
+     8. 小队（设计稿 3175..3487 高 312 + 3487..4003 高 516）
+     ========================================================================== */
+  section.team {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    margin-top: 49px;
+  }
+
+  .team-body {
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .team-top {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    height: auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .my-team {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .my-team > h3 {
+    position: static;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+    text-align: center;
+    color: #ffd9a8;
+  }
+
+  .my-team > p {
+    position: static;
+    margin: 5px 0 0;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    color: #fbfbfb;
+  }
+
+  /* 4 个空位：Figma 实测每个 82×120，容器总宽 340，间距 4。
+     activity-team.css 用 section.team .team-slot 写死了 250 高，须同级覆盖 */
+  section.team .team-slots {
+    position: static;
+    left: auto;
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-top: 8px;
+    justify-content: center;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  section.team .team-slot,
+  .team-slot {
+    flex: 0 0 82px;
+    width: 82px;
+    min-width: 0;
+    max-width: 82px;
+    height: 120px;
+    min-height: 0;
+    max-height: 120px;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+    position: relative;
+    top: auto;
+    left: auto;
+  }
+
+  /* 邀请有礼面板：Figma 实测 351×105，桌面 420×402 必须压回 */
+  section.team .invite-panel,
+  .invite-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    height: 105px;
+    min-height: 0;
+    max-height: 105px;
+    padding: 10px 116px 10px 12px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #3a2719, #241609);
+    border: 1px solid rgba(200, 160, 90, .5);
+    border-radius: 3px;
+    color: #E8D9C5;
+  }
+
+  /* 桌面把 h3 视觉隐藏（原生图已有标题），H5 去掉底图后须显示 */
+  section.team .invite-panel > h3,
+  .invite-panel > h3 {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 3px;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    color: #ffd9a8;
+  }
+
+  section.team .invite-panel > p,
+  .invite-panel > p {
+    margin: 0;
+    font-size: 9px;
+    line-height: 13px;
+    text-align: left;
+  }
+
+  section.team .invite-panel > span,
+  .invite-panel > span {
+    margin-top: 2px;
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 500;
+    color: #FFD98A;
+  }
+
+  section.team .invite-panel .texture-button,
+  .invite-panel .texture-button {
+    position: absolute;
+    left: auto;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 96px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    font-size: 11px;
+    line-height: 28px;
+    box-sizing: border-box;
+  }
+
+  /* ---------- 小队任务：横向滚动的周卡 ---------- */
+  .week-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    height: auto;
+    margin: 18px 0 10px;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .week-heading h3 {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+    text-align: center;
+    color: #ffd9a8;
+  }
+
+  .week-heading p {
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    color: #fbfbfb;
+  }
+
+  .week-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 10px;
+    box-sizing: border-box;
+    justify-content: flex-start;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .week-grid::-webkit-scrollbar { display: none; }
+
+  /* 周卡区：Figma 内为 351×295 的横向滚动容器，桌面 640 高须压回 */
+  section.team .week-grid,
+  .week-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0;
+    box-sizing: border-box;
+    justify-content: flex-start;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    grid-template-columns: none;
+    grid-template-rows: none;
+  }
+
+  section.team .week-grid::-webkit-scrollbar,
+  .week-grid::-webkit-scrollbar { display: none; }
+
+  /* 周卡：Figma 实测约 160×295，纵向 flex */
+  section.team .week-grid .week-card,
+  .week-card {
+    position: relative;
+    flex: 0 0 160px;
+    width: 160px;
+    min-width: 160px;
+    max-width: 160px;
+    height: 295px;
+    min-height: 0;
+    max-height: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #3a2719, #241609);
+    border: 1px solid rgba(200, 160, 90, .5);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  /* 周卡顶部条：第N周 + 日期区间 */
+  .week-grid .week-card > header {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    width: 100%;
+    height: 24px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    background: rgba(200, 160, 90, .16);
+  }
+
+  .week-grid .week-card > header h4 {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 15px;
+    white-space: nowrap;
+    color: #FFF2DC;
+  }
+
+  .week-grid .week-card > header time {
+    font-size: 9px;
+    font-weight: 400;
+    line-height: 13px;
+    white-space: nowrap;
+    color: #E4D2BC;
+  }
+
+  /* 两条任务 */
+  .week-grid .week-card .week-task {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    padding: 7px 8px;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(200, 160, 90, .18);
+  }
+
+  .week-grid .week-card .week-task h5 {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 15px;
+    color: #fbfbfb;
+  }
+
+  /* 未完成 / 已完成 标签 */
+  .week-grid .week-card .week-task .incomplete,
+  .week-grid .week-card .week-task .complete {
+    padding: 0 4px;
+    font-size: 8px;
+    font-weight: 500;
+    line-height: 13px;
+    border-radius: 2px;
+  }
+
+  .week-grid .week-card .week-task .incomplete {
+    color: #fff;
+    background: #c0392b;
+  }
+
+  .week-grid .week-card .week-task .complete {
+    color: #fff;
+    background: #2e9e5b;
+  }
+
+  .week-grid .week-card .week-task p {
+    margin: 3px 0 0;
+    font-size: 9px;
+    line-height: 13px;
+    color: #d8c3b0;
+  }
+
+  /* 奖励图标行 */
+  .week-grid .week-card .awards {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 6px 0;
+  }
+
+  .week-grid .week-card .award {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .week-grid .week-card .award [data-icon] {
+    width: 22px;
+    height: 22px;
+    background-size: contain;
+    background-position: center;
+  }
+
+  .week-grid .week-card .award-label {
+    font-size: 8px;
+    line-height: 11px;
+    color: #d8c3b0;
+    white-space: nowrap;
+  }
+
+  /* 领取按钮贴卡底 */
+  .week-grid .week-card > .texture-button {
+    position: static;
+    left: auto;
+    bottom: auto;
+    width: calc(100% - 16px);
+    height: 26px;
+    margin: auto 8px 8px;
+    padding: 0;
+    font-size: 11px;
+    line-height: 26px;
+    box-sizing: border-box;
+  }
+
+  /* ==========================================================================
+     9. PNCL 赛事卡（设计稿 4003..4306，高 303）
+     结构：左图右文，单列
+     ========================================================================== */
+  section.competition {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    margin-top: 49px;
+    margin-bottom: 32px;
+  }
+
+  .competition-card {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    width: calc(100% - 20px);
+    height: auto;
+    margin: 0 10px;
+    padding: 10px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #3a2719, #241609);
+    border: 1px solid rgba(200, 160, 90, .5);
+    border-radius: 3px;
+  }
+
+  .competition-card > img {
+    flex: 0 0 130px;
+    width: 130px;
+    height: auto;
+    aspect-ratio: 130 / 74;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .competition-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .competition-copy h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    color: #ffd9a8;
+  }
+
+  .competition-copy > p {
+    margin: 5px 0 0;
+    font-size: 10px;
+    line-height: 15px;
+    color: #d8c3b0;
+  }
+
+  .competition-reward {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 10px;
+    line-height: 15px;
+    color: #ffd98a;
+  }
+
+  .competition-reward .texture-button {
+    position: static;
+    width: 74px;
+    height: 26px;
+    padding: 0;
+    font-size: 11px;
+    line-height: 26px;
+    box-sizing: border-box;
+  }
+
+  /* 页脚：设计稿底部深色条 */
+  .page-footer {
+    position: static;
+    width: 100%;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2a160c;
+  }
+
+  .page-footer img {
+    width: 112px;
+    height: 20px;
+  }
+
+  /* ==========================================================================
+     10. 赛事竞猜（Figma H5 稿无此模块，按 web 版内容 + 模板 H5 语言适配）
+     结构：标题 + 两个操作按钮 + 4 个分类 Tab + 竞猜卡
+     ========================================================================== */
+  section.prediction {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    margin-top: 49px;
+  }
+
+  /* 竞猜/投票标题在各自样式表里用 #id 前缀写死桌面尺寸，须同级覆盖 */
+  #prediction .section-heading,
+  #vote .section-heading {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    margin: 0 0 14px;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  #prediction .section-heading h2,
+  #vote .section-heading h2 {
+    position: static;
+    width: 100%;
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 26px;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
+    color: transparent;
+    background: linear-gradient(#ffca8e 20%, #fff 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  #prediction .section-heading p,
+  #vote .section-heading p {
+    position: static;
+    width: 100%;
+    margin: 5px 0 0;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 400;
+    text-align: center;
+    color: #fbfbfb;
+  }
+
+  /* 分隔线：桌面 top:104，H5 改流式 */
+  #prediction .heading-rule,
+  #vote .heading-rule {
+    position: relative;
+    top: 0;
+    width: 78%;
+    max-width: 78%;
+    height: 14px;
+    margin: 5px auto 0;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  #prediction .heading-rule::before,
+  #prediction .heading-rule::after,
+  #vote .heading-rule::before,
+  #vote .heading-rule::after {
+    top: -13px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  #prediction .heading-rule::before,
+  #vote .heading-rule::before { left: 0; }
+
+  #prediction .heading-rule::after,
+  #vote .heading-rule::after { right: 0; }
+
+  #prediction .heading-art,
+  #vote .heading-art {
+    font-size: 34px;
+    line-height: 40px;
+    letter-spacing: 2px;
+    opacity: .07;
+  }
+
+  /* 两个操作按钮：竞猜记录 / 竞猜规则 */
+  .prediction-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    height: auto;
+    margin: 0 0 10px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+
+  .prediction-actions button {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: 30px;
+    padding: 0;
+    font-size: 11px;
+    line-height: 30px;
+    box-sizing: border-box;
+  }
+
+  /* 4 个分类 Tab：入围赛 / 瑞士轮 / 四强 / 决赛 */
+  .prediction-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 3px;
+    width: 100%;
+    height: 34px;
+    margin: 0 0 10px;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .prediction-tabs button {
+    flex: 1;
+    height: 34px;
+    padding: 0 2px;
+    font-size: 12px;
+    line-height: 34px;
+    box-sizing: border-box;
+  }
+
+  .prediction-body {
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* 竞猜卡：卡头（问题 + 状态 + 翻页）+ 时间行 + 战队网格 */
+  .prediction-card {
+    position: relative;
+    width: calc(100% - 20px);
+    height: auto;
+    max-height: none;
+    margin: 0 10px;
+    padding: 12px;
+    box-sizing: border-box;
+    overflow: visible;
+    background: linear-gradient(180deg, #3a2719, #241609);
+    border: 1px solid rgba(200, 160, 90, .5);
+    border-radius: 3px;
+  }
+
+  .prediction-card-head {
+    position: relative;
+    padding: 0;
+  }
+
+  /* 问题行：问题 + 状态徽标 + 翻页控件，允许换行 */
+  .prediction-question {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .prediction-card h3 {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 21px;
+    text-align: left;
+    white-space: normal;
+    color: #fbfbfb;
+  }
+
+  /* 状态徽标 */
+  .prediction-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    flex: none;
+    padding: 0 8px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 22px;
+    white-space: nowrap;
+    border-radius: 2px;
+  }
+
+  .prediction-state::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* 翻页：1/2 + 左右箭头 */
+  .prediction-slide {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    margin-left: auto;
+  }
+
+  .prediction-count {
+    font-size: 12px;
+    line-height: 16px;
+    color: #fff;
+  }
+
+  .prediction-count b {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .slide-arrow {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1;
+    border-radius: 2px;
+  }
+
+  /* 时间行：标题下方 */
+  .prediction-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 16px;
+    color: #fff;
+  }
+
+  .prediction-sub .prediction-when {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: normal;
+  }
+
+  /* 战队网格：2 列 */
+  .prediction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 10px 0 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  /* 锦旗卡：设计语言沿用 web 的 V 形旗，宽高比按 2 列收敛 */
+  .team-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 165 / 150;
+    padding: 14px 6px 20px;
+    gap: 4px;
+    box-sizing: border-box;
+    background: none;
+    border: 0;
+  }
+
+  .team-flag {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, #3b2617, #221509);
+    clip-path: polygon(0 0, 100% 0, 100% 91%, 50% 100%, 0 91%);
+    pointer-events: none;
+  }
+
+  .team-flag-edge {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .team-flag-edge path {
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .team-flag-edge .flag-line {
+    stroke: rgba(151, 94, 41, .62);
+    stroke-width: 1.5;
+  }
+
+  .team-crest {
+    position: relative;
+    z-index: 1;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    margin-top: 6px;
+  }
+
+  .team-crest svg {
+    width: 52px;
+    height: 52px;
+    display: block;
+  }
+
+  .team-name {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #fbfbfb;
+  }
+
+  .team-full {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 14px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 「正确答案」角标 */
+  .team-answer {
+    position: absolute;
+    left: 50%;
+    top: -1px;
+    z-index: 3;
+    transform: translateX(-50%);
+    padding: 2px 8px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 12px;
+    white-space: nowrap;
+    border-radius: 2px;
+  }
+
+  /* ==========================================================================
+     11. 选手评比（Figma H5 稿无此模块，按 web 版内容 + 模板 H5 语言适配）
+     结构：标题 + 3 个操作按钮 + 搜索行 + 2 列选手卡
+     ========================================================================== */
+  section.vote {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    margin-top: 49px;
+    margin-bottom: 49px;
+  }
+
+  .vote-body {
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .vote-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  /* 三个操作按钮：投票记录 / 获票记录 / 规则说明 */
+  .vote-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    height: auto;
+  }
+
+  .vote-actions button {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: 30px;
+    padding: 0 2px;
+    font-size: 11px;
+    line-height: 30px;
+    box-sizing: border-box;
+  }
+
+  /* 搜索行：票数 + 兑换 + 搜索框 + 候选数 */
+  .vote-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .vote-balance {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+    height: 30px;
+    padding: 0 8px;
+    font-size: 11px;
+    line-height: 30px;
+    white-space: nowrap;
+    border-radius: 2px;
+    box-sizing: border-box;
+  }
+
+  .vote-balance b { font-size: 15px; font-weight: 700; }
+  .vote-balance small { font-size: 11px; }
+  .vote-ticket { width: 13px; height: 13px; flex: none; }
+
+  .vote-exchange {
+    flex: none;
+    height: 30px;
+    padding: 0 10px;
+    font-size: 11px;
+    line-height: 30px;
+    box-sizing: border-box;
+  }
+
+  .vote-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 100%;
+    width: 100%;
+    height: 32px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border-radius: 2px;
+  }
+
+  .vote-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    font-size: 12px;
+    border: 0;
+    background: none;
+    outline: 0;
+  }
+
+  .vote-search-icon {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    background-size: 13px 13px;
+  }
+
+  .vote-search-clear {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .vote-count-hint {
+    margin-left: auto;
+    font-size: 11px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+
+  .vote-count-hint b {
+    font-weight: 700;
+  }
+
+  .vote-list {
+    width: 100%;
+    margin-top: 10px;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  /* 选手卡：2 列 */
+  .vote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  .vote-grid.is-scrollable {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .vote-scrollbar { display: none; }
+
+  .vote-card {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    border-radius: 3px;
+  }
+
+  /* 选手原画：按卡片宽等比 */
+  .vote-art {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 172 / 113;
+    overflow: hidden;
+  }
+
+  /* 卡身：名字 + 称号 + 票数 + 投票按钮 */
+  .vote-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px 10px;
+    box-sizing: border-box;
+  }
+
+  .vote-name {
+    width: 100%;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vote-sub {
+    width: 100%;
+    margin-top: 3px;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 14px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vote-stat {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 3px;
+    margin-top: 5px;
+    font-size: 10px;
+  }
+
+  .vote-stat b {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  .vote-stat small { font-size: 10px; }
+
+  /* 投票按钮：卡内满宽 */
+  .vote-btn {
+    width: 100%;
+    max-width: 100%;
+    height: 28px;
+    margin: 8px 0 0;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 28px;
+    box-sizing: border-box;
+  }
+
+  .vote-btn.is-voted { font-size: 11px; }
+
+  /* 名次与分享角标 */
+  .vote-share {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 3;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 2px;
+  }
+
+  .vote-share svg { width: 11px; height: 11px; display: block; }
+
+  .vote-rank {
+    position: absolute;
+    top: 6px;
+    right: 30px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 20px;
+    white-space: nowrap;
+    border-radius: 2px;
+  }
+
+  .vote-empty {
+    width: 100%;
+    padding: 24px 10px;
+    font-size: 11px;
+    line-height: 17px;
+    text-align: center;
+  }
+
+  /* ==========================================================================
+     12. 弹窗（不在缩放画布内，按真实视口适配）
+     ========================================================================== */
+  .records-dialog,
+  .vote-dialog,
+  .pay-dialog,
+  .rules-dialog {
+    width: calc(100vw - 24px);
+    max-width: 480px;
+  }
+
+  .records-dialog form,
+  .vote-dialog form,
+  .pay-dialog form,
+  .rules-dialog form {
+    padding: 18px 16px;
+    max-height: min(80vh, 640px);
+  }
+
+  .records-head h2 { font-size: 17px; line-height: 24px; }
+
+  .records-close { width: 26px; height: 26px; font-size: 20px; }
+
+  .records-row {
+    grid-template-columns: 88px minmax(0, 1fr) 64px 84px !important;
+  }
+
+  .records-row > * { padding: 10px 8px; }
+
+  .records-row.is-head,
+  .records-list .records-row { font-size: 12px; }
+
+  .rec-type,
+  .rec-state { font-size: 10px; padding: 0 5px; }
+
+  .records-more { font-size: 12px; padding-top: 16px; }
+
+  .rule-item h3 { font-size: 14px; line-height: 20px; }
+  .rule-item h3 span { width: 20px; height: 20px; font-size: 11px; }
+  .rule-item p { margin-left: 28px; font-size: 12px; line-height: 19px; }
+
+  .dialog-btn { height: 40px; font-size: 14px; }
+  .dialog-actions { margin-top: 16px; gap: 10px; }
+
+  /* 竞猜支付弹窗 */
+  .pay-dialog .dialog-question { font-size: 12px; line-height: 18px; }
+  .pay-choice { padding: 8px 10px; gap: 8px; border-radius: 2px; }
+  .pay-choice svg { width: 28px; height: 28px; }
+  .pay-choice strong { font-size: 13px; }
+  .pay-choice > span:last-child { font-size: 10px; }
+  .pay-figures { margin-top: 10px; }
+  .pay-figures div { padding: 8px; }
+  .pay-figures dt { font-size: 10px; }
+  .pay-figures dd { font-size: 16px; }
+  .pay-figures dd small { font-size: 10px; }
+  .pay-note { font-size: 11px; line-height: 17px; }
+  .pay-actions { gap: 10px; margin-top: 16px; }
+  .pay-cancel, .pay-confirm { height: 38px; font-size: 13px; }
+
+  /* 投票弹窗 */
+  .vote-dialog-player { gap: 8px; margin-top: 12px; padding: 8px 10px; }
+  .vote-dialog-avatar { width: 36px; height: 36px; }
+  .vote-dialog-mine { font-size: 11px; white-space: normal; text-align: right; }
+  .vote-dialog-count { gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .vote-stepper { width: 140px; height: 36px; }
+  .vote-stepper button { width: 42px; font-size: 16px; }
+  .vote-step-input { width: 52px; font-size: 16px; }
+  .vote-dialog-actions { gap: 8px; margin-top: 14px; }
+  .vote-dialog-actions button { height: 38px; font-size: 13px; }
+  .vote-dialog-head h2 { font-size: 17px; }
+
+  .exchange-dialog { width: calc(100vw - 24px); }
+  .exchange-row { flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .exchange-label { font-size: 11px; }
+  .exchange-stepper { margin-left: auto; height: 36px; }
+  .exchange-stepper button { width: 42px; font-size: 16px; }
+  .exchange-stepper .vote-step-input { width: 52px; font-size: 16px; }
+
+  /* 轻提示 */
+  .prediction-toast {
+    bottom: 24px;
+    padding: 10px 16px;
+    font-size: 12px;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+  }
+
+  /* ==========================================================================
+     13. 溢出收口
+     桌面在周卡、邀请面板里用 268px 固定宽的绝对定位按钮，
+     在 375 视口下会把文档撑到 3 倍宽，这里统一收回
+     ========================================================================== */
+  section.team .week-grid .week-card > .texture-button,
+  section.team .week-grid .week-card .texture-button,
+  .week-card > .texture-button,
+  .week-card .texture-button {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: calc(100% - 16px);
+    max-width: calc(100% - 16px);
+    height: 26px;
+    margin: auto 8px 8px;
+    padding: 0;
+    font-size: 11px;
+    line-height: 26px;
+    box-sizing: border-box;
+  }
+
+  section.team .week-grid .week-card > header,
+  .week-card > header {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 100%;
+    max-width: 100%;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    background: rgba(200, 160, 90, .16);
+  }
+
+  section.team .invite-panel .texture-button,
+  .invite-panel .texture-button {
+    position: absolute;
+    left: auto;
+    right: 12px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: 96px;
+    max-width: 96px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    font-size: 11px;
+    line-height: 28px;
+    box-sizing: border-box;
+  }
+
+  /* 周卡内的任务块、奖励行改静态，避免继承桌面的绝对定位 */
+  section.team .week-grid .week-card .week-task,
+  .week-card .week-task {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    padding: 6px 8px;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(200, 160, 90, .18);
+  }
+
+  section.team .week-grid .week-card .awards,
+  .week-card .awards {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 6px 0;
+    box-sizing: border-box;
+  }
+
+  /* 兜底：任何模块内的 texture-button 不得超过容器宽 */
+  .content .texture-button {
+    max-width: 100%;
+  }
+
+  /* ==========================================================================
+     14. 小队模块字号收口
+     activity-team.css 里 my-team h3 是 50px、p 是 22px、week-heading h3 是 40px，
+     都是 2560 画布的桌面值，必须用同级前缀压回 H5 尺寸
+     ========================================================================== */
+  section.team .my-team > h3 {
+    position: static;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+    margin: 0;
+    text-align: center;
+    color: #ffd9a8;
+  }
+
+  section.team .my-team > p {
+    position: static;
+    margin: 4px 0 0;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    color: #fbfbfb;
+  }
+
+  section.team .week-heading h3 {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+    text-align: center;
+    color: #ffd9a8;
+  }
+
+  section.team .week-heading p {
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    color: #fbfbfb;
+  }
+
+  section.team .week-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    height: auto;
+    margin: 14px 0 10px;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* 小队标题外边距收口
+     桌面给各模块标题写了 40/60px 的 margin-bottom（准确避开原生图），
+     H5 按 Figma 的模块内 gap 20 统一
+     ========================================================================== */
+  .reward > .section-heading,
+  .checkin > .section-heading,
+  .tasks > .section-heading,
+  .lottery > .section-heading,
+  .team > .section-heading,
+  .competition > .section-heading,
+  .reward-group > .section-heading,
+  #prediction .section-heading,
+  #vote .section-heading {
+    margin-bottom: 20px;
+    padding-top: 0;
+    height: auto;
+  }
+
+  /* 小队标题在 activity-team.css 里是 height:182 + margin:60 */
+  section.team > .section-heading {
+    height: auto;
+    margin: 0 0 20px;
+  }
+}
+

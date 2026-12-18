@@ -523,52 +523,146 @@
     justify-content: stretch;
   }
 
-  /* 任务卡：桌面 256×338 绝对定位 → H5 满宽流式，高度随内容 */
+  /* 任务卡：桌面 256×338 绝对定位 → H5 用 grid 精确排布
+     设计稿结构：
+       第 1 行 左上角标签
+       第 2 行 标题 + 奖励胶囊（左侧）
+       第 3 行 说明（左侧）
+     右侧按钮跨行垂直居中 */
   .task-card {
     position: relative;
     width: 100%;
     height: auto;
-    min-height: 88px;
-    padding: 10px 96px 10px 12px;
+    min-height: 84px;
+    padding: 0 100px 10px 12px;
     box-sizing: border-box;
-    display: block;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    grid-template-rows: 18px auto auto;
+    align-content: start;
+    row-gap: 5px;
+    column-gap: 6px;
   }
 
   .task-card::before {
     background-size: 100% 100%;
   }
 
-  /* 顶部「单次任务 / 前置任务」标签：贴左上 */
+  /* 标签：左上角独占第一行 */
   .task-tag {
     position: static;
-    display: inline-block;
-    height: 16px;
-    padding: 0 6px;
-    font-size: 9px;
-    line-height: 16px;
-    border-radius: 2px;
+    left: auto;
+    right: auto;
+    top: auto;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+    align-self: start;
+    height: 18px;
+    margin-left: -12px;
+    padding: 0 10px;
+    font-size: 10px;
+    line-height: 18px;
+    color: #29170c;
+    background: #f3d9a4;
+    border-radius: 0 0 3px 0;
   }
 
+  /* 标题：第 2 行第 1 列 */
   .task-card h3 {
     position: static;
-    margin: 6px 0 0;
+    left: auto;
+    right: auto;
+    top: auto;
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    margin: 0;
     font-size: 14px;
     font-weight: 500;
     line-height: 19px;
     text-align: left;
-    white-space: normal;
+    white-space: nowrap;
   }
 
+  /* 去掉桌面给标题加的左右装饰线 */
+  .task-card h3::before,
+  .task-card h3::after {
+    content: none;
+    display: none;
+  }
+
+  /* 奖励胶囊：第 2 行第 2 列，紧跟标题右侧 */
+  .task-card > .awards {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    justify-content: flex-start;
+  }
+
+  /* 单枚奖励：图标 + 文字横向排列，做成胶囊 */
+  .task-card > .awards .award {
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 5px;
+    font-size: 9px;
+    line-height: 14px;
+    border-radius: 2px;
+    color: #29170c;
+    background: #e8dcc0;
+    white-space: nowrap;
+  }
+
+  /* 图标缩到与文字同高 */
+  .task-card > .awards .award [data-icon] {
+    width: 10px;
+    height: 10px;
+    background-size: contain;
+    background-position: center;
+  }
+
+  /* 第二枚（抽奖）用淡紫底，与设计稿一致 */
+  .task-card > .awards .award:nth-child(2) {
+    background: #d9d2ec;
+  }
+
+  /* 说明：第 3 行横跨三列 */
   .task-description {
     position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    grid-column: 1 / -1;
+    grid-row: 3;
     width: 100%;
     height: auto;
-    margin: 4px 0 0;
+    margin: 0;
     font-size: 10px;
     line-height: 15px;
     text-align: left;
     overflow: visible;
     color: #d8c3b0;
+  }
+
+  /* 状态文案（今日已领取）：跟在说明下方，不占 grid 行 */
+  .task-status {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 4;
+    font-size: 10px;
+    line-height: 14px;
+    color: #ffd0a0;
+    text-align: left;
   }
 
   /* 右侧领取按钮：绝对定位贴右中 */
@@ -610,17 +704,80 @@
     margin-top: 10px;
   }
 
+  /* 补给卡：桌面用绝对定位把说明塞到 left:110 的窄条里，
+     H5 双列下必须改回流式，否则文字竖排溢出 */
   .supply-grid > article {
+    position: relative;
     flex: 1 1 0;
     width: auto;
     min-width: 0;
     height: auto;
-    padding: 8px 6px 10px;
+    padding: 10px 10px 44px;
     box-sizing: border-box;
+    display: block;
   }
 
-  .supply-grid > article h4 { font-size: 12px; line-height: 17px; }
-  .supply-grid > article p { font-size: 10px; line-height: 15px; }
+  .supply-grid h4 {
+    position: static;
+    font-size: 12px;
+    line-height: 17px;
+    color: #e8c390;
+  }
+
+  .supply-grid p {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    margin: 4px 0 0;
+    width: 100%;
+    font-size: 10px;
+    line-height: 15px;
+    color: #ddc6af;
+  }
+
+  /* 奖励与按钮：改回静态流式，按钮贴卡底 */
+  .supply-grid .awards {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    display: flex;
+    justify-content: flex-start;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .supply-grid .award {
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 5px;
+    font-size: 9px;
+    line-height: 14px;
+    border-radius: 2px;
+    color: #29170c;
+    background: #e8dcc0;
+    white-space: nowrap;
+  }
+
+  .supply-grid .award [data-icon] {
+    width: 10px;
+    height: 10px;
+    background-size: contain;
+  }
+
+  .supply-grid .texture-button {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    height: 26px;
+    margin: 0;
+    font-size: 11px;
+    line-height: 26px;
+  }
 
   /* ==========================================================================
      7. 抽奖：设计稿为两个奖池 Tab + 3 列奖品网格
@@ -751,8 +908,61 @@
   }
 
   section.team .invite-panel {
-    padding: 14px 12px 16px;
-    background-size: 100% 100%;
+    padding: 12px 12px 14px;
+    /* 去掉桌面 420×403 的原生底图，H5 用纯色卡片 */
+    background: linear-gradient(180deg, #3a2719, #241609);
+    border: 1px solid rgba(200, 160, 90, .5);
+    border-radius: 3px;
+    width: 100%;
+    height: auto;
+    gap: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* 桌面把 h3 视觉隐藏（原生图里已有标题），H5 去掉底图后必须显示出来 */
+  section.team .invite-panel > h3 {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 6px;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 19px;
+    color: #ffd9a8;
+  }
+
+  /* 桌面用 116/34/96 的大内边距避开原生图标题，H5 需压回 */
+  section.team .invite-panel > p {
+    margin: 0;
+    font-size: 10px;
+    line-height: 15px;
+    text-align: left;
+  }
+
+  section.team .invite-panel > span {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    color: #FFD98A;
+  }
+
+  section.team .invite-panel .texture-button {
+    position: static;
+    left: auto;
+    transform: none;
+    bottom: auto;
+    width: 100%;
+    height: 26px;
+    margin: 10px 0 0;
+    font-size: 11px;
+    line-height: 26px;
   }
 
   section.team .week-heading {
@@ -795,9 +1005,35 @@
     flex-direction: column;
   }
 
-  section.team .week-grid .week-card > header { margin-bottom: 6px; }
-  section.team .week-grid .week-card > header h4 { font-size: 12px; line-height: 17px; }
-  section.team .week-grid .week-card > header time { font-size: 9px; line-height: 13px; }
+  section.team .week-grid .week-card > header {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  section.team .week-grid .week-card > header h4 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  section.team .week-grid .week-card > header time {
+    font-size: 9px;
+    font-weight: 400;
+    line-height: 13px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
 
   section.team .week-grid .week-card .week-task { margin-top: 6px; }
   section.team .week-grid .week-card .week-task h5 { font-size: 11px; line-height: 15px; }
@@ -845,6 +1081,98 @@
   .competition-copy > p { font-size: 10px; line-height: 15px; margin-top: 5px; }
   .competition-reward { margin-top: 8px; font-size: 10px; }
   .competition-reward .texture-button { width: 74px; height: 26px; font-size: 11px; line-height: 26px; }
+
+  /* ==========================================================================
+     9.5 竞猜 / 投票的标题区覆盖
+     activity-prediction.css 与 activity-vote.css 用 #prediction / #vote 前缀
+     写死了桌面尺寸（heading-rule top:104、副标题 top:157、heading-art 96px），
+     特异性（1,1,0）高于 .section-heading（0,1,0），必须用同级前缀覆盖
+     ========================================================================== */
+  #prediction .section-heading,
+  #vote .section-heading {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    margin: 0 0 14px;
+    padding-top: 0;
+  }
+
+  #prediction .section-heading h2,
+  #vote .section-heading h2 {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+    font-size: 19px;
+    line-height: 26px;
+    letter-spacing: 0;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    color: transparent;
+    background: linear-gradient(#ffca8e 20%, #fff 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  #prediction .section-heading p,
+  #vote .section-heading p {
+    position: static;
+    top: auto;
+    left: auto;
+    width: 100%;
+    margin: 5px 0 0;
+    transform: none;
+    text-align: center;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 400;
+    color: #fbfbfb;
+  }
+
+  /* 分隔线：桌面 top:104 + 1098 宽，H5 改回流式紧贴标题 */
+  #prediction .heading-rule,
+  #vote .heading-rule {
+    position: relative;
+    top: 0;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    height: 16px;
+    margin: 6px auto 0;
+    background-size: 100% 100%;
+  }
+
+  #prediction .heading-rule::before,
+  #prediction .heading-rule::after,
+  #vote .heading-rule::before,
+  #vote .heading-rule::after {
+    top: -16px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  #prediction .heading-rule::before,
+  #vote .heading-rule::before { left: 12px; }
+
+  #prediction .heading-rule::after,
+  #vote .heading-rule::after { right: 12px; }
+
+  /* 背景大字：H5 缩小，避免压在标题上 */
+  #prediction .heading-art,
+  #vote .heading-art {
+    font-size: 34px;
+    line-height: 40px;
+    letter-spacing: 2px;
+    opacity: .07;
+  }
 
   /* ==========================================================================
      10. 赛事竞猜（沿用模板 H5 设计语言：375 原生、卡片 10px 边距）
@@ -1288,9 +1616,9 @@
   .section-heading h2 { font-size: 19px; line-height: 26px; }
 
   /* 纹理按钮：桌面各模块用绝对定位给了 244/268 固定宽，
-     H5 下统一改为容器内满宽，防止溢出视口 */
+     H5 下统一改为容器内满宽，防止溢出视口。
+     任务卡的按钮是右侧固定小按钮，不在此列，单独定义。 */
   .reward-card > .texture-button,
-  .task-card > .texture-button,
   .supply-grid .texture-button,
   .invite-panel .texture-button,
   .week-card > .texture-button,
@@ -1300,13 +1628,21 @@
     box-sizing: border-box;
   }
 
-  .task-card > .texture-button {
+  /* 任务卡右侧领取按钮：固定 84×30，垂直居中 */
+  .task-card > .texture-button,
+  .task-card > button {
     position: absolute;
     left: auto;
     right: 8px;
     bottom: auto;
     top: 50%;
+    width: 84px;
+    max-width: 84px;
+    height: 30px;
+    margin: 0;
     transform: translateY(-50%);
+    font-size: 12px;
+    line-height: 30px;
   }
 
   /* 投票按钮：桌面 268 固定宽，H5 改为卡内满宽 */
